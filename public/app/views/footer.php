@@ -9,7 +9,7 @@
 			<span><?= e( $site['location'] ) ?></span>
 		</address>
 		<nav aria-label="Footer">
-			<?php foreach ( $nav as $url => $label ) : ?>
+			<?php foreach ( $nav + $more_nav as $url => $label ) : ?>
 				<a href="<?= e( $url ) ?>"><?= e( $label ) ?></a>
 			<?php endforeach; ?>
 		</nav>

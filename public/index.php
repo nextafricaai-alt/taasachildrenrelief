@@ -12,8 +12,12 @@ $slug = basename( $path );
 $moved = array(
 	'about-us1'                                             => '/about',
 	'contact-us1'                                           => '/contact',
-	'donate'                                                => '/#donate',
-	'donation'                                              => '/#donate',
+	'donation'                                              => '/donate',
+	'donate-to-educate-a-child'                             => '/give/back-to-school',
+	'donate-to-education'                                   => '/give/back-to-school',
+	'image-gallery'                                         => '/gallery',
+	'video-gallery'                                         => '/gallery',
+	'what-we-do'                                            => '/programmes',
 	'back-to-school-campaign'                               => '/give/back-to-school',
 	'feed-a-vulnerable-child'                               => '/give/feed-a-child',
 	'clean-water-valley-dams-campaign'                      => '/give/clean-water',
@@ -30,8 +34,9 @@ if ( '' === $path ) {
 	render( 'home', array( 'home' => content( 'home' ) ) );
 } elseif ( 'about' === $path ) {
 	render( 'about', array( 'about' => content( 'about' ), 'title' => 'About us' ) );
-} elseif ( 'contact' === $path ) {
-	render( 'contact', array( 'title' => 'Contact us' ) );
+} elseif ( in_array( $path, array( 'programmes', 'donate', 'get-involved', 'gallery', 'faqs', 'contact' ), true ) ) {
+	$page = content( 'pages' )[ str_replace( '-', '_', $path ) ];
+	render( $path, array( 'page' => $page, 'title' => $page['title'], 'description' => $page['text'] ) );
 } elseif ( "programmes/$slug" === $path && isset( content( 'programmes' )[ $slug ] ) ) {
 	$programme = content( 'programmes' )[ $slug ];
 	render( 'programme', array( 'slug' => $slug, 'programme' => $programme, 'title' => $programme['title'], 'description' => $programme['summary'] ) );

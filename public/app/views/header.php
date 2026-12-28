@@ -29,15 +29,15 @@
 		</a>
 		<nav class="top__nav" aria-label="Main">
 			<?php foreach ( $nav as $url => $label ) : ?>
-				<a href="<?= e( $url ) ?>"<?= $url === $path ? ' aria-current="page"' : '' ?>><?= e( $label ) ?></a>
+				<a href="<?= e( $url ) ?>"<?= $url === $path || str_starts_with( $path, "$url/" ) ? ' aria-current="page"' : '' ?>><?= e( $label ) ?></a>
 			<?php endforeach; ?>
 		</nav>
-		<a class="btn btn--ink top__give" href="/#donate">Donate</a>
+		<a class="btn btn--ink top__give" href="/donate">Donate</a>
 		<details class="menu">
 			<summary>Menu</summary>
 			<nav aria-label="Mobile">
 				<?php foreach ( $nav as $url => $label ) : ?>
-					<a href="<?= e( $url ) ?>"<?= $url === $path ? ' aria-current="page"' : '' ?>><?= e( $label ) ?></a>
+					<a href="<?= e( $url ) ?>"<?= $url === $path || str_starts_with( $path, "$url/" ) ? ' aria-current="page"' : '' ?>><?= e( $label ) ?></a>
 				<?php endforeach; ?>
 			</nav>
 		</details>

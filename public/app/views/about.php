@@ -18,6 +18,7 @@
 		<div>
 			<h2><?= e( $about['approach']['title'] ) ?></h2>
 			<p><?= e( $about['approach']['text'] ) ?></p>
+			<p><a class="more" href="/gallery">See our work in pictures</a></p>
 		</div>
 		<?php photo( $about['approach']['photo'] ); ?>
 	</div>

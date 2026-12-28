@@ -1,0 +1,56 @@
+{
+  "programmes": {
+    "title": "What we do",
+    "text": "We work on three things that shape a child’s future: education, health and nutrition, and a climate-resilient community."
+  },
+  "donate": {
+    "title": "Your gift can change a child’s life",
+    "text": "Choose a campaign below, or give to wherever the need is greatest."
+  },
+  "gallery": {
+    "title": "Our work in pictures",
+    "text": "Photos from our visits to schools and communities in Uganda."
+  },
+  "faqs": {
+    "title": "Questions and answers",
+    "text": "What people ask us about giving, volunteering and our programmes."
+  },
+  "contact": {
+    "title": "Talk to us",
+    "text": "Ask about our work, offer to volunteer, or tell us how you would like to partner with us."
+  },
+  "get_involved": {
+    "title": "Get involved",
+    "text": "You do not need to be in Uganda, or to give money, to help a child.",
+    "photo": {
+      "file": "team-speaker.webp",
+      "alt": "A Taasa volunteer speaking into a microphone beside two others"
+    },
+    "ways": [
+      {
+        "title": "Volunteer",
+        "text": "We welcome health professionals, nutrition advocates and anyone who shares our commitment to children. Tell us your skills and when you are free.",
+        "cta": "Offer to volunteer",
+        "subject": "I would like to volunteer"
+      },
+      {
+        "title": "Partner with us",
+        "text": "We welcome schools, businesses, environmental organisations and community groups who want to support education, health or tree planting.",
+        "cta": "Propose a partnership",
+        "subject": "Partnership with Taasa Children Relief"
+      },
+      {
+        "title": "Sponsor a child’s education",
+        "text": "Help a child stay in school through financial support, school materials or a long-term commitment.",
+        "cta": "Ask about sponsorship",
+        "subject": "Sponsoring a child’s education"
+      },
+      {
+        "title": "Give food or supplies",
+        "text": "Food, school materials and healthcare support all help. Contact us first so we can tell you what is needed.",
+        "cta": "Offer supplies",
+        "subject": "Donating food or supplies"
+      }
+    ]
+  }
+}

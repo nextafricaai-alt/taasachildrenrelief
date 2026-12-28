@@ -1,7 +1,7 @@
 <section class="page-head">
 	<div class="wrap">
-		<h1>Talk to us</h1>
-		<p>Ask about our work, offer to volunteer, or tell us how you would like to partner with us.</p>
+		<h1><?= e( $page['title'] ) ?></h1>
+		<p><?= e( $page['text'] ) ?></p>
 	</div>
 </section>
 

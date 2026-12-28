@@ -2,7 +2,7 @@
 	<article class="programme">
 		<div class="programme__photo"><?php photo( $programme['photo'] ); ?></div>
 		<div class="programme__text">
-			<h3><?= e( $programme['title'] ) ?></h3>
+			<<?= $heading_tag ?? 'h3' ?> class="programme__title"><?= e( $programme['title'] ) ?></<?= $heading_tag ?? 'h3' ?>>
 			<p><?= e( $programme['summary'] ) ?></p>
 			<ul>
 				<?php foreach ( $programme['highlights'] as $item ) : ?>

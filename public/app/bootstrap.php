@@ -48,13 +48,18 @@ function render( string $view, array $data = array() ): void {
 	$description = $site['description'];
 	extract( $data );
 
-	$nav  = array(
-		'/#programmes' => 'What we do',
-		'/#donate'     => 'Ways to give',
-		'/about'       => 'About us',
-		'/contact'     => 'Contact',
+	$nav      = array(
+		'/programmes'   => 'What we do',
+		'/donate'       => 'Ways to give',
+		'/get-involved' => 'Get involved',
+		'/about'        => 'About us',
+		'/contact'      => 'Contact',
 	);
-	$path = '/' . trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH ), '/' );
+	$more_nav = array(
+		'/gallery' => 'Gallery',
+		'/faqs'    => 'Questions and answers',
+	);
+	$path     = '/' . trim( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH ), '/' );
 
 	header( 'Content-Type: text/html; charset=utf-8' );
 	header( 'X-Content-Type-Options: nosniff' );
