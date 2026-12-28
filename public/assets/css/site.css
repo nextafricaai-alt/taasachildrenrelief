@@ -77,8 +77,8 @@ a { color: inherit; }
 .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s; }
 .slide.is-on { opacity: 1; }
 .slide img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
-/* A little brand yellow over the whole photo, then shade behind the text. */
-.slides::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(17 15 14 / .94) 0, rgb(17 15 14 / .82) 30%, rgb(17 15 14 / .34) 50%, transparent 68%), linear-gradient(rgb(17 15 14 / .78), rgb(17 15 14 / .6) 76px, transparent 190px), rgb(255 242 0 / .15); }
+/* A light black overlay on the whole photo, with deeper shade behind the menu and text. */
+.slides::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(17 15 14 / .94) 0, rgb(17 15 14 / .82) 30%, rgb(17 15 14 / .34) 50%, transparent 68%), linear-gradient(rgb(17 15 14 / .78), rgb(17 15 14 / .6) 76px, transparent 190px), rgb(17 15 14 / .3); }
 /* One left-aligned column: headline, sentence, buttons. The photo controls are a separate job, so they sit apart on the right. */
 .hero__in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; padding-block: 200px 48px; }
 .hero h1 { grid-column: 1 / -1; color: var(--white); }
@@ -239,7 +239,7 @@ a { color: inherit; }
 	/* On phones the photo takes the upper part, so faces stay clear of the text. */
 	.slides { bottom: auto; height: min(66%, 115vw + var(--bar)); }
 	.slide img { object-position: var(--focus-phone, 50% 0); }
-	.slides::after { background: linear-gradient(to top, var(--ink) 0, rgb(17 15 14 / .8) 28%, rgb(17 15 14 / .55) 42%, transparent 60%), linear-gradient(rgb(17 15 14 / .78), rgb(17 15 14 / .6) 76px, transparent 150px), rgb(255 242 0 / .15); }
+	.slides::after { background: linear-gradient(to top, var(--ink) 0, rgb(17 15 14 / .8) 28%, rgb(17 15 14 / .55) 42%, transparent 60%), linear-gradient(rgb(17 15 14 / .78), rgb(17 15 14 / .6) 76px, transparent 150px), rgb(17 15 14 / .3); }
 	.hero__in { padding-block: calc(min(74vw, 46svh) + var(--bar)) 12px; }
 	.hero p { margin-top: 16px; font-size: 1.0625rem; }
 	.hero .actions { margin-top: 24px; }
