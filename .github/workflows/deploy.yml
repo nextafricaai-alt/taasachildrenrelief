@@ -3,7 +3,7 @@ name: Deploy site to Hostinger
 on:
   push:
     branches: [main]
-    paths: ["public/**", ".github/workflows/deploy.yml"]
+    paths: ["public/**", ".github/workflows/deploy.yml", "scripts/upload.sh"]
   workflow_dispatch:
     inputs:
       dry-run:
@@ -71,13 +71,9 @@ jobs:
           fi
 
       - name: Upload over FTPS
-        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
-        with:
-          protocol: ftps
-          security: ${{ vars.FTP_SECURITY || 'strict' }}
-          server: ${{ steps.server.outputs.host }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: public/
-          server-dir: ${{ vars.FTP_SERVER_DIR }}
-          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
+        env:
+          HOST: ${{ steps.server.outputs.host }}
+          LOGIN: ${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}
+          SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
+        run: bash scripts/upload.sh

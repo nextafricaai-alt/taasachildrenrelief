@@ -36,7 +36,7 @@ Settings, under Settings > Secrets and variables > Actions:
 - Secrets: `FTP_SERVER` (the IP address from hPanel, or the `srv….hstgr.io` name), `FTP_USERNAME`, `FTP_PASSWORD`
 - Variable: `FTP_SERVER_DIR`, `./` if the FTP account opens inside `public_html`, otherwise `public_html/`
 
-To deploy from a computer instead, copy `.env.example` to `.env`, fill it in (this needs the `srv….hstgr.io` name, not the IP) and run `npm run deploy:check`, then `npm run deploy`.
+Uploads replace files but never delete any. If you remove a file from `public/`, delete it on Hostinger too.
 
 ## Planned: website editor
 
