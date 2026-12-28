@@ -282,9 +282,22 @@ a { color: inherit; }
 .form .btn { justify-self: start; padding: 20px 36px; font-size: 1.125rem; cursor: pointer; }
 .form .btn:hover { background: var(--green); color: var(--white); }
 .prose-wide p { max-width: 40em; margin-block: 16px 12px; }
-.ways { display: grid; gap: 36px; }
+/* Get involved: cards that open a form in a pop-up */
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(14px, 1.8vw, 24px); }
+.way { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 3vw, 44px); border-radius: 28px; background: var(--cream); transition: background-color .15s; }
+.way .btn { margin-top: auto; }
+.way .btn::after { content: ""; position: absolute; inset: 0; border-radius: 28px; }
+.way:hover { background: #E4DAC6; }
+.way:hover .btn { background: var(--green); color: var(--white); }
+.popup { width: min(640px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; border: 0; color: var(--text); overflow-y: auto; overscroll-behavior: contain; }
+.popup::backdrop { background: rgb(17 15 14 / .78); }
+.popup h2 { padding-right: 52px; }
+.popup__close { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--page); color: var(--ink); cursor: pointer; }
+.popup__close::before, .popup__close::after { content: ""; position: absolute; left: 14px; top: 23px; width: 20px; height: 2px; background: currentColor; transform: rotate(45deg); }
+.popup__close::after { transform: rotate(-45deg); }
+.popup__close:hover { background: var(--green); color: var(--white); }
 .ways h2, .faq-groups h2 { font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.18; }
-.ways p { margin-block: 8px 4px; }
+.ways p { max-width: 34em; margin-block: 12px 28px; }
 .faq-groups { display: grid; gap: clamp(48px, 7vw, 88px); }
 
 /* Gallery */
@@ -379,6 +392,6 @@ a { color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }
-	.btn, .panel, .top__nav a { transition: none; }
+	.btn, .panel, .way, .top__nav a { transition: none; }
 	.panel.is-open .panel__more, .hero h1 span { animation: none; }
 }

@@ -65,34 +65,71 @@
   "get_involved": {
     "title": "Get involved",
     "text": "You do not need to be in Uganda, or to give money, to help a child.",
-    "photo": {
-      "file": "volunteers.webp",
-      "alt": "Four volunteers holding packed relief boxes"
-    },
     "ways": [
       {
         "title": "Volunteer",
         "text": "We welcome health professionals, nutrition advocates and anyone who shares our commitment to children. Tell us your skills and when you are free.",
         "cta": "Offer to volunteer",
-        "subject": "I would like to volunteer"
+        "form_title": "Volunteer with us",
+        "fields": [
+          {
+            "label": "What skills can you offer?"
+          },
+          {
+            "label": "When are you free?"
+          }
+        ]
       },
       {
         "title": "Partner with us",
         "text": "We welcome schools, businesses, environmental organisations and community groups who want to support education, health or tree planting.",
         "cta": "Propose a partnership",
-        "subject": "Partnership with Taasa Children Relief"
+        "form_title": "Partner with us",
+        "fields": [
+          {
+            "label": "Name of your organisation"
+          },
+          {
+            "label": "What would you like to support?",
+            "options": [
+              "Education",
+              "Health and nutrition",
+              "Tree planting and climate",
+              "Not sure yet"
+            ]
+          }
+        ]
       },
       {
         "title": "Sponsor a child’s education",
         "text": "Help a child stay in school through financial support, school materials or a long-term commitment.",
         "cta": "Ask about sponsorship",
-        "subject": "Sponsoring a child’s education"
+        "form_title": "Sponsor a child’s education",
+        "fields": [
+          {
+            "label": "How would you like to help?",
+            "options": [
+              "Financial support",
+              "School materials",
+              "A long-term commitment",
+              "Not sure yet"
+            ]
+          }
+        ]
       },
       {
         "title": "Give food or supplies",
         "text": "Food, school materials and healthcare support all help. Contact us first so we can tell you what is needed.",
         "cta": "Offer supplies",
-        "subject": "Donating food or supplies"
+        "form_title": "Give food or supplies",
+        "fields": [
+          {
+            "label": "What would you like to give?"
+          },
+          {
+            "label": "Where are the items now?"
+          }
+        ]
       }
     ],
     "hero": {

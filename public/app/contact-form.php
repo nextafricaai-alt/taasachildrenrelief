@@ -1,17 +1,27 @@
 <?php
-/** Contact form: checks a message and emails it to "form_to" in content/site.json. */
+/** Contact and "Get involved" forms: checks a message and emails it to "form_to" in content/site.json. */
 
 declare(strict_types=1);
 
-/** Handle a submitted form. Returns what the page needs to show it again; on success it redirects. */
-function handle_contact_form( array $topics ): array {
+/**
+ * Handle a submitted form. Returns what the page needs to show it again; on success it redirects to $back.
+ * $extra lists each topic's own questions ({label, options}); forms with those can leave the message empty.
+ */
+function handle_contact_form( array $topics, string $back, array $extra = array() ): array {
 	$field  = fn( string $key ): string => is_string( $_POST[ $key ] ?? null ) ? trim( $_POST[ $key ] ) : '';
 	$values = array(
 		'name'    => (string) preg_replace( '/[\x00-\x1F\x7F]+/', ' ', $field( 'name' ) ),
 		'email'   => $field( 'email' ),
+		'phone'   => (string) preg_replace( '/[\x00-\x1F\x7F]+/', ' ', $field( 'phone' ) ),
 		'topic'   => $field( 'topic' ),
 		'message' => str_replace( "\r\n", "\n", $field( 'message' ) ),
+		'extra'   => array(),
 	);
+	$questions = $extra[ $values['topic'] ] ?? array();
+	foreach ( $questions as $n => $question ) {
+		$answer                = $_POST['extra'][ $n ] ?? null;
+		$values['extra'][ $n ] = is_string( $answer ) ? trim( (string) preg_replace( '/[\x00-\x1F\x7F]+/', ' ', $answer ) ) : '';
+	}
 
 	// Only accept forms sent from this website.
 	$origin = (string) parse_url( $_SERVER['HTTP_ORIGIN'] ?? '', PHP_URL_HOST );
@@ -22,7 +32,7 @@ function handle_contact_form( array $topics ): array {
 
 	// People never see the "website" box, so anything in it comes from a robot. Pretend it worked.
 	if ( '' !== $field( 'website' ) ) {
-		contact_sent();
+		contact_sent( $back );
 	}
 
 	$errors = array();
@@ -32,10 +42,19 @@ function handle_contact_form( array $topics ): array {
 	if ( strlen( $values['email'] ) > 254 || ! filter_var( $values['email'], FILTER_VALIDATE_EMAIL ) ) {
 		$errors['email'] = 'Enter a full email address, like name@example.com.';
 	}
+	if ( strlen( $values['phone'] ) > 60 ) {
+		$errors['phone'] = 'Check the phone number.';
+	}
 	if ( ! in_array( $values['topic'], $topics, true ) ) {
 		$errors['topic'] = 'Choose what your message is about.';
 	}
-	if ( '' === $values['message'] ) {
+	foreach ( $questions as $n => $question ) {
+		$answer = $values['extra'][ $n ];
+		if ( isset( $question['options'] ) ? ! in_array( $answer, $question['options'], true ) : '' === $answer || strlen( $answer ) > 1000 ) {
+			$errors[ "extra-$n" ] = 'Please answer this question.';
+		}
+	}
+	if ( '' === $values['message'] && ! $questions ) {
 		$errors['message'] = 'Write your message.';
 	} elseif ( strlen( $values['message'] ) > 20000 ) {
 		$errors['message'] = 'Please shorten your message.';
@@ -49,16 +68,16 @@ function handle_contact_form( array $topics ): array {
 		http_response_code( 429 );
 		return array( 'values' => $values, 'errors' => array( 'form' => 'You have sent several messages already. Please wait an hour, or call or email us instead.' ) );
 	}
-	if ( ! send_contact_email( $values ) ) {
+	if ( ! send_contact_email( $values, $questions ) ) {
 		http_response_code( 500 );
 		return array( 'values' => $values, 'errors' => array( 'form' => 'Sorry, your message could not be sent. Please email or call us instead.' ) );
 	}
-	contact_sent();
+	contact_sent( $back );
 }
 
 /** Go to the thank-you message. A redirect stops a page refresh from sending the message twice. */
-function contact_sent(): never {
-	header( 'Location: /contact?sent=1#message', true, 303 );
+function contact_sent( string $back ): never {
+	header( "Location: $back", true, 303 );
 	exit;
 }
 
@@ -74,11 +93,15 @@ function contact_limit_reached(): bool {
 	return false;
 }
 
-function send_contact_email( array $values ): bool {
+function send_contact_email( array $values, array $questions ): bool {
 	$site    = content( 'site' );
 	$encode  = fn( string $text ): string => '=?UTF-8?B?' . base64_encode( $text ) . '?=';
 	$subject = 'Website message: ' . $values['topic'];
-	$body    = "Name: {$values['name']}\nEmail: {$values['email']}\nAbout: {$values['topic']}\n\n{$values['message']}\n\n--\nSent from the contact form on the website. Press Reply to answer {$values['name']}.\n";
+	$details = "Name: {$values['name']}\nEmail: {$values['email']}\n" . ( '' === $values['phone'] ? '' : "Phone: {$values['phone']}\n" ) . "About: {$values['topic']}\n";
+	foreach ( $questions as $n => $question ) {
+		$details .= "\n{$question['label']}\n{$values['extra'][ $n ]}\n";
+	}
+	$body    = $details . ( '' === $values['message'] ? '' : "\n{$values['message']}\n" ) . "\n--\nSent from a form on the website. Press Reply to answer {$values['name']}.\n";
 	$headers = array(
 		'From'                      => $encode( $site['name'] . ' website' ) . " <{$site['form_from']}>",
 		'Reply-To'                  => $values['email'],

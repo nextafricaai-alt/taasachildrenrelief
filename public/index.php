@@ -37,7 +37,13 @@ if ( '' === $path ) {
 	render( 'about', array( 'about' => content( 'about' ), 'hero' => content( 'about' )['hero'], 'title' => 'About us' ) );
 } elseif ( in_array( $path, array( 'programmes', 'donate', 'get-involved', 'gallery', 'faqs', 'contact' ), true ) ) {
 	$page = content( 'pages' )[ str_replace( '-', '_', $path ) ];
-	$form = 'contact' === $path && 'POST' === $_SERVER['REQUEST_METHOD'] ? handle_contact_form( $page['topics'] ) : array( 'values' => array(), 'errors' => array() );
+	$form = array( 'values' => array(), 'errors' => array() );
+	if ( 'POST' === $_SERVER['REQUEST_METHOD'] && 'contact' === $path ) {
+		$form = handle_contact_form( $page['topics'], '/contact?sent=1#message' );
+	} elseif ( 'POST' === $_SERVER['REQUEST_METHOD'] && 'get-involved' === $path ) {
+		$questions = array_column( $page['ways'], 'fields', 'title' );
+		$form      = handle_contact_form( array_keys( $questions ), '/get-involved?sent=1#ways', $questions );
+	}
 	render( $path, array( 'form' => $form, 'page' => $page, 'hero' => $page['hero'], 'title' => $page['title'], 'description' => $page['text'] ) );
 } elseif ( "programmes/$slug" === $path && isset( content( 'programmes' )[ $slug ] ) ) {
 	$programme = content( 'programmes' )[ $slug ];
