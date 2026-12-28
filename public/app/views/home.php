@@ -5,7 +5,7 @@
 		<?php endforeach; ?>
 	</div>
 	<div class="wrap hero__in">
-		<h1><?= e( $home['hero']['title'] ) ?></h1>
+		<h1><?= e( $home['hero']['title'] ) ?> <span><?= e( $home['hero']['title_more'] ) ?></span></h1>
 		<p><?= e( $home['hero']['text'] ) ?></p>
 		<div class="actions">
 			<a class="btn btn--sun" href="/donate">Donate today</a>
@@ -17,6 +17,14 @@
 			<?php endforeach; ?>
 			<button type="button" class="slides__pause">Pause</button>
 		</div>
+		<div class="roadsign">
+			<?php foreach ( array_values( array_keys( content( 'campaigns' ) ) ) as $n => $slug ) : ?>
+				<?php $campaign = content( 'campaigns' )[ $slug ]; ?>
+				<a class="roadsign__face<?= 0 === $n ? ' is-on' : '' ?>" href="/give/<?= e( $slug ) ?>">
+					<span><strong><?= e( $campaign['lead']['amount'] ) ?></strong> <?= e( $campaign['sign'] ) ?></span>
+				</a>
+			<?php endforeach; ?>
+		</div>
 	</div>
 </section>
 
@@ -26,7 +34,7 @@
 			<?php foreach ( $home['figures'] as $figure ) : ?>
 				<div>
 					<dt><?= e( $figure['label'] ) ?></dt>
-					<dd><?= e( $figure['number'] ) ?></dd>
+					<dd data-count><?= e( $figure['number'] ) ?></dd>
 				</div>
 			<?php endforeach; ?>
 		</dl>
@@ -87,6 +95,7 @@
 		var slides = box.querySelectorAll('.slide');
 		var dots = box.querySelectorAll('.slides__dot');
 		var pause = box.querySelector('.slides__pause');
+		var signs = box.querySelectorAll('.roadsign__face');
 		var now = 0, timer = null;
 		if (slides.length < 2) return;
 
@@ -96,6 +105,7 @@
 				slide.classList.toggle('is-on', i === now);
 				slide.setAttribute('aria-hidden', i !== now);
 			});
+			signs.forEach(function (sign, i) { sign.classList.toggle('is-on', i === now % signs.length); });
 			dots.forEach(function (dot, i) {
 				if (i === now) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
 			});
@@ -111,5 +121,54 @@
 		box.querySelector('.slides__controls').hidden = false;
 		show(0);
 		play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+	})();
+
+	// Impact numbers count up once, when they come into view. The real number stays in the page
+	// for screen readers, and for anyone without JavaScript or with animations turned off.
+	(function () {
+		if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		var seen = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (!entry.isIntersecting) return;
+				seen.unobserve(entry.target);
+				count(entry.target);
+			});
+		}, { threshold: 0.6 });
+
+		document.querySelectorAll('[data-count]').forEach(function (el) {
+			var parts = el.textContent.match(/^(\D*)([\d,]+)(.*)$/);
+			if (!parts) return;
+			var real = document.createElement('span'), shown = document.createElement('span');
+			real.className = 'unseen';
+			real.textContent = el.textContent;
+			shown.setAttribute('aria-hidden', 'true');
+			shown.textContent = el.textContent;
+			el.replaceChildren(real, shown);
+			el.count = { to: +parts[2].replace(/,/g, ''), before: parts[1], after: parts[3], shown: shown, real: real.textContent };
+			shown.textContent = parts[1] + '0' + parts[3];
+			hold(el);
+			document.fonts.ready.then(function () { hold(el); });
+			seen.observe(el);
+		});
+
+		// Keep the width of the final number, so the label beside it does not move.
+		function hold(el) {
+			var c = el.count, text = c.shown.textContent;
+			el.style.width = 'auto';
+			c.shown.textContent = c.real;
+			var width = c.shown.getBoundingClientRect().width / parseFloat(getComputedStyle(el).fontSize);
+			c.shown.textContent = text;
+			el.style.width = width.toFixed(3) + 'em';
+		}
+
+		function count(el) {
+			var c = el.count, start = null;
+			requestAnimationFrame(function step(time) {
+				if (start === null) start = time;
+				var done = Math.min((time - start) / 1800, 1);
+				c.shown.textContent = done < 1 ? c.before + Math.round(c.to * (1 - Math.pow(1 - done, 3))).toLocaleString('en') + c.after : c.real;
+				if (done < 1) requestAnimationFrame(step);
+			});
+		}
 	})();
 </script>

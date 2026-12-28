@@ -7,6 +7,7 @@
       "amount": "$25",
       "text": "gives one child a complete school kit: uniform, shoes, backpack, books and pens."
     },
+    "sign": "A school kit for one child",
     "intro": "Children in Karamoja turn up to school without the basics: no backpack, no books, not even a pencil. A school kit gives a child the tools and the dignity to learn.",
     "provides": [
       "Pencils, pens and rulers",
@@ -42,6 +43,7 @@
       "amount": "$40",
       "text": "feeds one child for a month, with daily porridge, balanced meals and clean water."
     },
+    "sign": "A month of meals for one child",
     "intro": "Children in Karamoja go to sleep hungry, facing malnutrition, stunted growth and illness that could be prevented. Regular, nourishing food changes that.",
     "provides": [
       "Daily porridge and balanced meals",
@@ -73,6 +75,7 @@
       "amount": "$50",
       "text": "gives one family access to clean, safe water close to home."
     },
+    "sign": "Clean water for one family",
     "intro": "Across Karamoja, women and children walk miles in search of water, and often return with water that spreads disease. We repair community boreholes for drinking water and build valley dams that store rain for farming and livestock.",
     "provides": [
       "Safe borehole water for drinking and cooking",
