@@ -264,6 +264,22 @@ a { color: inherit; }
 .band + .band:not(.band + .band + .band) :is(ul, li) { border-color: rgb(255 255 255 / .24); }
 .band + .band:not(.band + .band + .band) .btn:hover { background: var(--white); color: var(--ink); }
 .band + .band:not(.band + .band + .band) :focus-visible { outline-color: var(--sun); }
+/* About us: finished projects, video and photos */
+.about__intro > img { object-position: 50% 0; }
+.projects { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 1fr); gap: clamp(14px, 1.8vw, 24px); margin-top: clamp(28px, 3.6vw, 52px); overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 28px; scrollbar-width: thin; scrollbar-color: var(--green) transparent; }
+.project { position: relative; display: flex; align-items: flex-end; min-width: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 28px; background: var(--ink); color: var(--white); scroll-snap-align: start; }
+.project img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
+/* The shade is part of the text box, so it always reaches as high as the words do. */
+.project div { position: relative; z-index: 1; width: 100%; padding: 96px clamp(20px, 2.2vw, 32px) clamp(20px, 2.2vw, 32px); background: linear-gradient(to top, rgb(17 15 14 / .94), rgb(17 15 14 / .8) calc(100% - 96px), transparent); }
+.project h3 { color: var(--white); }
+.project p { margin-top: 10px; line-height: 1.5; }
+.project__figure { font-weight: 600; }
+.project__figure strong { display: block; color: var(--sun); font: 700 clamp(3rem, 5vw, 4.5rem)/1.05 var(--display); letter-spacing: -.04em; }
+.film p { max-width: 36em; margin-top: 16px; }
+.film video { display: block; width: 100%; height: auto; margin-top: clamp(28px, 3.6vw, 52px); border-radius: var(--radius); background: var(--ink); }
+.photos.photos--four { grid-template-columns: repeat(4, 1fr); }
+.photos__more { margin-top: 32px; }
+
 /* Contact form */
 .form { padding: clamp(22px, 3vw, 44px); border-radius: 28px; background: var(--cream); scroll-margin-top: calc(var(--bar) + 20px); }
 .form h2 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
@@ -384,6 +400,9 @@ a { color: inherit; }
 	.page-head--photo::after { background: linear-gradient(rgb(17 15 14 / .76), rgb(17 15 14 / .56) 76px, transparent 150px, transparent 210px, rgb(17 15 14 / .78) 330px, var(--ink) 408px); }
 	.page-head .wrap { padding-right: 0; }
 	.photos { gap: 8px; }
+	.photos.photos--four { grid-template-columns: repeat(2, 1fr); }
+	.projects { grid-auto-columns: 82%; }
+	.project { aspect-ratio: auto; min-height: 440px; }
 	.photos img { border-radius: 8px; }
 	.actions .btn { width: 100%; }
 	.ask .btn { justify-self: start; }

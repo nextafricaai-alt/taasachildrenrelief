@@ -1,5 +1,13 @@
 {
   "title": "Making a difference, changing lives, building hope",
+  "hero": {
+    "file": "hero-team.webp",
+    "small": "hero-team-small.webp",
+    "alt": "Volunteers in bright green shirts, waving",
+    "tint": "green",
+    "focus": "50% 45%",
+    "focus_phone": "75% 0"
+  },
   "intro": [
     "Taasa Children Relief is a non-profit humanitarian organisation founded in 2022 by Kavuma Kelvin David. Based in Kampala, we are committed to improving the lives of vulnerable children and underserved communities across Uganda.",
     "Through education, healthcare and nutrition, and climate action, we address the challenges that affect children’s wellbeing and create opportunities for a brighter future."
@@ -7,6 +15,87 @@
   "photo": {
     "file": "volunteers.webp",
     "alt": "Four volunteers holding packed relief boxes"
+  },
+  "projects": {
+    "title": "Finished projects",
+    "items": [
+      {
+        "title": "School meals",
+        "number": "250+",
+        "label": "children getting school meals",
+        "summary": "Regular, nourishing food so that children can stay in class and learn.",
+        "photo": {
+          "file": "school-queue.webp",
+          "alt": "Children lining up outside a school building",
+          "focus": "38% 50%"
+        }
+      },
+      {
+        "title": "Food relief",
+        "number": "130+",
+        "label": "households given food relief",
+        "summary": "Packs of food and essentials, handed directly to families who had little to eat.",
+        "photo": {
+          "file": "food-delivery.webp",
+          "alt": "Relief supplies being unloaded from a truck",
+          "focus": "62% 50%"
+        }
+      },
+      {
+        "title": "Tree planting",
+        "number": "400+",
+        "label": "trees planted in communities",
+        "summary": "Planted together with communities, to restore land and protect what children will depend on.",
+        "photo": {
+          "file": "solar-borehole.webp",
+          "alt": "Children collecting water at a borehole with a solar panel",
+          "focus": "42% 50%"
+        }
+      }
+    ]
+  },
+  "video": {
+    "title": "See a delivery day",
+    "text": "From packing school supplies to the moment children lift their boxes.",
+    "file": "video/taasa-school-boxes.mp4",
+    "poster": "img/video-poster.webp"
+  },
+  "gallery": {
+    "title": "Our work in pictures",
+    "photos": [
+      {
+        "file": "christmas-children.webp",
+        "alt": "Children and Taasa team members in Christmas hats, waving"
+      },
+      {
+        "file": "health-visit.webp",
+        "alt": "A Taasa team member sitting with mothers and a young child"
+      },
+      {
+        "file": "playground.webp",
+        "alt": "Children playing on a seesaw in a school yard"
+      },
+      {
+        "file": "school-lesson.webp",
+        "alt": "Children sitting under trees facing a blackboard"
+      },
+      {
+        "file": "nutrition-visit.webp",
+        "alt": "Taasa team members sharing nutrition supplies with mothers"
+      },
+      {
+        "file": "swings.webp",
+        "alt": "Children playing on swings under the trees"
+      },
+      {
+        "file": "school-assembly.webp",
+        "alt": "A large crowd of children gathered under trees"
+      },
+      {
+        "file": "water-supply.webp",
+        "alt": "Water flowing from a pipe beside a field"
+      }
+    ]
   },
   "approach": {
     "title": "Compassionate solutions for lasting impact",
@@ -16,13 +105,5 @@
       "alt": "Children lifting Taasa Children Relief boxes above their heads"
     }
   },
-  "pillars_title": "Three pillars, one purpose",
-  "hero": {
-    "file": "hero-team.webp",
-    "small": "hero-team-small.webp",
-    "alt": "Volunteers in bright green shirts, waving",
-    "tint": "green",
-    "focus": "50% 45%",
-    "focus_phone": "75% 0"
-  }
+  "pillars_title": "Three pillars, one purpose"
 }

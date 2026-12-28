@@ -21,5 +21,6 @@ Options -Indexes
 	ExpiresByType image/png "access plus 1 year"
 	ExpiresByType font/woff2 "access plus 1 year"
 	ExpiresByType font/ttf "access plus 1 year"
+	ExpiresByType video/mp4 "access plus 1 year"
 	ExpiresByType text/css "access plus 1 year"
 </IfModule>
