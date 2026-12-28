@@ -33,10 +33,10 @@ Every push to `main` that changes `public/` uploads it over FTPS. To list the ch
 
 Settings, under Settings > Secrets and variables > Actions:
 
-- Secrets: `FTP_SERVER` (the `srv….hstgr.io` name, not the IP address), `FTP_USERNAME`, `FTP_PASSWORD`
+- Secrets: `FTP_SERVER` (the IP address from hPanel, or the `srv….hstgr.io` name), `FTP_USERNAME`, `FTP_PASSWORD`
 - Variable: `FTP_SERVER_DIR`, `./` if the FTP account opens inside `public_html`, otherwise `public_html/`
 
-To deploy from a computer instead, copy `.env.example` to `.env`, fill it in and run `npm run deploy:check`, then `npm run deploy`.
+To deploy from a computer instead, copy `.env.example` to `.env`, fill it in (this needs the `srv….hstgr.io` name, not the IP) and run `npm run deploy:check`, then `npm run deploy`.
 
 ## Planned: website editor
 

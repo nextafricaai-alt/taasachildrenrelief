@@ -37,12 +37,26 @@ jobs:
             *) echo "::error::Set the repository variable FTP_SERVER_DIR to the web folder, ending in a slash: ./ if the FTP account opens inside public_html, otherwise public_html/"; exit 1 ;;
           esac
 
+      # Hostinger's certificate covers *.hstgr.io, not IP addresses. If FTP_SERVER is an
+      # IP, give it such a name on this runner so the certificate is still fully checked.
+      - name: Name the server
+        id: server
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [[ "$FTP_SERVER" =~ ^[0-9]+(\.[0-9]+){3}$ ]]; then
+            echo "$FTP_SERVER taasa-ftp.hstgr.io" | sudo tee -a /etc/hosts > /dev/null
+            echo "host=taasa-ftp.hstgr.io" >> "$GITHUB_OUTPUT"
+          else
+            echo "host=$FTP_SERVER" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Upload over FTPS
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
           protocol: ftps
           security: ${{ vars.FTP_SECURITY || 'strict' }}
-          server: ${{ secrets.FTP_SERVER }}
+          server: ${{ steps.server.outputs.host }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: public/
