@@ -23,8 +23,8 @@ if (missing.length) {
   console.error(`Missing in .env: ${missing.join(", ")}`);
   process.exit(1);
 }
-if (!FTP_SERVER_DIR.endsWith("/wp-content/themes/taasa/")) {
-  console.error("FTP_SERVER_DIR must end in /wp-content/themes/taasa/");
+if (!FTP_SERVER_DIR.endsWith("/") || FTP_SERVER_DIR.includes("wp-content")) {
+  console.error("FTP_SERVER_DIR must be the site folder, ending in a slash, for example public_html/");
   process.exit(1);
 }
 
@@ -35,6 +35,6 @@ await deploy({
   protocol: "ftps",
   security: FTP_SECURITY || "strict",
   "local-dir": "theme/taasa/",
-  "server-dir": FTP_SERVER_DIR,
+  "server-dir": `${FTP_SERVER_DIR}wp-content/themes/taasa/`,
   "dry-run": process.argv.includes("--dry-run"),
 });

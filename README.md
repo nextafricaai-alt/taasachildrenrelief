@@ -26,7 +26,7 @@ Get the FTP host, username, password and folder from hPanel > Files > FTP Accoun
 **From GitHub.** Under Settings > Secrets and variables > Actions, add:
 
 - Secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`
-- Variable: `FTP_SERVER_DIR`, ending in `/wp-content/themes/taasa/`
+- Variable: `FTP_SERVER_DIR`, the site's folder ending in a slash: `public_html/`, or `/` if the FTP account opens inside it. The deploy adds `wp-content/themes/taasa/`.
 
 Every push to `main` that changes the theme then uploads it. To preview, run the workflow by hand with "dry-run" on.
 
