@@ -2,17 +2,38 @@
 
 <footer class="foot">
 	<div class="wrap foot__in">
-		<img src="<?= e( asset( 'img/logo-light.png' ) ) ?>" alt="Taasa Children Relief" width="350" height="100" loading="lazy">
-		<address>
-			<a href="tel:<?= e( preg_replace( '/[^+0-9]/', '', $site['phone'] ) ) ?>"><?= e( $site['phone'] ) ?></a>
-			<a href="mailto:<?= e( $site['email'] ) ?>"><?= e( $site['email'] ) ?></a>
-			<span><?= e( $site['location'] ) ?></span>
-		</address>
-		<nav aria-label="Footer">
+		<div class="foot__about">
+			<img src="<?= e( asset( 'img/logo-light.png' ) ) ?>" alt="Taasa Children Relief" width="350" height="100" loading="lazy">
+			<p>Supporting vulnerable children and families in Uganda.</p>
+			<a class="btn btn--sun" href="/donate">Donate</a>
+			<?php require __DIR__ . '/social.php'; ?>
+		</div>
+		<nav aria-labelledby="foot-explore">
+			<h2 id="foot-explore">Explore</h2>
 			<?php foreach ( $nav + $more_nav as $url => $label ) : ?>
 				<a href="<?= e( $url ) ?>"><?= e( $label ) ?></a>
 			<?php endforeach; ?>
 		</nav>
+		<div class="foot__pair">
+			<nav aria-labelledby="foot-programmes">
+				<h2 id="foot-programmes">Programmes</h2>
+				<?php foreach ( content( 'programmes' ) as $slug => $item ) : ?>
+					<a href="/programmes/<?= e( $slug ) ?>"><?= e( $item['title'] ) ?></a>
+				<?php endforeach; ?>
+			</nav>
+			<nav aria-labelledby="foot-give">
+				<h2 id="foot-give">Give</h2>
+				<?php foreach ( content( 'campaigns' ) as $slug => $item ) : ?>
+					<a href="/give/<?= e( $slug ) ?>"><?= e( $item['title'] ) ?></a>
+				<?php endforeach; ?>
+			</nav>
+		</div>
+		<address>
+			<h2>Contact</h2>
+			<a href="tel:<?= e( preg_replace( '/[^+0-9]/', '', $site['phone'] ) ) ?>"><?= e( $site['phone'] ) ?></a>
+			<a href="mailto:<?= e( $site['email'] ) ?>"><?= e( $site['email'] ) ?></a>
+			<span><?= e( $site['location'] ) ?></span>
+		</address>
 	</div>
 	<p class="wrap foot__legal">&copy; <?= date( 'Y' ) ?> <?= e( $site['name'] ) ?></p>
 </footer>
