@@ -10,7 +10,8 @@
         "focus": "100% 50%",
         "focus_phone": "85% 20%",
         "zoom_phone": 1.7,
-        "look": "mono"
+        "look": "mono",
+        "zoom": 1.06
       },
       {
         "word": "hope",
@@ -18,7 +19,8 @@
         "alt": "Three smiling boys holding boxes of supplies from Taasa Children Relief",
         "focus": "87% 50%",
         "focus_phone": "100% 40%",
-        "zoom_phone": 1.2
+        "zoom_phone": 1.2,
+        "zoom": 1.24
       },
       {
         "word": "today",
@@ -27,7 +29,8 @@
         "focus": "72% 50%",
         "focus_phone": "60% 87%",
         "zoom_phone": 1.5,
-        "look": "teal"
+        "look": "teal",
+        "zoom": 1.24
       }
     ]
   },

@@ -1,5 +1,6 @@
 @font-face { font-family: Onest; src: url(../fonts/onest-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Inter; src: url(../fonts/inter-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Alumni Sans"; src: url(../fonts/alumni-sans.ttf) format("truetype"); font-weight: 100 900; font-display: swap; }
 
 /* Brand values carried over from the previous website. The gold, deep green and warm off-white are its own colours; only the logo keeps the brighter #FFF200.
    Yellow is the accent, not a background: keep it for the main action, the road sign and small marks. */
@@ -80,14 +81,16 @@ a { color: inherit; }
 .hero { position: relative; height: calc(clamp(560px, 100svh - var(--impact), 1000px) + var(--curve)); overflow: hidden; background: var(--ink); }
 .hero__photos, .hero h1 { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .hero__photos div { position: relative; isolation: isolate; min-height: 0; overflow: hidden; }
-.hero__photos img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
+/* The zoom grows from the bottom, which lifts faces above the words. */
+.hero__photos img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); transform: scale(var(--zoom)); transform-origin: 50% 95%; }
 /* Photo looks, chosen per photo in home.json ("look"). */
-.look-mono img { filter: grayscale(1) contrast(1.08); }
+.look-mono img { filter: grayscale(1) brightness(.86) contrast(1.08); }
 .look-teal img { filter: brightness(1.32) contrast(1.14); }
 .look-teal::before { content: ""; position: absolute; z-index: 1; inset: 0; background: #0E8C86; mix-blend-mode: color; opacity: .62; }
 /* Only enough shade to read the menu and the words. */
-.hero__photos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(17 15 14 / .72), rgb(17 15 14 / .5) 76px, transparent 170px), linear-gradient(to top, rgb(17 15 14 / .6), rgb(17 15 14 / .42) 42%, transparent 66%); }
-.hero h1 { align-items: end; padding-bottom: calc(var(--curve) + 128px); color: var(--white); font-weight: 800; font-size: clamp(3.5rem, 8.6vw, 8.5rem); line-height: 1; letter-spacing: -.035em; text-align: center; text-transform: uppercase; }
+.hero__photos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(17 15 14 / .72), rgb(17 15 14 / .5) 76px, transparent 170px), linear-gradient(to top, rgb(17 15 14 / .5), rgb(17 15 14 / .42) 50%, transparent 74%); }
+/* Tall, narrow capitals, a little below the middle so faces stay clear. */
+.hero h1 { top: 14%; bottom: var(--curve); align-items: center; color: var(--white); font: 750 min(13vw, 30svh)/.8 "Alumni Sans", Impact, sans-serif; letter-spacing: .005em; text-align: center; text-transform: uppercase; }
 .hero h1 span { animation: word-in .7s both; }
 .hero h1 span:nth-child(2) { animation-delay: .25s; }
 .hero h1 span:nth-child(3) { animation-delay: .5s; }
@@ -291,7 +294,7 @@ a { color: inherit; }
 	.hero__photos img { object-position: var(--focus-phone); transform: scale(var(--zoom-phone)); transform-origin: var(--focus-phone); }
 	.hero__photos::after { background: linear-gradient(rgb(17 15 14 / .72), rgb(17 15 14 / .5) 76px, transparent 130px); }
 	.hero__photos div::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(to top right, rgb(17 15 14 / .82) 12%, rgb(17 15 14 / .5) 42%, transparent 66%); }
-	.hero h1 { padding: 0 20px; font-size: clamp(3.25rem, 17vw, 5rem); text-align: left; }
+	.hero h1 { padding: 0 20px; top: 0; bottom: 0; font-size: min(29vw, 16svh); text-align: left; align-items: end; }
 	.hero h1 span { padding-bottom: 10px; }
 	.hero h1 span:last-child { padding-bottom: calc(var(--curve) + 88px); }
 	.hero .btn { left: 20px; right: 20px; bottom: calc(var(--curve) + 20px); transform: none; }

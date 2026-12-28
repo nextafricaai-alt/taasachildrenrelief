@@ -23,6 +23,7 @@ Run `npm install` once, then `npm run dev`, and open http://127.0.0.1:8080. You 
 | Cream | `#F8F6E8` |
 | Sand | `#E8E4D2` |
 | Headings and buttons | Onest 700 |
+| Three words in the hero | Alumni Sans 750 |
 | Body | Inter 400, 16 to 17px |
 
 Yellow is a background or a marker, never text on white. The diamond and post come from the logo.
