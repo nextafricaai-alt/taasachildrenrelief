@@ -1,7 +1,7 @@
 <section class="hero">
 	<div class="hero__photos">
 		<?php foreach ( $home['hero']['photos'] as $photo ) : ?>
-			<div style="--focus: <?= e( $photo['focus'] ) ?>; --focus-phone: <?= e( $photo['focus_phone'] ) ?>; --zoom-phone: <?= e( (string) $photo['zoom_phone'] ) ?>"><?php photo( $photo, true ); ?></div>
+			<div<?= isset( $photo['look'] ) ? ' class="look-' . e( $photo['look'] ) . '"' : '' ?> style="--focus: <?= e( $photo['focus'] ) ?>; --focus-phone: <?= e( $photo['focus_phone'] ) ?>; --zoom-phone: <?= e( (string) $photo['zoom_phone'] ) ?>"><?php photo( $photo, true ); ?></div>
 		<?php endforeach; ?>
 	</div>
 	<h1>

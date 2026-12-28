@@ -9,7 +9,8 @@
         "alt": "A group of volunteers in bright green shirts, smiling and waving outdoors",
         "focus": "100% 50%",
         "focus_phone": "85% 20%",
-        "zoom_phone": 1.7
+        "zoom_phone": 1.7,
+        "look": "mono"
       },
       {
         "word": "hope",
@@ -25,7 +26,8 @@
         "alt": "Smiling children holding Taasa Children Relief boxes above their heads",
         "focus": "72% 50%",
         "focus_phone": "60% 87%",
-        "zoom_phone": 1.5
+        "zoom_phone": 1.5,
+        "look": "teal"
       }
     ]
   },
