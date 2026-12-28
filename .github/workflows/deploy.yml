@@ -1,9 +1,9 @@
-name: Deploy theme to Hostinger
+name: Deploy site to Hostinger
 
 on:
   push:
     branches: [main]
-    paths: ["theme/taasa/**"]
+    paths: ["public/**"]
   workflow_dispatch:
     inputs:
       dry-run:
@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-theme
+  group: deploy-site
   cancel-in-progress: false
 
 jobs:
@@ -26,16 +26,15 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Check PHP syntax
-        run: find theme/taasa -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: find public -name '*.php' -print0 | xargs -0 -n1 php -l
 
       - name: Check settings
         env:
           SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
         run: |
           case "$SERVER_DIR" in
-            *wp-content*) echo "::error::FTP_SERVER_DIR should be the site folder only, for example public_html/"; exit 1 ;;
             */) ;;
-            *) echo "::error::Set the repository variable FTP_SERVER_DIR to the site folder, ending in a slash, for example public_html/"; exit 1 ;;
+            *) echo "::error::Set the repository variable FTP_SERVER_DIR to the web folder, ending in a slash: ./ if the FTP account opens inside public_html, otherwise public_html/"; exit 1 ;;
           esac
 
       - name: Upload over FTPS
@@ -46,6 +45,6 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: theme/taasa/
-          server-dir: ${{ vars.FTP_SERVER_DIR }}wp-content/themes/taasa/
+          local-dir: public/
+          server-dir: ${{ vars.FTP_SERVER_DIR }}
           dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}

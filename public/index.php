@@ -1,0 +1,44 @@
+<?php
+/** Front controller: every page request arrives here (see .htaccess). */
+
+declare(strict_types=1);
+
+require __DIR__ . '/app/bootstrap.php';
+
+$path = trim( rawurldecode( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH ) ), '/' );
+$slug = basename( $path );
+
+// Addresses used by the old WordPress site.
+$moved = array(
+	'about-us1'                                             => '/about',
+	'contact-us1'                                           => '/contact',
+	'donate'                                                => '/#donate',
+	'donation'                                              => '/#donate',
+	'back-to-school-campaign'                               => '/give/back-to-school',
+	'feed-a-vulnerable-child'                               => '/give/feed-a-child',
+	'clean-water-valley-dams-campaign'                      => '/give/clean-water',
+	'what-we-do__trashed/education-for-vulnerable-children' => '/programmes/education',
+	'what-we-do__trashed/health-and-nutrition-program'      => '/programmes/health-and-nutrition',
+	'what-we-do__trashed/climate-resilient-program'         => '/programmes/climate',
+);
+if ( isset( $moved[ $path ] ) ) {
+	header( 'Location: ' . $moved[ $path ], true, 301 );
+	exit;
+}
+
+if ( '' === $path ) {
+	render( 'home', array( 'home' => content( 'home' ) ) );
+} elseif ( 'about' === $path ) {
+	render( 'about', array( 'about' => content( 'about' ), 'title' => 'About us' ) );
+} elseif ( 'contact' === $path ) {
+	render( 'contact', array( 'title' => 'Contact us' ) );
+} elseif ( "programmes/$slug" === $path && isset( content( 'programmes' )[ $slug ] ) ) {
+	$programme = content( 'programmes' )[ $slug ];
+	render( 'programme', array( 'slug' => $slug, 'programme' => $programme, 'title' => $programme['title'], 'description' => $programme['summary'] ) );
+} elseif ( "give/$slug" === $path && isset( content( 'campaigns' )[ $slug ] ) ) {
+	$campaign = content( 'campaigns' )[ $slug ];
+	render( 'campaign', array( 'campaign' => $campaign, 'title' => $campaign['heading'], 'description' => $campaign['intro'] ) );
+} else {
+	http_response_code( 404 );
+	render( 'not-found', array( 'title' => 'Page not found' ) );
+}

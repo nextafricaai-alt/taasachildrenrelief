@@ -1,7 +1,7 @@
 @font-face { font-family: Onest; src: url(../fonts/onest-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Inter; src: url(../fonts/inter-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 
-/* Brand values taken from the existing site's Elementor kit. */
+/* Brand values carried over from the previous website. */
 :root {
 	--sun: #FFF200;
 	--ink: #110F0E;
@@ -17,7 +17,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: var(--bar); -webkit-text-size-adjust: 100%; }
+html { background: var(--ink); scroll-behavior: smooth; scroll-padding-top: var(--bar); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--white); color: var(--text); font: 400 1.0625rem/1.65 var(--body); }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
@@ -47,13 +47,13 @@ a { color: inherit; }
 
 /* Header */
 .top { position: sticky; top: 0; z-index: 10; background: var(--sun); }
-.admin-bar .top { top: 32px; }
 .top__in { display: flex; align-items: center; gap: 28px; min-height: var(--bar); }
 .top__logo { margin-right: auto; }
 .top__logo img { width: 189px; }
 .top__nav { display: flex; gap: 28px; }
 .top__nav a { padding-block: 12px; color: var(--ink); font: 600 1rem/1.3 var(--display); text-decoration: none; }
 .top__nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.top__nav a[aria-current], .menu nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .top__give { padding: 14px 24px; }
 .menu { display: none; }
 
@@ -116,6 +116,41 @@ a { color: inherit; }
 .partner li { padding-block: 6px; }
 .partner li::before { top: calc(6px + .825em - 6px); background: var(--sun); border: 2px solid var(--ink); }
 
+/* Inner pages */
+.page-head { padding-block: clamp(48px, 7vw, 104px) clamp(48px, 6vw, 88px); background: var(--sun); }
+.page-head h1 { max-width: 15em; }
+.page-head p { max-width: 38em; margin-top: 24px; color: var(--ink); font-size: 1.1875rem; }
+.section { padding-block: var(--space); }
+.section--cream { background: var(--cream); }
+.partner--flush { padding-top: 0; }
+.prose { max-width: 40em; }
+.prose p { margin-top: 16px; }
+.prose p:first-child { margin-top: 0; }
+.prose .btn { margin-block: 28px 12px; }
+.prose--lead p:first-child { color: var(--ink); font: 500 1.3125rem/1.5 var(--display); }
+.split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px, 6vw, 96px); }
+.split--top { align-items: start; }
+.split > img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--radius); }
+.split--flip > img { order: -1; }
+.areas { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 56px) clamp(28px, 6vw, 96px); margin-top: clamp(32px, 5vw, 56px); }
+.areas h3, .faqs summary { font-size: 1.375rem; }
+.areas p { margin-top: 10px; }
+.ask, .campaign { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px clamp(28px, 6vw, 96px); }
+.ask .gift__lead, .campaign .gift__lead { max-width: 28em; margin-top: 0; }
+.campaign { grid-template-columns: 1fr 1fr; align-items: center; }
+.gift--plain, .gift--plain:first-child, .gift--plain:last-child { display: block; padding: 0; border: 0; }
+.gift--plain ul { margin-top: 0; }
+.gift--plain li { grid-template-columns: 5.6em 1fr; }
+.faqs { display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px clamp(28px, 6vw, 96px); }
+.faqs details { border-bottom: 1px solid #CFCAB3; }
+.faqs details:first-child { border-top: 1px solid #CFCAB3; }
+.faqs summary { padding-block: 18px; color: var(--ink); font-family: var(--display); font-weight: 600; line-height: 1.3; cursor: pointer; }
+.faqs details p { max-width: 40em; padding-bottom: 22px; }
+.details > div { padding-block: 14px; border-top: 1px solid #CFCAB3; }
+.details > div:last-child { border-bottom: 1px solid #CFCAB3; }
+.details dd { color: var(--ink); font: 600 1.1875rem/1.4 var(--display); overflow-wrap: anywhere; }
+.details--large dd { font-size: clamp(1.25rem, 2.2vw, 1.75rem); }
+
 /* Footer */
 .foot { padding-block: 64px 28px; background: var(--ink); color: var(--sand); }
 .foot__in { display: grid; grid-template-columns: auto 1fr auto; gap: 40px clamp(32px, 7vw, 112px); }
@@ -137,21 +172,22 @@ a { color: inherit; }
 	.menu[open] summary { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 	.menu nav { position: absolute; inset: 100% 0 auto; display: grid; padding: 4px 20px 20px; background: var(--sun); border-bottom: 2px solid var(--ink); }
 	.menu nav a { padding-block: 13px; color: var(--ink); font: 600 1.25rem/1.3 var(--display); text-decoration: none; }
-	.hero__in, .about__in, .programme, .partner__in, .give__list, .foot__in { grid-template-columns: minmax(0, 1fr); }
+	.hero__in, .about__in, .programme, .partner__in, .give__list, .foot__in, .split, .areas, .ask, .campaign, .faqs { grid-template-columns: minmax(0, 1fr); }
 	.hero__text { padding-block: 32px 0; }
 	.sign { --face: min(62vw, 400px); min-height: calc(var(--face) * 1.62); }
 	.sign__face { border-width: 9px; border-radius: 32px; }
 	.programme:nth-of-type(even) .programme__photo { order: 0; }
+	.split--flip > img { order: 0; }
 	.about__photo img { aspect-ratio: 4 / 3; }
-	.gift, .gift:first-child, .gift:last-child { display: block; padding: 40px 0; border-left: 0; border-top: 1px solid var(--text); }
-	.gift:first-child { padding-top: 0; border-top: 0; }
-	.gift:last-child { padding-bottom: 0; }
+	.give__list .gift { display: block; padding: 40px 0; border-left: 0; border-top: 1px solid var(--text); }
+	.give__list .gift:first-child { padding-top: 0; border-top: 0; }
+	.give__list .gift:last-child { padding-bottom: 0; }
 }
 @media (max-width: 599px) {
 	.figures { grid-template-columns: 1fr; gap: 16px; }
 	.actions .btn { width: 100%; }
+	.ask .btn { justify-self: start; }
 }
-@media (max-width: 782px) { .admin-bar .top { top: 0; } }
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }
 	.btn { transition: none; }

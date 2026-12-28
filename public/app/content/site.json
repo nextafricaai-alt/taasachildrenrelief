@@ -1,0 +1,16 @@
+{
+  "name": "Taasa Children Relief",
+  "url": "https://taasachildrenrelief.org",
+  "description": "Taasa Children Relief supports vulnerable children and families in Uganda through education, health and nutrition, and climate action.",
+  "phone": "+256 775 188099",
+  "email": "info@taasachildrenrelief.org",
+  "location": "Kitebi Star, Bunamwaya, Kampala District, Uganda",
+  "bank": {
+    "account_name": "Taasa Children Relief",
+    "bank_name": "Standard Chartered Bank",
+    "swift": "SCBLUGKA",
+    "country": "Uganda",
+    "account_usd": "",
+    "account_ugx": ""
+  }
+}

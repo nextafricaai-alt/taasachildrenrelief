@@ -1,9 +1,17 @@
 # Taasa Children Relief website
 
-WordPress child theme for the redesign. The site runs WordPress with the Lenity theme, Elementor, ElementsKit, GiveWP and Contact Form 7. None of those are stored here.
+A standalone PHP site with no framework, database or WordPress. Everything in `public/` is uploaded to the web folder on Hostinger.
 
-- `theme/taasa/` is the child theme (needs `lenity` installed). It replaces the homepage. All other pages keep their current design until they are rebuilt.
-- `theme/taasa/inc/content.php` holds the homepage wording, figures and gift amounts.
+- `public/app/content/*.json` holds all wording, figures, gift amounts and contact details.
+- `public/app/views/` holds the page templates.
+- `public/index.php` maps addresses to pages and redirects the old WordPress addresses.
+- `public/assets/` holds styles, fonts and photos.
+
+Bank account numbers go in `public/app/content/site.json` (`account_usd`, `account_ugx`). While they are empty, campaign pages ask donors to email for them.
+
+## Preview
+
+Run `npm install` once, then `npm run dev`, and open http://127.0.0.1:8080. You do not need PHP installed.
 
 ## Brand
 
@@ -19,24 +27,17 @@ WordPress child theme for the redesign. The site runs WordPress with the Lenity 
 
 Yellow is a background or a marker, never text on white. The diamond and post come from the logo.
 
-## Deploy over FTPS
+## Deploy
 
-Get the FTP host, username, password and folder from hPanel > Files > FTP Accounts.
+Every push to `main` that changes `public/` uploads it over FTPS. To list the changes without uploading, run the "Deploy site to Hostinger" workflow by hand with dry-run ticked.
 
-**From GitHub.** Under Settings > Secrets and variables > Actions, add:
+Settings, under Settings > Secrets and variables > Actions:
 
-- Secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`
-- Variable: `FTP_SERVER_DIR`, the site's folder ending in a slash: `public_html/`, or `/` if the FTP account opens inside it. The deploy adds `wp-content/themes/taasa/`.
+- Secrets: `FTP_SERVER` (the `srv….hstgr.io` name, not the IP address), `FTP_USERNAME`, `FTP_PASSWORD`
+- Variable: `FTP_SERVER_DIR`, `./` if the FTP account opens inside `public_html`, otherwise `public_html/`
 
-Every push to `main` that changes the theme then uploads it. To preview, run the workflow by hand with "dry-run" on.
+To deploy from a computer instead, copy `.env.example` to `.env`, fill it in and run `npm run deploy:check`, then `npm run deploy`.
 
-**From this computer.** Copy `.env.example` to `.env`, fill it in, then run `npm install`, `npm run deploy:check` and `npm run deploy`.
+## Planned: website editor
 
-## Go live
-
-1. Back up the site in hPanel.
-2. Deploy, then open Appearance > Themes > Taasa Children Relief > Live Preview.
-3. Activate it. Check the menus, header and one donation page, since theme settings can reset on a switch.
-4. Purge the LiteSpeed cache. Do this after each later deploy too.
-
-To undo, activate Lenity again.
+Deploys overwrite `public/app/content/` when those files change in git. Before the editor goes live, its saved content needs a place on the server that deploys never touch.

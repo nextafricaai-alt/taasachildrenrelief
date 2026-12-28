@@ -1,4 +1,4 @@
-// Upload the theme from this computer over FTPS, using the settings in .env.
+// Upload the site from this computer over FTPS, using the settings in .env.
 //   npm run deploy:check   list the changes, upload nothing
 //   npm run deploy         upload the changes
 // Uses the same engine and server-side state file as the GitHub workflow.
@@ -23,8 +23,8 @@ if (missing.length) {
   console.error(`Missing in .env: ${missing.join(", ")}`);
   process.exit(1);
 }
-if (!FTP_SERVER_DIR.endsWith("/") || FTP_SERVER_DIR.includes("wp-content")) {
-  console.error("FTP_SERVER_DIR must be the site folder, ending in a slash, for example public_html/");
+if (!FTP_SERVER_DIR.endsWith("/")) {
+  console.error("FTP_SERVER_DIR must be the web folder, ending in a slash, for example ./ or public_html/");
   process.exit(1);
 }
 
@@ -34,7 +34,7 @@ await deploy({
   password: FTP_PASSWORD,
   protocol: "ftps",
   security: FTP_SECURITY || "strict",
-  "local-dir": "theme/taasa/",
-  "server-dir": `${FTP_SERVER_DIR}wp-content/themes/taasa/`,
+  "local-dir": "public/",
+  "server-dir": FTP_SERVER_DIR,
   "dry-run": process.argv.includes("--dry-run"),
 });

@@ -4,10 +4,13 @@
   "type": "module",
   "engines": { "node": ">=20.12" },
   "scripts": {
+    "dev": "node scripts/dev.mjs",
     "deploy": "node scripts/deploy.mjs",
     "deploy:check": "node scripts/deploy.mjs --dry-run"
   },
   "devDependencies": {
+    "@php-wasm/node": "3.1.73",
+    "@php-wasm/universal": "3.1.73",
     "@samkirkland/ftp-deploy": "1.2.5"
   }
 }

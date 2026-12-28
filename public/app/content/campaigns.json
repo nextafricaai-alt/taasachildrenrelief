@@ -1,0 +1,103 @@
+{
+  "back-to-school": {
+    "title": "Back to school",
+    "heading": "Give a child what they need to start school",
+    "cta": "Give a school kit",
+    "lead": {
+      "amount": "$25",
+      "text": "gives one child a complete school kit: uniform, shoes, backpack, books and pens."
+    },
+    "intro": "Children in Karamoja turn up to school without the basics: no backpack, no books, not even a pencil. A school kit gives a child the tools and the dignity to learn.",
+    "provides": [
+      "Pencils, pens and rulers",
+      "Exercise books",
+      "Shoes and uniform",
+      "Backpack",
+      "Water bottle"
+    ],
+    "tiers": [
+      {
+        "amount": "$100",
+        "text": "School kits for 4 children"
+      },
+      {
+        "amount": "$250",
+        "text": "School kits for 10 children"
+      },
+      {
+        "amount": "$12,500",
+        "text": "School kits for all 500 children in this campaign"
+      }
+    ],
+    "photo": {
+      "file": "school-lesson.webp",
+      "alt": "A large group of children sitting under trees facing a blackboard"
+    }
+  },
+  "feed-a-child": {
+    "title": "Feed a child",
+    "heading": "Help a hungry child grow, play and learn",
+    "cta": "Feed a child",
+    "lead": {
+      "amount": "$40",
+      "text": "feeds one child for a month, with daily porridge, balanced meals and clean water."
+    },
+    "intro": "Children in Karamoja go to sleep hungry, facing malnutrition, stunted growth and illness that could be prevented. Regular, nourishing food changes that.",
+    "provides": [
+      "Daily porridge and balanced meals",
+      "Therapeutic supplements for acute malnutrition",
+      "Clean, safe drinking water with meals",
+      "Staple food rations for vulnerable households",
+      "Nutrition guidance for caregivers and growth monitoring"
+    ],
+    "tiers": [
+      {
+        "amount": "$120",
+        "text": "A month of meals for 3 children"
+      },
+      {
+        "amount": "$400",
+        "text": "A month of meals for 10 children"
+      }
+    ],
+    "photo": {
+      "file": "food-delivery.webp",
+      "alt": "Relief supplies being unloaded from a truck and handed to families"
+    }
+  },
+  "clean-water": {
+    "title": "Clean water",
+    "heading": "Bring clean water close to home",
+    "cta": "Give clean water",
+    "lead": {
+      "amount": "$50",
+      "text": "gives one family access to clean, safe water close to home."
+    },
+    "intro": "Across Karamoja, women and children walk miles in search of water, and often return with water that spreads disease. We repair community boreholes for drinking water and build valley dams that store rain for farming and livestock.",
+    "provides": [
+      "Safe borehole water for drinking and cooking",
+      "Borehole repairs, spare parts and pump maintenance",
+      "Valley dams that harvest rainwater",
+      "Year-round water for small farms and livestock",
+      "Training for local water committees"
+    ],
+    "tiers": [
+      {
+        "amount": "$250",
+        "text": "Borehole parts, repairs and water testing"
+      },
+      {
+        "amount": "$1,000",
+        "text": "Earthworks and materials for a valley dam"
+      },
+      {
+        "amount": "$15,000",
+        "text": "A full borehole and valley dam project for a community"
+      }
+    ],
+    "photo": {
+      "file": "water-supply.webp",
+      "alt": "Two people in yellow shirts releasing water from a pipe beside a field"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "hero": {
+    "title": "Give hope. Change the life of a vulnerable child today.",
+    "text": "We support vulnerable children and families in Uganda through education, nutrition, healthcare and community development.",
+    "photo": {
+      "file": "boxes-boys.webp",
+      "alt": "Two smiling boys holding boxes of supplies from Taasa Children Relief"
+    }
+  },
+  "about": {
+    "title": "Transforming lives, one child at a time",
+    "lead": "Every child deserves education, nutritious food, proper healthcare and a safe place to grow up.",
+    "text": "Taasa Children Relief is a non-profit humanitarian organisation founded in 2022 by Kavuma Kelvin David. From our base in Kampala, we work with vulnerable children and underserved communities across Uganda.",
+    "photo": {
+      "file": "team-waving.webp",
+      "alt": "The Taasa Children Relief team in bright green shirts, waving outdoors"
+    }
+  },
+  "figures": [
+    {
+      "number": "250+",
+      "label": "children getting school meals"
+    },
+    {
+      "number": "130+",
+      "label": "households given food relief"
+    },
+    {
+      "number": "400+",
+      "label": "trees planted in communities"
+    }
+  ],
+  "programmes_title": "Three programmes, built around what children need",
+  "give": {
+    "title": "See what your gift will do",
+    "text": "Choose a campaign. Each page explains how to send your donation and how to get a receipt."
+  },
+  "partner": {
+    "title": "Partner with Taasa",
+    "text": "We bring communities, partners and compassionate people together to create lasting change for vulnerable children.",
+    "reasons": [
+      "We develop solutions around the real needs of communities.",
+      "We use resources responsibly and build trust.",
+      "We work with partners to create greater impact.",
+      "We welcome everyone who wants to contribute."
+    ],
+    "photo": {
+      "file": "volunteers.webp",
+      "alt": "Four Taasa volunteers holding packed relief boxes"
+    }
+  }
+}

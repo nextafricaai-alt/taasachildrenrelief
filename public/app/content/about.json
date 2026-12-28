@@ -1,0 +1,20 @@
+{
+  "title": "Making a difference, changing lives, building hope",
+  "intro": [
+    "Taasa Children Relief is a non-profit humanitarian organisation founded in 2022 by Kavuma Kelvin David. Based in Kampala, we are committed to improving the lives of vulnerable children and underserved communities across Uganda.",
+    "Through education, healthcare and nutrition, and climate action, we address the challenges that affect children’s wellbeing and create opportunities for a brighter future."
+  ],
+  "photo": {
+    "file": "team-waving.webp",
+    "alt": "The Taasa Children Relief team in bright green shirts, waving outdoors"
+  },
+  "approach": {
+    "title": "Compassionate solutions for lasting impact",
+    "text": "Our approach focuses on sustainable change: addressing root causes, empowering communities and delivering compassionate solutions.",
+    "photo": {
+      "file": "boxes-raised.webp",
+      "alt": "Children lifting Taasa Children Relief boxes above their heads"
+    }
+  },
+  "pillars_title": "Three pillars, one purpose"
+}
