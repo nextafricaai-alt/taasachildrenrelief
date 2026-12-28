@@ -1,31 +1,15 @@
 <section class="hero">
-	<div class="slides" role="group" aria-label="Photos of our work">
-		<?php foreach ( $home['hero']['photos'] as $n => $photo ) : ?>
-			<div class="slide<?= 0 === $n ? ' is-on' : '' ?>" style="--focus: <?= e( $photo['focus'] ) ?>; --focus-phone: <?= e( $photo['focus_phone'] ) ?>"><?php photo( $photo, 0 === $n ); ?></div>
+	<div class="hero__photos">
+		<?php foreach ( $home['hero']['photos'] as $photo ) : ?>
+			<div style="--focus: <?= e( $photo['focus'] ) ?>; --focus-phone: <?= e( $photo['focus_phone'] ) ?>; --zoom-phone: <?= e( (string) $photo['zoom_phone'] ) ?>"><?php photo( $photo, true ); ?></div>
 		<?php endforeach; ?>
 	</div>
-	<div class="wrap hero__in">
-		<h1><?= e( $home['hero']['title'] ) ?> <span><?= e( $home['hero']['title_more'] ) ?></span></h1>
-		<p><?= e( $home['hero']['text'] ) ?></p>
-		<div class="actions">
-			<a class="btn btn--sun" href="/donate">Donate today</a>
-			<a class="btn btn--light" href="#programmes">Explore our programmes</a>
-		</div>
-		<div class="slides__controls" hidden>
-			<?php foreach ( $home['hero']['photos'] as $n => $photo ) : ?>
-				<button type="button" class="slides__dot" aria-label="Show photo <?= $n + 1 ?>"></button>
-			<?php endforeach; ?>
-			<button type="button" class="slides__pause">Pause</button>
-		</div>
-		<div class="roadsign">
-			<?php foreach ( array_values( array_keys( content( 'campaigns' ) ) ) as $n => $slug ) : ?>
-				<?php $campaign = content( 'campaigns' )[ $slug ]; ?>
-				<a class="roadsign__face<?= 0 === $n ? ' is-on' : '' ?>" href="/give/<?= e( $slug ) ?>">
-					<span><strong><?= e( $campaign['lead']['amount'] ) ?></strong> <?= e( $campaign['sign'] ) ?></span>
-				</a>
-			<?php endforeach; ?>
-		</div>
-	</div>
+	<h1>
+		<?php foreach ( $home['hero']['photos'] as $photo ) : ?>
+			<span><?= e( $photo['word'] ) ?></span>
+		<?php endforeach; ?>
+	</h1>
+	<a class="btn btn--sun" href="/donate"><?= e( $home['hero']['button'] ) ?></a>
 </section>
 
 <section class="impact" aria-label="Our impact so far">
@@ -110,40 +94,6 @@
 </section>
 
 <script>
-	// Hero slideshow. Without JavaScript the first photo simply stays in place.
-	(function () {
-		var box = document.querySelector('.hero');
-		var slides = box.querySelectorAll('.slide');
-		var dots = box.querySelectorAll('.slides__dot');
-		var pause = box.querySelector('.slides__pause');
-		var signs = box.querySelectorAll('.roadsign__face');
-		var now = 0, timer = null;
-		if (slides.length < 2) return;
-
-		function show(n) {
-			now = n % slides.length;
-			slides.forEach(function (slide, i) {
-				slide.classList.toggle('is-on', i === now);
-				slide.setAttribute('aria-hidden', i !== now);
-			});
-			signs.forEach(function (sign, i) { sign.classList.toggle('is-on', i === now % signs.length); });
-			dots.forEach(function (dot, i) {
-				if (i === now) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
-			});
-		}
-		function play(on) {
-			clearInterval(timer);
-			timer = on ? setInterval(function () { show(now + 1); }, 6000) : null;
-			pause.textContent = on ? 'Pause' : 'Play';
-		}
-		pause.addEventListener('click', function () { play(!timer); });
-		dots.forEach(function (dot, i) { dot.addEventListener('click', function () { show(i); play(false); }); });
-
-		box.querySelector('.slides__controls').hidden = false;
-		show(0);
-		play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
-	})();
-
 	// Programme panels: the one you point at, tab to or tap opens. On a touch screen the first tap opens, the second follows the link.
 	(function () {
 		var panels = document.querySelectorAll('.panel');
