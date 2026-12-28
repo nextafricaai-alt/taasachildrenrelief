@@ -20,6 +20,19 @@
 	</div>
 </section>
 
+<section class="impact" aria-label="Our impact so far">
+	<div class="wrap">
+		<dl class="impact__in">
+			<?php foreach ( $home['figures'] as $figure ) : ?>
+				<div>
+					<dt><?= e( $figure['label'] ) ?></dt>
+					<dd><?= e( $figure['number'] ) ?></dd>
+				</div>
+			<?php endforeach; ?>
+		</dl>
+	</div>
+</section>
+
 <section class="about">
 	<div class="wrap about__in">
 		<div class="about__text">
@@ -31,16 +44,6 @@
 		<div class="sign">
 			<div class="sign__face"><?php photo( $home['about']['photo'] ); ?></div>
 		</div>
-	</div>
-	<div class="wrap">
-		<dl class="figures">
-			<?php foreach ( $home['figures'] as $figure ) : ?>
-				<div>
-					<dt><?= e( $figure['label'] ) ?></dt>
-					<dd><?= e( $figure['number'] ) ?></dd>
-				</div>
-			<?php endforeach; ?>
-		</dl>
 	</div>
 </section>
 
@@ -78,6 +81,14 @@
 </section>
 
 <script>
+	// The menu bar is see-through over the hero photo and turns yellow once the page scrolls.
+	(function () {
+		var bar = document.querySelector('.top');
+		function update() { bar.classList.toggle('top--clear', scrollY < 8); }
+		addEventListener('scroll', update, { passive: true });
+		update();
+	})();
+
 	// Hero slideshow. Without JavaScript the first photo simply stays in place.
 	(function () {
 		var box = document.querySelector('.hero');

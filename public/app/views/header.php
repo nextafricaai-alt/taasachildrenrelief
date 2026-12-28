@@ -22,10 +22,13 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
+<header class="top<?= '/' === $path ? ' top--over top--clear' : '' ?>">
 	<div class="wrap top__in">
 		<a class="top__logo" href="/">
 			<img src="<?= e( asset( 'img/logo-dark.png' ) ) ?>" alt="Taasa Children Relief, home" width="350" height="100">
+			<?php if ( '/' === $path ) : ?>
+				<img class="top__light" src="<?= e( asset( 'img/logo-light.png' ) ) ?>" alt="Taasa Children Relief, home" width="350" height="100">
+			<?php endif; ?>
 		</a>
 		<nav class="top__nav" aria-label="Main">
 			<?php foreach ( $nav as $url => $label ) : ?>
