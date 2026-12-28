@@ -2,11 +2,21 @@
   "hero": {
     "title": "Give hope. Change the life of a vulnerable child today.",
     "text": "We support vulnerable children and families in Uganda through education, nutrition, healthcare and community development.",
-    "photo": {
-      "file": "hero-team.webp",
-      "small": "hero-team-small.webp",
-      "alt": "A group of volunteers in bright green shirts, smiling and waving outdoors"
-    }
+    "photos": [
+      {
+        "file": "hero-team.webp",
+        "small": "hero-team-small.webp",
+        "alt": "A group of volunteers in bright green shirts, smiling and waving outdoors",
+        "focus": "50% 45%",
+        "focus_phone": "47% 0"
+      },
+      {
+        "file": "boxes-raised.webp",
+        "alt": "Smiling children holding Taasa Children Relief boxes above their heads",
+        "focus": "50% 85%",
+        "focus_phone": "62% 0"
+      }
+    ]
   },
   "about": {
     "title": "Transforming lives, one child at a time",

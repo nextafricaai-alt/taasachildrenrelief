@@ -57,12 +57,29 @@ a { color: inherit; }
 .top__give { padding: 14px 24px; }
 .menu { display: none; }
 
-/* Hero: headline on yellow, group photo across the full width */
-.hero { background: var(--sun); }
-.hero__in { display: grid; grid-template-columns: 1.55fr 1fr; align-items: end; gap: 24px clamp(28px, 5vw, 80px); padding-block: clamp(20px, 3vw, 44px) clamp(32px, 3.4vw, 48px); }
-.hero__text p { color: var(--ink); font-size: 1.1875rem; line-height: 1.55; }
+/* Hero: photos fill the background, text sits on the darkened lower part */
+.hero { position: relative; display: grid; align-items: end; min-height: clamp(560px, 100svh - var(--bar), 1000px); overflow: hidden; background: var(--ink); color: var(--white); }
+.slides { position: absolute; inset: 0; }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s; }
+.slide.is-on { opacity: 1; }
+.slide img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
+/* A little brand yellow over the whole photo, then shade behind the text. */
+.slides::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(17 15 14 / .94) 0, rgb(17 15 14 / .82) 30%, rgb(17 15 14 / .34) 50%, transparent 68%), rgb(255 242 0 / .15); }
+.hero__in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px clamp(28px, 5vw, 80px); padding-block: 200px clamp(28px, 4vw, 52px); }
+.hero h1 { grid-column: 1 / -1; color: var(--white); }
+.hero p { max-width: 34em; font-size: 1.1875rem; line-height: 1.55; }
+.hero :focus-visible { outline-color: var(--sun); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.hero__photo img { width: 100%; height: clamp(380px, 62vh, 820px); object-fit: cover; object-position: 50% 30%; }
+.hero .actions { margin-top: 0; }
+.btn--light { border-color: var(--white); color: var(--white); }
+.btn--light:hover { background: var(--white); color: var(--ink); }
+.slides__controls { grid-column: 1 / -1; display: flex; align-items: center; margin-left: -8px; }
+.slides__controls[hidden] { display: none; }
+.slides__controls button { min-height: 44px; border: 0; background: none; color: var(--white); font: 600 .9375rem/1 var(--display); cursor: pointer; }
+.slides__pause { padding-inline: 12px; }
+.slides__dot { display: grid; place-items: center; width: 36px; padding: 0; }
+.slides__dot::before { content: ""; width: 13px; height: 13px; border: 2px solid var(--sun); border-radius: 2px; transform: rotate(45deg); }
+.slides__dot[aria-current]::before { background: var(--sun); }
 
 /* The logo's road sign, with a photo as the sign face. It stands on the line above the figures. */
 .sign { --face: min(30vw, 390px); position: relative; align-self: stretch; display: grid; justify-items: center; align-content: start; min-height: calc(var(--face) * 1.72); padding-top: calc(var(--face) * .21); }
@@ -199,7 +216,12 @@ a { color: inherit; }
 	.menu nav { position: absolute; inset: 100% 0 auto; display: grid; padding: 4px 20px 20px; background: var(--sun); border-bottom: 2px solid var(--ink); }
 	.menu nav a { padding-block: 13px; color: var(--ink); font: 600 1.25rem/1.3 var(--display); text-decoration: none; }
 	.hero__in, .about__in, .programme, .partner__in, .give__list, .foot__in, .split, .areas, .ask, .campaign, .faqs { grid-template-columns: minmax(0, 1fr); }
-	.hero__photo img { height: auto; aspect-ratio: 4 / 3; max-height: 70vh; }
+	/* On phones the photo takes the upper part, so faces stay clear of the text. */
+	.slides { bottom: auto; height: min(64%, 115vw); }
+	.slide img { object-position: var(--focus-phone, 50% 0); }
+	.slides::after { background: linear-gradient(to top, var(--ink) 0, rgb(17 15 14 / .8) 28%, rgb(17 15 14 / .55) 42%, transparent 60%), rgb(255 242 0 / .15); }
+	.hero__in { gap: 16px; padding-block: min(74vw, 46svh) 16px; }
+	.hero p { font-size: 1.0625rem; }
 	.about__text { padding-bottom: 0; }
 	.sign { --face: min(62vw, 400px); min-height: calc(var(--face) * 1.62); }
 	.sign__face { border-width: 9px; border-radius: 32px; }
@@ -219,5 +241,5 @@ a { color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }
-	.btn { transition: none; }
+	.btn, .slide { transition: none; }
 }

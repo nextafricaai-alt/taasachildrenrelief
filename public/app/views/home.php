@@ -1,15 +1,23 @@
 <section class="hero">
+	<div class="slides" role="group" aria-label="Photos of our work">
+		<?php foreach ( $home['hero']['photos'] as $n => $photo ) : ?>
+			<div class="slide<?= 0 === $n ? ' is-on' : '' ?>" style="--focus: <?= e( $photo['focus'] ) ?>; --focus-phone: <?= e( $photo['focus_phone'] ) ?>"><?php photo( $photo, 0 === $n ); ?></div>
+		<?php endforeach; ?>
+	</div>
 	<div class="wrap hero__in">
 		<h1><?= e( $home['hero']['title'] ) ?></h1>
-		<div class="hero__text">
-			<p><?= e( $home['hero']['text'] ) ?></p>
-			<div class="actions">
-				<a class="btn btn--ink" href="/donate">Donate today</a>
-				<a class="btn btn--line" href="#programmes">Explore our programmes</a>
-			</div>
+		<p><?= e( $home['hero']['text'] ) ?></p>
+		<div class="actions">
+			<a class="btn btn--sun" href="/donate">Donate today</a>
+			<a class="btn btn--light" href="#programmes">Explore our programmes</a>
+		</div>
+		<div class="slides__controls" hidden>
+			<?php foreach ( $home['hero']['photos'] as $n => $photo ) : ?>
+				<button type="button" class="slides__dot" aria-label="Show photo <?= $n + 1 ?>"></button>
+			<?php endforeach; ?>
+			<button type="button" class="slides__pause">Pause</button>
 		</div>
 	</div>
-	<div class="hero__photo"><?php photo( $home['hero']['photo'], true ); ?></div>
 </section>
 
 <section class="about">
@@ -68,3 +76,37 @@
 		<?php photo( $home['partner']['photo'] ); ?>
 	</div>
 </section>
+
+<script>
+	// Hero slideshow. Without JavaScript the first photo simply stays in place.
+	(function () {
+		var box = document.querySelector('.hero');
+		var slides = box.querySelectorAll('.slide');
+		var dots = box.querySelectorAll('.slides__dot');
+		var pause = box.querySelector('.slides__pause');
+		var now = 0, timer = null;
+		if (slides.length < 2) return;
+
+		function show(n) {
+			now = n % slides.length;
+			slides.forEach(function (slide, i) {
+				slide.classList.toggle('is-on', i === now);
+				slide.setAttribute('aria-hidden', i !== now);
+			});
+			dots.forEach(function (dot, i) {
+				if (i === now) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
+			});
+		}
+		function play(on) {
+			clearInterval(timer);
+			timer = on ? setInterval(function () { show(now + 1); }, 6000) : null;
+			pause.textContent = on ? 'Pause' : 'Play';
+		}
+		pause.addEventListener('click', function () { play(!timer); });
+		dots.forEach(function (dot, i) { dot.addEventListener('click', function () { show(i); play(false); }); });
+
+		box.querySelector('.slides__controls').hidden = false;
+		show(0);
+		play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+	})();
+</script>
