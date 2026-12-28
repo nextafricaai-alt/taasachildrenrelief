@@ -13,7 +13,7 @@ require __DIR__ . '/page-head.php';
 					<li><b><?= e( $tier['amount'] ) ?></b> <span><?= e( $tier['text'] ) ?></span></li>
 				<?php endforeach; ?>
 			</ul>
-			<a class="btn btn--sun" href="#how">How to give</a>
+			<?php $pay_class = 'btn--sun'; require __DIR__ . '/pay-button.php'; ?>
 		</div>
 	</div>
 </section>
@@ -33,5 +33,6 @@ require __DIR__ . '/page-head.php';
 </section>
 
 <?php
-$purpose = $campaign['title'];
+$purpose      = $campaign['title'];
+$heading_give = 'How to give';
 require __DIR__ . '/how-to-give.php';

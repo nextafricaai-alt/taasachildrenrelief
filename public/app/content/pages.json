@@ -12,14 +12,15 @@
   },
   "donate": {
     "title": "Your gift can change a child’s life",
-    "text": "Choose a campaign below, or give to wherever the need is greatest.",
+    "text": "Give online now, or choose a campaign below to see what your gift will do.",
     "hero": {
       "file": "boxes-raised.webp",
       "alt": "Children lifting Taasa boxes above their heads",
       "tint": "teal",
       "focus": "50% 50%",
       "focus_phone": "60% 0"
-    }
+    },
+    "hero_words": "Thank you"
   },
   "gallery": {
     "title": "Our work in pictures",

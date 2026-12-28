@@ -1,7 +1,11 @@
 <?php
-$heading = $page['title'];
-$lead    = $page['text'];
+$heading    = $page['hero_words'];
+$hero_class = 'page-head--words';
 require __DIR__ . '/page-head.php';
+
+$purpose      = 'where it is needed most';
+$heading_give = $page['title'];
+require __DIR__ . '/how-to-give.php';
 ?>
 
 <section class="give">
@@ -10,11 +14,6 @@ require __DIR__ . '/page-head.php';
 		<?php require __DIR__ . '/campaign-list.php'; ?>
 	</div>
 </section>
-
-<?php
-$purpose = 'where it is needed most';
-require __DIR__ . '/how-to-give.php';
-?>
 
 <section class="section">
 	<div class="wrap prose-wide">

@@ -1,4 +1,5 @@
 <?php
+// Expects $purpose, $heading_give and, on campaign pages, $campaign.
 $bank     = $site['bank'];
 $accounts = array_filter( array( 'Account number (US dollars)' => $bank['account_usd'], 'Account number (Uganda shillings)' => $bank['account_ugx'] ) );
 $details  = array( 'Account name' => $bank['account_name'] ) + $accounts + array( 'Bank' => $bank['bank_name'], 'SWIFT code' => $bank['swift'], 'Country' => $bank['country'] );
@@ -6,23 +7,30 @@ $details  = array( 'Account name' => $bank['account_name'] ) + $accounts + array
 <section class="section section--cream" id="how">
 	<div class="wrap split split--top">
 		<div class="prose">
-			<h2>How to give</h2>
-			<?php if ( $accounts ) : ?>
-				<p>Please donate by bank transfer, using your name or organisation as the payment reference. Then email us so we can send your receipt and thank you.</p>
-				<a class="btn btn--ink" href="<?= e( mail_link( 'Receipt for my donation: ' . $purpose ) ) ?>">Email us for a receipt</a>
+			<h2><?= e( $heading_give ) ?></h2>
+			<p>Pay by mobile money or card, in Uganda shillings or US dollars, through SwApp.</p>
+			<?php $pay_class = 'btn--sun'; require __DIR__ . '/pay-button.php'; ?>
+			<?php if ( isset( $campaign ) ) : ?>
+				<p>All online gifts arrive on one payment page. To put yours towards “<?= e( $purpose ) ?>”, <a href="<?= e( mail_link( 'My online gift is for: ' . $purpose ) ) ?>">email us</a> once you have paid.</p>
 			<?php else : ?>
-				<p>Donations are made by bank transfer. Email us and we will send you the account number and, once your gift arrives, a receipt.</p>
-				<a class="btn btn--ink" href="<?= e( mail_link( 'I would like to give: ' . $purpose ) ) ?>">Email us to give</a>
+				<p>Need a receipt? <a href="<?= e( mail_link( 'Receipt for my online donation' ) ) ?>">Email us</a> once you have paid.</p>
 			<?php endif; ?>
-			<p>Prefer to talk? Call <a href="tel:<?= e( preg_replace( '/[^+0-9]/', '', $site['phone'] ) ) ?>"><?= e( $site['phone'] ) ?></a> or write to <?= e( $site['email'] ) ?>.</p>
 		</div>
-		<dl class="details">
-			<?php foreach ( $details as $label => $value ) : ?>
-				<div>
-					<dt><?= e( $label ) ?></dt>
-					<dd><?= e( $value ) ?></dd>
-				</div>
-			<?php endforeach; ?>
-		</dl>
+		<div class="bank">
+			<h3>Or give by bank transfer</h3>
+			<dl class="details">
+				<?php foreach ( $details as $label => $value ) : ?>
+					<div>
+						<dt><?= e( $label ) ?></dt>
+						<dd><?= e( $value ) ?></dd>
+					</div>
+				<?php endforeach; ?>
+			</dl>
+			<?php if ( $accounts ) : ?>
+				<p>Use your name as the payment reference, then <a href="<?= e( mail_link( 'Receipt for my donation: ' . $purpose ) ) ?>">email us for a receipt</a>.</p>
+			<?php else : ?>
+				<p><a href="<?= e( mail_link( 'I would like to give by bank transfer: ' . $purpose ) ) ?>">Email us for the account number</a>, or call <a href="tel:<?= e( preg_replace( '/[^+0-9]/', '', $site['phone'] ) ) ?>"><?= e( $site['phone'] ) ?></a>.</p>
+			<?php endif; ?>
+		</div>
 	</div>
 </section>

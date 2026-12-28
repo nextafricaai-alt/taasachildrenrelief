@@ -17,7 +17,7 @@
 	<link rel="icon" href="<?= e( asset( 'img/icon.png' ) ) ?>">
 	<link rel="preload" href="/assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-	<?php if ( '/' === $path ) : ?>
+	<?php if ( '/' === $path || '/donate' === $path ) : ?>
 		<link rel="preload" href="/assets/fonts/alumni-sans.ttf" as="font" type="font/ttf" crossorigin>
 	<?php endif; ?>
 	<link rel="stylesheet" href="<?= e( asset( 'css/site.css' ) ) ?>">
