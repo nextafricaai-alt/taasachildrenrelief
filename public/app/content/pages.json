@@ -1,7 +1,11 @@
 {
   "programmes": {
     "title": "What we do",
-    "text": "We work on three things that shape a child’s future: education, health and nutrition, and a climate-resilient community."
+    "text": "We work on three things that shape a child’s future: education, health and nutrition, and a climate-resilient community.",
+    "photo": {
+      "file": "boxes-boys.webp",
+      "alt": "Three smiling boys holding boxes of supplies from Taasa Children Relief"
+    }
   },
   "donate": {
     "title": "Your gift can change a child’s life",
