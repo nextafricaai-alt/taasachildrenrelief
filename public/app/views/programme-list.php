@@ -9,7 +9,10 @@
 					<li><?= e( $item ) ?></li>
 				<?php endforeach; ?>
 			</ul>
-			<a class="more" href="/programmes/<?= e( $slug ) ?>"><?= e( $programme['link'] ) ?></a>
+			<div class="programme__actions">
+				<a class="btn btn--sun" href="/give/<?= e( $programme['campaign'] ) ?>">Donate to this programme<span class="unseen">: <?= e( $programme['title'] ) ?></span></a>
+				<a class="more" href="/programmes/<?= e( $slug ) ?>"><?= e( $programme['link'] ) ?></a>
+			</div>
 		</div>
 	</article>
 <?php endforeach; ?>

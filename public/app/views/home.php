@@ -64,7 +64,10 @@
 						<h3><a href="/programmes/<?= e( $slug ) ?>"><?= e( $programme['title'] ) ?></a></h3>
 						<div class="panel__more">
 							<p><?= e( $programme['summary'] ) ?></p>
-							<span class="panel__link" aria-hidden="true"><?= e( $programme['link'] ) ?></span>
+							<div class="panel__actions">
+								<a class="btn btn--sun" href="/give/<?= e( $programme['campaign'] ) ?>">Donate to this programme<span class="unseen">: <?= e( $programme['title'] ) ?></span></a>
+								<span class="panel__link" aria-hidden="true"><?= e( $programme['link'] ) ?></span>
+							</div>
 						</div>
 					</div>
 				</article>

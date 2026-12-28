@@ -144,6 +144,7 @@ a { color: inherit; }
 .programme p { margin-top: 16px; }
 .programme ul { margin-block: 24px 16px; border-top: 1px solid #D0C9BE; }
 .programme li, .partner li { position: relative; padding: 12px 0 12px 32px; color: var(--ink); font-weight: 500; }
+.programme__actions .btn:hover { background: var(--green); color: var(--white); }
 .programme li { border-bottom: 1px solid #D0C9BE; }
 .programme li::before, .partner li::before { content: ""; position: absolute; left: 4px; top: calc(12px + .825em - 6px); width: 12px; height: 12px; transform: rotate(45deg); border-radius: 2px; }
 .programme li::before { background: var(--sun); border: 2px solid var(--ink); }
@@ -165,7 +166,10 @@ a { color: inherit; }
 .panel__more { display: none; width: min(34rem, 100%); pointer-events: none; }
 .panel.is-open .panel__more { display: block; animation: panel-in .5s .15s both; }
 .panel__more p { margin-top: 12px; }
-.panel__link { display: inline-block; margin-top: 16px; font: 700 1rem/1.4 var(--display); text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.panel__actions, .programme__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 20px; }
+/* The button sits above the link that covers the panel. */
+.panel__actions .btn { position: relative; z-index: 1; pointer-events: auto; }
+.panel__link { display: inline-block; font: 700 1rem/1.4 var(--display); text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 4px; text-underline-offset: 6px; }
 @keyframes panel-in { from { opacity: 0; transform: translateY(12px); } }
 
 /* Closing call: the name in giant letters, with a photo showing through them */
