@@ -57,26 +57,29 @@ a { color: inherit; }
 .top__give { padding: 14px 24px; }
 .menu { display: none; }
 
-/* Hero: the logo's road sign, with a photo as the sign face */
-.hero { overflow: hidden; background: var(--sun); }
-.hero__in { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(24px, 4vw, 64px); }
-.hero__text { padding-block: 56px 88px; }
-.hero__text p { max-width: 33em; margin-top: 24px; color: var(--ink); font-size: 1.1875rem; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-.sign { --face: min(33vw, 440px); position: relative; align-self: stretch; display: grid; justify-items: center; min-height: calc(var(--face) * 1.72); padding-top: calc(var(--face) * .24); }
+/* Hero: headline on yellow, group photo across the full width */
+.hero { background: var(--sun); }
+.hero__in { display: grid; grid-template-columns: 1.55fr 1fr; align-items: end; gap: 24px clamp(28px, 5vw, 80px); padding-block: clamp(20px, 3vw, 44px) clamp(32px, 3.4vw, 48px); }
+.hero__text p { color: var(--ink); font-size: 1.1875rem; line-height: 1.55; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.hero__photo img { width: 100%; height: clamp(380px, 62vh, 820px); object-fit: cover; object-position: 50% 30%; }
+
+/* The logo's road sign, with a photo as the sign face. It stands on the line above the figures. */
+.sign { --face: min(30vw, 390px); position: relative; align-self: stretch; display: grid; justify-items: center; align-content: start; min-height: calc(var(--face) * 1.72); padding-top: calc(var(--face) * .21); }
 .sign::before { content: ""; position: absolute; top: calc(var(--face) * .9); bottom: 0; width: calc(var(--face) * .17); background: var(--ink); }
 .sign__face { position: relative; width: var(--face); height: var(--face); overflow: hidden; transform: rotate(45deg); border: 12px solid var(--ink); border-radius: 44px; background: var(--ink); }
 .sign__face img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 86% 50%; transform: rotate(-45deg) scale(1.43); }
 
 /* About */
-.about { padding-block: var(--space); }
-.about__in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); }
-.about__text p + p { margin-top: 16px; }
-.about__text p:first-child { color: var(--ink); font: 500 1.3125rem/1.5 var(--display); }
+.about { padding-block: var(--space); overflow: hidden; }
+.about__in { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(24px, 4vw, 64px); }
+.about__text { max-width: 36em; padding-bottom: 40px; }
+.about__text p { margin-top: 16px; }
+.about__text .about__lead { margin-top: 24px; color: var(--ink); font: 500 1.3125rem/1.5 var(--display); }
 .about__text .more { margin-top: 16px; }
 .about__photo { margin-top: clamp(40px, 5vw, 72px); }
 .about__photo img { width: 100%; aspect-ratio: 21 / 10; object-fit: cover; object-position: 50% 45%; border-radius: var(--radius); }
-.figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
+.figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding-top: 32px; border-top: 6px solid var(--ink); }
 .figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .figures dd { color: var(--ink); font: 700 clamp(2.5rem, 5vw, 4rem)/1.1 var(--display); letter-spacing: -.03em; }
 
@@ -196,7 +199,8 @@ a { color: inherit; }
 	.menu nav { position: absolute; inset: 100% 0 auto; display: grid; padding: 4px 20px 20px; background: var(--sun); border-bottom: 2px solid var(--ink); }
 	.menu nav a { padding-block: 13px; color: var(--ink); font: 600 1.25rem/1.3 var(--display); text-decoration: none; }
 	.hero__in, .about__in, .programme, .partner__in, .give__list, .foot__in, .split, .areas, .ask, .campaign, .faqs { grid-template-columns: minmax(0, 1fr); }
-	.hero__text { padding-block: 32px 0; }
+	.hero__photo img { height: auto; aspect-ratio: 4 / 3; max-height: 70vh; }
+	.about__text { padding-bottom: 0; }
 	.sign { --face: min(62vw, 400px); min-height: calc(var(--face) * 1.62); }
 	.sign__face { border-width: 9px; border-radius: 32px; }
 	.programme:nth-of-type(even) .programme__photo { order: 0; }

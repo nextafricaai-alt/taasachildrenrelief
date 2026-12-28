@@ -1,30 +1,30 @@
 <section class="hero">
 	<div class="wrap hero__in">
+		<h1><?= e( $home['hero']['title'] ) ?></h1>
 		<div class="hero__text">
-			<h1><?= e( $home['hero']['title'] ) ?></h1>
 			<p><?= e( $home['hero']['text'] ) ?></p>
 			<div class="actions">
-				<a class="btn btn--ink" href="#donate">Donate today</a>
+				<a class="btn btn--ink" href="/donate">Donate today</a>
 				<a class="btn btn--line" href="#programmes">Explore our programmes</a>
 			</div>
 		</div>
-		<div class="sign">
-			<div class="sign__face"><?php photo( $home['hero']['photo'], true ); ?></div>
-		</div>
 	</div>
+	<div class="hero__photo"><?php photo( $home['hero']['photo'], true ); ?></div>
 </section>
 
 <section class="about">
 	<div class="wrap about__in">
-		<h2><?= e( $home['about']['title'] ) ?></h2>
 		<div class="about__text">
-			<p><?= e( $home['about']['lead'] ) ?></p>
+			<h2><?= e( $home['about']['title'] ) ?></h2>
+			<p class="about__lead"><?= e( $home['about']['lead'] ) ?></p>
 			<p><?= e( $home['about']['text'] ) ?></p>
 			<a class="more" href="/about">Read our story</a>
 		</div>
+		<div class="sign">
+			<div class="sign__face"><?php photo( $home['about']['photo'] ); ?></div>
+		</div>
 	</div>
 	<div class="wrap">
-		<figure class="about__photo"><?php photo( $home['about']['photo'] ); ?></figure>
 		<dl class="figures">
 			<?php foreach ( $home['figures'] as $figure ) : ?>
 				<div>

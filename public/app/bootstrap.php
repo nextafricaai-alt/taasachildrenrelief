@@ -24,12 +24,18 @@ function asset( string $path ): string {
 	return "/assets/$path?v=" . ( is_file( $file ) ? filemtime( $file ) : 0 );
 }
 
-/** Print a photo ({file, alt}) with its real dimensions. */
+/** Print a photo ({file, alt}) with its real dimensions. A full-width photo can add {small} for phones. */
 function photo( array $photo, bool $eager = false ): void {
 	$size = @getimagesize( dirname( __DIR__ ) . '/assets/img/' . $photo['file'] );
+	$srcset = '';
+	if ( $size && isset( $photo['small'] ) ) {
+		$small  = getimagesize( dirname( __DIR__ ) . '/assets/img/' . $photo['small'] );
+		$srcset = sprintf( 'srcset="%s %dw, %s %dw" sizes="100vw"', e( asset( 'img/' . $photo['small'] ) ), $small[0], e( asset( 'img/' . $photo['file'] ) ), $size[0] );
+	}
 	printf(
-		'<img src="%s" alt="%s" %s decoding="async" %s>',
+		'<img src="%s" %s alt="%s" %s decoding="async" %s>',
 		e( asset( 'img/' . $photo['file'] ) ),
+		$srcset,
 		e( $photo['alt'] ),
 		$size ? $size[3] : '',
 		$eager ? 'fetchpriority="high"' : 'loading="lazy"'

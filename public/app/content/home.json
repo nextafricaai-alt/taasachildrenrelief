@@ -3,8 +3,9 @@
     "title": "Give hope. Change the life of a vulnerable child today.",
     "text": "We support vulnerable children and families in Uganda through education, nutrition, healthcare and community development.",
     "photo": {
-      "file": "boxes-boys.webp",
-      "alt": "Two smiling boys holding boxes of supplies from Taasa Children Relief"
+      "file": "hero-team.webp",
+      "small": "hero-team-small.webp",
+      "alt": "A group of volunteers in bright green shirts, smiling and waving outdoors"
     }
   },
   "about": {
@@ -12,8 +13,8 @@
     "lead": "Every child deserves education, nutritious food, proper healthcare and a safe place to grow up.",
     "text": "Taasa Children Relief is a non-profit humanitarian organisation founded in 2022 by Kavuma Kelvin David. From our base in Kampala, we work with vulnerable children and underserved communities across Uganda.",
     "photo": {
-      "file": "team-waving.webp",
-      "alt": "The Taasa Children Relief team in bright green shirts, waving outdoors"
+      "file": "boxes-boys.webp",
+      "alt": "Two smiling boys holding boxes of supplies from Taasa Children Relief"
     }
   },
   "figures": [
