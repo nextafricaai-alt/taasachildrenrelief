@@ -28,7 +28,7 @@
 		var bar = document.querySelector('.top');
 		var sections = document.querySelectorAll('main > *, .foot');
 		function update() {
-			var line = bar.offsetHeight / 2, colour = 'rgb(255, 255, 255)';
+			var line = bar.offsetHeight / 2, colour = getComputedStyle(document.body).backgroundColor;
 			sections.forEach(function (section) {
 				var box = section.getBoundingClientRect();
 				if (box.top > line || box.bottom <= line) return;

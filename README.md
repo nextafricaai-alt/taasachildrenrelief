@@ -17,16 +17,18 @@ Run `npm install` once, then `npm run dev`, and open http://127.0.0.1:8080. You 
 
 | Use | Value |
 | --- | --- |
-| Yellow | `#FFF200` |
+| Gold (accent; the logo keeps `#FFF200`) | `#F5C400` |
+| Deep green (large dark areas) | `#17342F` |
 | Ink (headings, dark areas) | `#110F0E` |
 | Body text | `#3A3832` |
-| Cream | `#F8F6E8` |
-| Sand | `#E8E4D2` |
+| Page background, light cream | `#F8F4EB` |
+| Cards and alternate sections, deeper cream | `#EDE6D8` |
+| Sand (text on green) | `#E6E1D8` |
 | Headings and buttons | Onest 700 |
 | Three words in the hero | Alumni Sans 750 |
 | Body | Inter 400, 16 to 17px |
 
-Yellow is a background or a marker, never text on white. The diamond and post come from the logo.
+Gold is for buttons and small marks, never text on cream. The diamond and post come from the logo.
 
 ## Deploy
 
