@@ -1,0 +1,50 @@
+name: Deploy theme to Hostinger
+
+on:
+  push:
+    branches: [main]
+    paths: ["theme/taasa/**"]
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: "List the changes without uploading"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-theme
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check PHP syntax
+        run: find theme/taasa -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Check settings
+        env:
+          SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
+        run: |
+          case "$SERVER_DIR" in
+            */wp-content/themes/taasa/) ;;
+            *) echo "::error::Set the repository variable FTP_SERVER_DIR to a path ending in /wp-content/themes/taasa/"; exit 1 ;;
+          esac
+
+      - name: Upload over FTPS
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          protocol: ftps
+          security: ${{ vars.FTP_SECURITY || 'strict' }}
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: theme/taasa/
+          server-dir: ${{ vars.FTP_SERVER_DIR }}
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}

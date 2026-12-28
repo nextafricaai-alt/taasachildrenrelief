@@ -1,0 +1,13 @@
+{
+  "name": "taasachildrenrelief",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:check": "node scripts/deploy.mjs --dry-run"
+  },
+  "devDependencies": {
+    "@samkirkland/ftp-deploy": "1.2.5"
+  }
+}
