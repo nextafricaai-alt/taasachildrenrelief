@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title><?= e( $title ? "$title | {$site['name']}" : "{$site['name']} | Support for vulnerable children in Uganda" ) ?></title>
 	<meta name="description" content="<?= e( $description ) ?>">
-	<meta name="theme-color" content="#1F2069">
+	<meta name="theme-color" content="#17342F">
 	<?php if ( 200 === http_response_code() ) : ?>
 		<link rel="canonical" href="<?= e( $site['url'] . $path ) ?>">
 	<?php endif; ?>
