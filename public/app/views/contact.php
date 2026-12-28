@@ -20,6 +20,6 @@ require __DIR__ . '/page-head.php';
 				<dd><?= e( $site['location'] ) ?></dd>
 			</div>
 		</dl>
-		<?php photo( content( 'home' )['partner']['photo'], true ); ?>
+		<?php require __DIR__ . '/contact-form.php'; ?>
 	</div>
 </section>

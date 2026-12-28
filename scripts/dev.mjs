@@ -26,14 +26,19 @@ createServer(async (req, res) => {
       return res.writeHead(200, { "Content-Type": types[extname(file)] }).end(await readFile(file));
     }
 
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+
     // One request at a time: they share a single PHP instance.
     const run = queue.then(() =>
       php.run({
         scriptPath: "/site/index.php",
         relativeUri: req.url,
         method: req.method,
-        headers: { host: req.headers.host },
-        $_SERVER: { REQUEST_URI: req.url, HTTP_HOST: req.headers.host, DOCUMENT_ROOT: "/site" },
+        headers: req.headers,
+        body: chunks.length ? new Uint8Array(Buffer.concat(chunks)) : undefined,
+        // PREVIEW_MAIL prints contact form messages here instead of emailing them.
+        $_SERVER: { REQUEST_URI: req.url, HTTP_HOST: req.headers.host, DOCUMENT_ROOT: "/site", ...(process.env.REAL_MAIL ? {} : { PREVIEW_MAIL: "1" }) },
       }),
     );
     queue = run.catch(() => {});

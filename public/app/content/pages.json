@@ -53,7 +53,14 @@
       "tint": "ochre",
       "focus": "50% 35%",
       "focus_phone": "52% 0"
-    }
+    },
+    "topics": [
+      "A general question",
+      "Volunteering",
+      "Partnering with you",
+      "A donation or receipt",
+      "Sponsoring a child’s education"
+    ]
   },
   "get_involved": {
     "title": "Get involved",
