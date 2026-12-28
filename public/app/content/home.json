@@ -11,7 +11,8 @@
         "focus_phone": "85% 20%",
         "zoom_phone": 1.7,
         "look": "mono",
-        "zoom": 1.06
+        "zoom": 1.06,
+        "focus_tablet": "100% 50%"
       },
       {
         "word": "hope",
@@ -20,7 +21,8 @@
         "focus": "87% 50%",
         "focus_phone": "100% 40%",
         "zoom_phone": 1.2,
-        "zoom": 1.24
+        "zoom": 1.24,
+        "focus_tablet": "78% 50%"
       },
       {
         "word": "today",
@@ -30,7 +32,8 @@
         "focus_phone": "60% 87%",
         "zoom_phone": 1.5,
         "look": "teal",
-        "zoom": 1.24
+        "zoom": 1.24,
+        "focus_tablet": "76% 50%"
       }
     ]
   },

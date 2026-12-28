@@ -166,15 +166,20 @@ a { color: inherit; }
 .give { --line: rgb(255 255 255 / .24); padding-block: var(--space); background: var(--green); color: var(--sand); }
 .give h2, .give h3 { color: var(--white); }
 .give__head p { max-width: 36em; margin-top: 16px; }
-.give__list { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(40px, 5vw, 64px); }
-.gift { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; justify-items: start; padding-inline: clamp(20px, 3vw, 40px); border-left: 1px solid var(--line); }
-.gift:first-child { padding-left: 0; border-left: 0; }
-.gift:last-child { padding-right: 0; }
+.give__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.8vw, 24px); margin-top: clamp(32px, 4vw, 56px); }
+.gift { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; justify-items: start; }
 .gift__lead { margin-top: 12px; }
 .gift__lead strong { display: block; color: var(--white); font: 700 clamp(4rem, 8vw, 6.5rem)/1.05 var(--display); letter-spacing: -.05em; }
 .gift ul { width: 100%; margin-block: 24px 32px; }
 .gift li { display: grid; grid-template-columns: 4.2em 1fr; padding-block: 12px; border-top: 1px solid var(--line); }
 .gift li b { color: var(--white); font-family: var(--display); }
+/* Each way to give is its own white card. The subgrid keeps their rows level. */
+.give__list .gift { --line: #D0C9BE; padding: clamp(22px, 2.4vw, 36px); border-radius: 28px; background: var(--white); color: var(--text); }
+.give__list .gift h3, .give__list .gift__lead strong, .give__list .gift li b { color: var(--green); }
+.give__list .gift__lead strong { font-size: clamp(3.75rem, 6.4vw, 5.5rem); }
+.give__list .gift .btn { width: 100%; }
+.give__list .gift .btn:hover { background: var(--green); color: var(--white); }
+.give__list .gift :focus-visible { outline-color: var(--ink); }
 
 /* Partner */
 .partner { padding-block: var(--space); }
@@ -211,7 +216,7 @@ a { color: inherit; }
 .ask, .campaign { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px clamp(28px, 6vw, 96px); }
 .ask .gift__lead, .campaign .gift__lead { max-width: 28em; margin-top: 0; }
 .campaign { grid-template-columns: 1fr 1fr; align-items: center; }
-.gift--plain, .gift--plain:first-child, .gift--plain:last-child { display: block; padding: 0; border: 0; }
+.gift--plain { display: block; }
 .gift--plain ul { margin-top: 0; }
 .gift--plain li { grid-template-columns: 5.6em 1fr; }
 .faqs { display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px clamp(28px, 6vw, 96px); }
@@ -284,9 +289,9 @@ a { color: inherit; }
 	.programme:nth-of-type(even) .programme__photo { order: 0; }
 	.split--flip > img { order: 0; }
 	.about__photo img { aspect-ratio: 4 / 3; }
-	.give__list .gift { display: block; padding: 40px 0; border-left: 0; border-top: 1px solid var(--line); }
-	.give__list .gift:first-child { padding-top: 0; border-top: 0; }
-	.give__list .gift:last-child { padding-bottom: 0; }
+	.give__list .gift { display: block; }
+	/* Upright tablets: the photo columns are slim, so each has its own focus point. */
+	.hero__photos img { object-position: var(--focus-tablet); }
 }
 @media (max-width: 599px) {
 	/* The three photos stack, each with its word. */
