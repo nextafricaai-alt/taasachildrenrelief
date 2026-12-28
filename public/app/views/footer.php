@@ -21,6 +21,29 @@
 	document.querySelectorAll('.menu a').forEach(function (a) {
 		a.addEventListener('click', function () { a.closest('details').open = false; });
 	});
+
+	// The menu bar has no colour of its own. It takes a tint from the section behind it,
+	// and its text turns white over dark sections and black over light ones.
+	(function () {
+		var bar = document.querySelector('.top');
+		var sections = document.querySelectorAll('main > *, .foot');
+		function update() {
+			var line = bar.offsetHeight / 2, colour = 'rgb(255, 255, 255)';
+			sections.forEach(function (section) {
+				var box = section.getBoundingClientRect();
+				if (box.top > line || box.bottom <= line) return;
+				var own = getComputedStyle(section).backgroundColor;
+				if (own !== 'rgba(0, 0, 0, 0)') colour = own;
+			});
+			var rgb = colour.match(/\d+/g);
+			bar.style.setProperty('--under', colour);
+			bar.classList.toggle('top--light', rgb[0] * 0.3 + rgb[1] * 0.59 + rgb[2] * 0.11 < 128);
+			bar.classList.toggle('top--moved', scrollY > 8);
+		}
+		addEventListener('scroll', update, { passive: true });
+		addEventListener('resize', update);
+		update();
+	})();
 </script>
 </body>
 </html>

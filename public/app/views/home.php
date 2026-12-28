@@ -81,14 +81,6 @@
 </section>
 
 <script>
-	// The menu bar is see-through over the hero photo and turns yellow once the page scrolls.
-	(function () {
-		var bar = document.querySelector('.top');
-		function update() { bar.classList.toggle('top--clear', scrollY < 8); }
-		addEventListener('scroll', update, { passive: true });
-		update();
-	})();
-
 	// Hero slideshow. Without JavaScript the first photo simply stays in place.
 	(function () {
 		var box = document.querySelector('.hero');

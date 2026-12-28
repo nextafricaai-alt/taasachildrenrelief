@@ -47,7 +47,7 @@ a { color: inherit; }
 .more:hover { text-decoration-color: var(--ink); }
 
 /* Header */
-.top { position: sticky; top: 0; z-index: 10; background: var(--sun); }
+.top { position: sticky; top: 0; z-index: 10; margin-bottom: calc(var(--bar) * -1); }
 .top__in { display: flex; align-items: center; gap: 28px; min-height: var(--bar); }
 .top__logo { margin-right: auto; }
 .top__logo img { width: 189px; }
@@ -57,17 +57,18 @@ a { color: inherit; }
 .top__nav a[aria-current], .menu nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .top__give { padding: 14px 24px; }
 .menu { display: none; }
-/* Homepage: the bar lies over the hero photo, with no background until the page scrolls or the menu opens. */
-.top--over { margin-bottom: calc(var(--bar) * -1); }
-.top--clear { position: absolute; inset: 0 0 auto; }
+/* The bar lies over the page with no background. Once the page moves, it becomes frosted glass
+   tinted with the colour of the section behind it (--under, set in footer.php). */
+.top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--under, transparent); opacity: 0; transition: opacity .2s; }
+.top--moved::before { opacity: 1; background: color-mix(in srgb, var(--under) 58%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.top:has(.menu[open])::before { opacity: 1; background: var(--sun); }
 .top__light { display: none; }
-.top--clear:not(:has(.menu[open])) { background: none; }
-.top--clear:not(:has(.menu[open])) .top__logo img { display: none; }
-.top--clear:not(:has(.menu[open])) .top__logo .top__light { display: block; }
-.top--clear:not(:has(.menu[open])) .top__nav a, .top--clear:not(:has(.menu[open])) .menu summary { color: var(--white); }
-.top--clear:not(:has(.menu[open])) .top__give { background: var(--sun); color: var(--ink); }
-.top--clear:not(:has(.menu[open])) .top__give:hover { background: var(--white); }
-.top--clear:not(:has(.menu[open])) :focus-visible { outline-color: var(--sun); }
+.top--light:not(:has(.menu[open])) .top__logo img { display: none; }
+.top--light:not(:has(.menu[open])) .top__logo .top__light { display: block; }
+.top--light:not(:has(.menu[open])) .top__nav a, .top--light:not(:has(.menu[open])) .menu summary { color: var(--white); }
+.top--light:not(:has(.menu[open])) .top__give { background: var(--sun); color: var(--ink); }
+.top--light:not(:has(.menu[open])) .top__give:hover { background: var(--white); }
+.top--light:not(:has(.menu[open])) :focus-visible { outline-color: var(--sun); }
 
 /* Hero: photos fill the background, text sits on the darkened lower part */
 .hero { position: relative; display: grid; align-items: end; min-height: clamp(600px, 100svh - var(--impact), 1000px); overflow: hidden; background: var(--ink); color: var(--white); }
@@ -154,7 +155,7 @@ a { color: inherit; }
 .partner li::before { top: calc(6px + .825em - 6px); background: var(--sun); border: 2px solid var(--ink); }
 
 /* Inner pages */
-.page-head { padding-block: clamp(48px, 7vw, 104px) clamp(48px, 6vw, 88px); background: var(--sun); }
+.page-head { padding-block: calc(var(--bar) + clamp(48px, 7vw, 104px)) clamp(48px, 6vw, 88px); background: var(--sun); }
 .page-head h1 { max-width: 15em; }
 .page-head p { max-width: 38em; margin-top: 24px; color: var(--ink); font-size: 1.1875rem; }
 .section { padding-block: var(--space); }
