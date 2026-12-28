@@ -16,6 +16,7 @@
 	--space: clamp(72px, 10vw, 136px);
 	--bar: 76px;
 	--impact: 128px;
+	--curve: clamp(24px, 3vw, 40px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -72,7 +73,7 @@ a { color: inherit; }
 .top--light:not(:has(.menu[open])) :focus-visible { outline-color: var(--sun); }
 
 /* Hero: photos fill the background, text sits on the darkened lower part */
-.hero { position: relative; display: grid; align-items: end; min-height: clamp(600px, 100svh - var(--impact), 1000px); overflow: hidden; background: var(--ink); color: var(--white); }
+.hero { position: relative; display: grid; align-items: end; min-height: calc(clamp(600px, 100svh - var(--impact), 1000px) + var(--curve)); overflow: hidden; background: var(--ink); color: var(--white); }
 .slides { position: absolute; inset: 0; overflow: hidden; }
 .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s; }
 .slide.is-on { opacity: 1; }
@@ -81,7 +82,7 @@ a { color: inherit; }
 /* A light black overlay on the whole photo, with deeper shade behind the menu and text. */
 .slides::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(17 15 14 / .94) 0, rgb(17 15 14 / .82) 30%, rgb(17 15 14 / .34) 50%, transparent 68%), linear-gradient(rgb(17 15 14 / .78), rgb(17 15 14 / .6) 76px, transparent 190px), rgb(17 15 14 / .3); }
 /* One left-aligned column: headline, sentence, buttons. The road sign stands on the impact bar to the right. */
-.hero__in { position: relative; display: grid; --side: clamp(180px, 17vw, 240px); grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; padding: 200px calc(var(--side) * 1.4142 + 40px) 48px 0; }
+.hero__in { position: relative; display: grid; --side: clamp(180px, 17vw, 240px); grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; padding: 200px calc(var(--side) * 1.4142 + 40px) calc(48px + var(--curve)) 0; }
 .hero h1 { grid-column: 1 / -1; color: var(--white); font-size: clamp(4.25rem, 9vw, 8rem); line-height: .95; letter-spacing: -.04em; }
 .hero h1 span { display: block; margin-top: 16px; font-size: clamp(1.625rem, 2.6vw, 2.375rem); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
 .hero p { grid-column: 1 / -1; max-width: 32em; margin-top: 20px; font-size: 1.1875rem; line-height: 1.6; text-wrap: pretty; }
@@ -99,8 +100,8 @@ a { color: inherit; }
 .slides__dot[aria-current]::before { background: var(--sun); }
 
 /* The logo's yellow road sign, planted on the impact bar. Each face shows what one gift does. */
-.roadsign { position: absolute; right: 0; bottom: 0; width: calc(var(--side) * 1.4142); height: calc(var(--side) * 1.4142 + 64px); }
-.roadsign::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 34px; height: 50%; margin-left: -17px; background: var(--sun); }
+.roadsign { position: absolute; right: 0; bottom: var(--curve); width: calc(var(--side) * 1.4142); height: calc(var(--side) * 1.4142 + 64px); }
+.roadsign::before { content: ""; position: absolute; left: 50%; bottom: -2px; width: 34px; height: 50%; margin-left: -17px; background: var(--sun); }
 .roadsign__face { position: absolute; left: calc(var(--side) * .2071); top: calc(var(--side) * .2071); display: grid; place-items: center; width: var(--side); height: var(--side); border: 6px solid var(--ink); border-radius: 26px; outline: 8px solid var(--sun); background: var(--sun); color: var(--ink); text-align: center; text-decoration: none; transform: rotate(45deg); opacity: 0; visibility: hidden; transition: opacity .6s, visibility .6s; }
 .roadsign__face.is-on { opacity: 1; visibility: visible; }
 .roadsign__face span { width: 100%; transform: rotate(-45deg); font: 600 1.0625rem/1.25 var(--display); text-wrap: balance; }
@@ -108,8 +109,8 @@ a { color: inherit; }
 .roadsign__face:hover { background: var(--white); }
 .hero .roadsign__face:focus-visible { outline-color: var(--white); outline-offset: 0; border-radius: 26px; }
 
-/* Impact bar, joined to the bottom of the hero */
-.impact { background: var(--sun); }
+/* Impact bar with curved corners. It overlaps the hero by the height of the curve, so the photo shows behind the top corners. */
+.impact { position: relative; margin-top: calc(var(--curve) * -1); border-radius: var(--curve); background: var(--sun); }
 .impact__in { display: grid; grid-template-columns: repeat(3, 1fr); min-height: var(--impact); margin: 0; }
 .impact__in div { display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 16px; padding: 20px clamp(16px, 2.6vw, 36px); border-left: 2px solid var(--ink); }
 .impact__in div:first-child { padding-left: 0; border-left: 0; }
@@ -253,7 +254,7 @@ a { color: inherit; }
 	.slides { bottom: auto; height: min(66%, 115vw + var(--bar)); }
 	.slide img { object-position: var(--focus-phone, 50% 0); }
 	.slides::after { background: linear-gradient(to top, var(--ink) 0, rgb(17 15 14 / .8) 28%, rgb(17 15 14 / .55) 42%, transparent 60%), linear-gradient(rgb(17 15 14 / .78), rgb(17 15 14 / .6) 76px, transparent 150px), rgb(17 15 14 / .3); }
-	.hero__in { --side: 142px; grid-template-columns: minmax(0, 1fr); padding: calc(min(74vw, 46svh) + var(--bar)) calc(var(--side) * 1.4142 + 24px) 12px 0; }
+	.hero__in { --side: 142px; grid-template-columns: minmax(0, 1fr); padding: calc(min(74vw, 46svh) + var(--bar)) calc(var(--side) * 1.4142 + 24px) calc(12px + var(--curve)) 0; }
 	.hero h1 { font-size: clamp(3.25rem, 18vw, 5.5rem); }
 	.hero h1 span { margin-top: 12px; }
 	.roadsign__face { border-width: 5px; border-radius: 20px; outline-width: 6px; }
