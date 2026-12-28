@@ -43,14 +43,12 @@
 
 <section class="about">
 	<div class="wrap about__in">
+		<div class="about__card"><?php photo( $home['about']['photo'] ); ?></div>
 		<div class="about__text">
 			<h2><?= e( $home['about']['title'] ) ?></h2>
 			<p class="about__lead"><?= e( $home['about']['lead'] ) ?></p>
 			<p><?= e( $home['about']['text'] ) ?></p>
 			<a class="more" href="/about">Read our story</a>
-		</div>
-		<div class="sign">
-			<div class="sign__face"><?php photo( $home['about']['photo'] ); ?></div>
 		</div>
 	</div>
 </section>
