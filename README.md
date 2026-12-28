@@ -29,7 +29,7 @@ Yellow is a background or a marker, never text on white. The diamond and post co
 
 ## Deploy
 
-Every push to `main` that changes `public/` uploads it over FTPS. To list the changes without uploading, run the "Deploy site to Hostinger" workflow by hand with dry-run ticked.
+Every push to `main` that changes `public/` uploads it over FTPS. To list the changes without uploading, run the "Deploy site to Hostinger" workflow by hand with "Test only" ticked.
 
 Settings, under Settings > Secrets and variables > Actions:
 

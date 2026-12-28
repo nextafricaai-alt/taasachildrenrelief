@@ -3,13 +3,13 @@ name: Deploy site to Hostinger
 on:
   push:
     branches: [main]
-    paths: ["public/**"]
+    paths: ["public/**", ".github/workflows/deploy.yml"]
   workflow_dispatch:
     inputs:
       dry-run:
-        description: "List the changes without uploading"
+        description: "Test only: list the changes, upload nothing"
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: read
@@ -49,6 +49,25 @@ jobs:
             echo "host=taasa-ftp.hstgr.io" >> "$GITHUB_OUTPUT"
           else
             echo "host=$FTP_SERVER" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Reports only whether known names exist, because logs of a public repo are public.
+      - name: Check the web folder
+        shell: bash # turns on pipefail, so a failed login is noticed
+        env:
+          HOST: ${{ steps.server.outputs.host }}
+          LOGIN: ${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}
+          SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
+        run: |
+          list() { curl -sS --ssl-reqd --max-time 40 -u "$LOGIN" --list-only "ftp://$HOST/$1" | tr -d '\r'; }
+          has() { grep -qxF "$2" <<< "$1" && echo yes || echo no; }
+          dir="${SERVER_DIR#./}"
+          files="$(list "$dir")" || { echo "::error::Could not list FTP_SERVER_DIR ($SERVER_DIR)"; exit 1; }
+          echo "::notice::test only: $DRY_RUN | folder: $SERVER_DIR | public_html inside: $(has "$files" public_html) | domains inside: $(has "$files" domains) | default.php: $(has "$files" default.php) | site already there: $(has "$files" app)"
+          if [ "$(has "$files" public_html)" = yes ] || [ "$(has "$files" domains)" = yes ]; then
+            echo "::error::The FTP account opens above the web folder. Change the FTP_SERVER_DIR variable to the path that ends in public_html/"
+            exit 1
           fi
 
       - name: Upload over FTPS
