@@ -58,7 +58,20 @@
 <section class="programmes" id="programmes">
 	<div class="wrap">
 		<h2><?= e( $home['programmes_title'] ) ?></h2>
-		<?php require __DIR__ . '/programme-list.php'; ?>
+		<div class="panels">
+			<?php foreach ( content( 'programmes' ) as $slug => $programme ) : ?>
+				<article class="panel<?= 'education' === $slug ? ' is-open' : '' ?>">
+					<?php photo( $programme['photo'] ); ?>
+					<div class="panel__text">
+						<h3><a href="/programmes/<?= e( $slug ) ?>"><?= e( $programme['title'] ) ?></a></h3>
+						<div class="panel__more">
+							<p><?= e( $programme['summary'] ) ?></p>
+							<span class="panel__link" aria-hidden="true"><?= e( $programme['link'] ) ?></span>
+						</div>
+					</div>
+				</article>
+			<?php endforeach; ?>
+		</div>
 	</div>
 </section>
 
@@ -85,6 +98,13 @@
 			<a class="btn btn--ink" href="/get-involved">Get involved</a>
 		</div>
 		<?php photo( $home['partner']['photo'] ); ?>
+	</div>
+</section>
+
+<section class="stand">
+	<div class="wrap">
+		<h2>Stand with <span>Taasa</span></h2>
+		<a class="btn btn--sun" href="/donate">Donate today</a>
 	</div>
 </section>
 
@@ -121,6 +141,24 @@
 		box.querySelector('.slides__controls').hidden = false;
 		show(0);
 		play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+	})();
+
+	// Programme panels: the one you point at, tab to or tap opens. On a touch screen the first tap opens, the second follows the link.
+	(function () {
+		var panels = document.querySelectorAll('.panel');
+		var wide = matchMedia('(min-width: 900px)');
+		var wasOpen = true;
+		function open(panel) {
+			panels.forEach(function (p) { p.classList.toggle('is-open', p === panel); });
+		}
+		panels.forEach(function (panel) {
+			panel.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') open(panel); });
+			panel.addEventListener('pointerdown', function () { wasOpen = panel.classList.contains('is-open'); });
+			panel.addEventListener('focusin', function () { open(panel); });
+			panel.addEventListener('click', function (e) {
+				if (wide.matches && e.detail && !wasOpen) { e.preventDefault(); open(panel); }
+			});
+		});
 	})();
 
 	// Impact numbers count up once, when they come into view. The real number stays in the page
