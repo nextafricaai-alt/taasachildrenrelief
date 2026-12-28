@@ -1,9 +1,8 @@
-<section class="page-head">
-	<div class="wrap">
-		<h1><?= e( $page['title'] ) ?></h1>
-		<p><?= e( $page['text'] ) ?></p>
-	</div>
-</section>
+<?php
+$heading = $page['title'];
+$lead    = $page['text'];
+require __DIR__ . '/page-head.php';
+?>
 
 <?php
 $groups = array( 'Giving and helping' => content( 'faqs' ) );

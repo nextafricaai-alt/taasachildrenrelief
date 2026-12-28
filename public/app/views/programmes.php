@@ -1,10 +1,8 @@
-<section class="page-head page-head--photo">
-	<?php photo( $page['photo'], true ); ?>
-	<div class="wrap">
-		<h1><?= e( $page['title'] ) ?></h1>
-		<p><?= e( $page['text'] ) ?></p>
-	</div>
-</section>
+<?php
+$heading = $page['title'];
+$lead    = $page['text'];
+require __DIR__ . '/page-head.php';
+?>
 
 <section class="programmes programmes--page">
 	<div class="wrap">

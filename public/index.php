@@ -33,16 +33,16 @@ if ( isset( $moved[ $path ] ) ) {
 if ( '' === $path ) {
 	render( 'home', array( 'home' => content( 'home' ) ) );
 } elseif ( 'about' === $path ) {
-	render( 'about', array( 'about' => content( 'about' ), 'title' => 'About us' ) );
+	render( 'about', array( 'about' => content( 'about' ), 'hero' => content( 'about' )['hero'], 'title' => 'About us' ) );
 } elseif ( in_array( $path, array( 'programmes', 'donate', 'get-involved', 'gallery', 'faqs', 'contact' ), true ) ) {
 	$page = content( 'pages' )[ str_replace( '-', '_', $path ) ];
-	render( $path, array( 'page' => $page, 'title' => $page['title'], 'description' => $page['text'] ) );
+	render( $path, array( 'page' => $page, 'hero' => $page['hero'], 'title' => $page['title'], 'description' => $page['text'] ) );
 } elseif ( "programmes/$slug" === $path && isset( content( 'programmes' )[ $slug ] ) ) {
 	$programme = content( 'programmes' )[ $slug ];
-	render( 'programme', array( 'slug' => $slug, 'programme' => $programme, 'title' => $programme['title'], 'description' => $programme['summary'] ) );
+	render( 'programme', array( 'slug' => $slug, 'programme' => $programme, 'hero' => $programme['hero'], 'title' => $programme['title'], 'description' => $programme['summary'] ) );
 } elseif ( "give/$slug" === $path && isset( content( 'campaigns' )[ $slug ] ) ) {
 	$campaign = content( 'campaigns' )[ $slug ];
-	render( 'campaign', array( 'campaign' => $campaign, 'title' => $campaign['heading'], 'description' => $campaign['intro'] ) );
+	render( 'campaign', array( 'campaign' => $campaign, 'hero' => $campaign['hero'], 'title' => $campaign['heading'], 'description' => $campaign['intro'] ) );
 } else {
 	http_response_code( 404 );
 	render( 'not-found', array( 'title' => 'Page not found' ) );

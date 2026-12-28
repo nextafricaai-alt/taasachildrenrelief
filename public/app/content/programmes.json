@@ -67,7 +67,14 @@
         "question": "Can I sponsor a child's education?",
         "answer": "Yes. We welcome individuals and organizations interested in supporting children's education through financial contributions, scholastic materials, school-related assistance and long-term partnerships."
       }
-    ]
+    ],
+    "hero": {
+      "file": "school-assembly.webp",
+      "alt": "A large crowd of children gathered under trees",
+      "tint": "ochre",
+      "focus": "50% 60%",
+      "focus_phone": "70% 0"
+    }
   },
   "health-and-nutrition": {
     "title": "Health and nutrition",
@@ -138,7 +145,14 @@
         "question": "Can I volunteer or contribute in non-financial ways?",
         "answer": "Absolutely! We welcome individuals, organizations, healthcare professionals, nutrition advocates and other well-wishers who share our commitment to improving children's health and nutrition. You can contribute through volunteering, food donations, healthcare support and partnerships."
       }
-    ]
+    ],
+    "hero": {
+      "file": "nutrition-visit.webp",
+      "alt": "Taasa team members sharing nutrition supplies with mothers",
+      "tint": "brown",
+      "focus": "50% 30%",
+      "focus_phone": "75% 0"
+    }
   },
   "climate": {
     "title": "Climate-resilient communities",
@@ -208,6 +222,13 @@
         "question": "Can organizations partner with Taasa on environmental initiatives?",
         "answer": "Absolutely! We welcome partnerships with environmental organizations, schools, businesses, community groups and individuals interested in supporting tree planting, environmental education and conservation initiatives."
       }
-    ]
+    ],
+    "hero": {
+      "file": "solar-panels.webp",
+      "alt": "Rows of solar panels on open ground",
+      "tint": "green",
+      "focus": "50% 60%",
+      "focus_phone": "50% 0"
+    }
   }
 }

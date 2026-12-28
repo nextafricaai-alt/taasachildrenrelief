@@ -1,7 +1,8 @@
 <?php $campaign = content( 'campaigns' )[ $programme['campaign'] ]; ?>
-<section class="page-head">
-	<div class="wrap"><h1><?= e( $programme['title'] ) ?></h1></div>
-</section>
+<?php
+$heading = $programme['title'];
+require __DIR__ . '/page-head.php';
+?>
 
 <section class="section">
 	<div class="wrap split">

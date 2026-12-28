@@ -25,7 +25,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top<?= '/' === $path || isset( $page['photo'] ) ? ' top--light' : '' ?>">
+<header class="top<?= '/' === $path || isset( $hero ) ? ' top--light' : '' ?>">
 	<div class="wrap top__in">
 		<a class="top__logo" href="/">
 			<img src="<?= e( asset( 'img/logo-dark.png' ) ) ?>" alt="Taasa Children Relief, home" width="350" height="100">

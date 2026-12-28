@@ -1,6 +1,7 @@
-<section class="page-head">
-	<div class="wrap"><h1><?= e( $about['title'] ) ?></h1></div>
-</section>
+<?php
+$heading = $about['title'];
+require __DIR__ . '/page-head.php';
+?>
 
 <section class="section">
 	<div class="wrap">

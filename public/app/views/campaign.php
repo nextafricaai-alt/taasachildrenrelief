@@ -1,9 +1,8 @@
-<section class="page-head">
-	<div class="wrap">
-		<h1><?= e( $campaign['heading'] ) ?></h1>
-		<p><?= e( $campaign['intro'] ) ?></p>
-	</div>
-</section>
+<?php
+$heading = $campaign['heading'];
+$lead    = $campaign['intro'];
+require __DIR__ . '/page-head.php';
+?>
 
 <section class="give">
 	<div class="wrap campaign">

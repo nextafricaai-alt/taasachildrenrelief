@@ -2,33 +2,64 @@
   "programmes": {
     "title": "What we do",
     "text": "We work on three things that shape a child’s future: education, health and nutrition, and a climate-resilient community.",
-    "photo": {
+    "hero": {
       "file": "boxes-boys.webp",
-      "alt": "Three smiling boys holding boxes of supplies from Taasa Children Relief"
+      "alt": "Three smiling boys holding boxes of supplies from Taasa Children Relief",
+      "tint": "brown-deep",
+      "focus": "50% 38%",
+      "focus_phone": "72% 0"
     }
   },
   "donate": {
     "title": "Your gift can change a child’s life",
-    "text": "Choose a campaign below, or give to wherever the need is greatest."
+    "text": "Choose a campaign below, or give to wherever the need is greatest.",
+    "hero": {
+      "file": "boxes-raised.webp",
+      "alt": "Children lifting Taasa boxes above their heads",
+      "tint": "teal",
+      "focus": "50% 50%",
+      "focus_phone": "60% 0"
+    }
   },
   "gallery": {
     "title": "Our work in pictures",
-    "text": "Photos from our visits to schools and communities in Uganda."
+    "text": "Photos from our visits to schools and communities in Uganda.",
+    "hero": {
+      "file": "playground.webp",
+      "alt": "Children playing on a seesaw in a school yard",
+      "tint": "ochre",
+      "focus": "50% 40%",
+      "focus_phone": "40% 0"
+    }
   },
   "faqs": {
     "title": "Questions and answers",
-    "text": "What people ask us about giving, volunteering and our programmes."
+    "text": "What people ask us about giving, volunteering and our programmes.",
+    "hero": {
+      "file": "school-lesson.webp",
+      "alt": "Children sitting under trees facing a blackboard",
+      "tint": "teal",
+      "focus": "50% 30%",
+      "focus_phone": "50% 0"
+    }
   },
   "contact": {
     "title": "Talk to us",
-    "text": "Ask about our work, offer to volunteer, or tell us how you would like to partner with us."
+    "text": "Ask about our work, offer to volunteer, or tell us how you would like to partner with us.",
+    "hero": {
+      "file": "health-visit.webp",
+      "alt": "A Taasa team member sitting with mothers and a young child during a community visit",
+      "tint": "ochre",
+      "focus": "50% 35%",
+      "focus_phone": "52% 0"
+    }
   },
   "get_involved": {
     "title": "Get involved",
     "text": "You do not need to be in Uganda, or to give money, to help a child.",
     "photo": {
-      "file": "team-speaker.webp",
-      "alt": "A volunteer speaking into a microphone beside two others"
+      "file": "volunteers.webp",
+      "alt": "Four volunteers holding packed relief boxes"
     },
     "ways": [
       {
@@ -55,6 +86,13 @@
         "cta": "Offer supplies",
         "subject": "Donating food or supplies"
       }
-    ]
+    ],
+    "hero": {
+      "file": "team-speaker.webp",
+      "alt": "A volunteer speaking into a microphone",
+      "tint": "green",
+      "focus": "50% 12%",
+      "focus_phone": "55% 0"
+    }
   }
 }

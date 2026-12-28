@@ -5,8 +5,8 @@
     "Through education, healthcare and nutrition, and climate action, we address the challenges that affect children’s wellbeing and create opportunities for a brighter future."
   ],
   "photo": {
-    "file": "team-waving.webp",
-    "alt": "A group of volunteers in bright green shirts, smiling and waving outdoors"
+    "file": "volunteers.webp",
+    "alt": "Four volunteers holding packed relief boxes"
   },
   "approach": {
     "title": "Compassionate solutions for lasting impact",
@@ -16,5 +16,13 @@
       "alt": "Children lifting Taasa Children Relief boxes above their heads"
     }
   },
-  "pillars_title": "Three pillars, one purpose"
+  "pillars_title": "Three pillars, one purpose",
+  "hero": {
+    "file": "hero-team.webp",
+    "small": "hero-team-small.webp",
+    "alt": "Volunteers in bright green shirts, waving",
+    "tint": "green",
+    "focus": "50% 45%",
+    "focus_phone": "75% 0"
+  }
 }

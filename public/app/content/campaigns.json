@@ -32,6 +32,13 @@
     "photo": {
       "file": "school-lesson.webp",
       "alt": "A large group of children sitting under trees facing a blackboard"
+    },
+    "hero": {
+      "file": "school-queue.webp",
+      "alt": "Children lining up outside a school building",
+      "tint": "brown",
+      "focus": "50% 60%",
+      "focus_phone": "40% 0"
     }
   },
   "feed-a-child": {
@@ -63,6 +70,13 @@
     "photo": {
       "file": "food-delivery.webp",
       "alt": "Relief supplies being unloaded from a truck and handed to families"
+    },
+    "hero": {
+      "file": "relief-gathering.webp",
+      "alt": "Families gathered under trees with relief supplies",
+      "tint": "ochre",
+      "focus": "50% 40%",
+      "focus_phone": "50% 0"
     }
   },
   "clean-water": {
@@ -98,6 +112,13 @@
     "photo": {
       "file": "water-supply.webp",
       "alt": "Two people in yellow shirts releasing water from a pipe beside a field"
+    },
+    "hero": {
+      "file": "water-tank.webp",
+      "alt": "A raised steel water tank under a cloudy sky",
+      "tint": "teal",
+      "focus": "50% 55%",
+      "focus_phone": "50% 0"
     }
   }
 }
