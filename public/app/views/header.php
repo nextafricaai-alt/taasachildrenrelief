@@ -14,6 +14,18 @@
 	<meta property="og:description" content="<?= e( $description ) ?>">
 	<meta property="og:url" content="<?= e( $site['url'] . $path ) ?>">
 	<meta property="og:image" content="<?= e( $site['url'] ) ?>/assets/img/share.jpg">
+	<?php if ( '/' === $path ) : ?>
+		<?php // Tells search engines the name of the website and who runs it.
+		$about_site = array(
+			'@context' => 'https://schema.org',
+			'@graph'   => array(
+				array( '@type' => 'WebSite', 'name' => $site['name'], 'alternateName' => 'Taasa', 'url' => $site['url'] . '/' ),
+				array( '@type' => 'NGO', 'name' => $site['name'], 'alternateName' => 'Taasa', 'url' => $site['url'] . '/', 'logo' => $site['url'] . '/assets/img/icon.png', 'email' => $site['email'], 'telephone' => $site['phone'], 'address' => $site['location'], 'sameAs' => array_values( array_filter( $site['social'] ) ) ),
+			),
+		);
+		?>
+		<script type="application/ld+json"><?= json_encode( $about_site, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ?></script>
+	<?php endif; ?>
 	<link rel="icon" href="<?= e( asset( 'img/icon.png' ) ) ?>">
 	<link rel="preload" href="/assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>

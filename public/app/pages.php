@@ -32,3 +32,20 @@ function show_page( string $path ): void {
 		render( 'not-found', array( 'title' => 'Page not found' ) );
 	}
 }
+
+/** The list of pages that search engines read. */
+function show_sitemap(): void {
+	$pages = array( '/', '/about', '/programmes', '/donate', '/get-involved', '/gallery', '/faqs', '/contact' );
+	foreach ( array_keys( content( 'programmes' ) ) as $slug ) {
+		$pages[] = "/programmes/$slug";
+	}
+	foreach ( array_keys( content( 'campaigns' ) ) as $slug ) {
+		$pages[] = "/give/$slug";
+	}
+	header( 'Content-Type: application/xml; charset=utf-8' );
+	echo '<?xml version="1.0" encoding="UTF-8"?>', "\n", '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', "\n";
+	foreach ( $pages as $page ) {
+		echo '<url><loc>', e( content( 'site' )['url'] . $page ), "</loc></url>\n";
+	}
+	echo "</urlset>\n";
+}
