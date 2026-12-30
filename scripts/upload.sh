@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../public"
 
 # index.php goes last, so visitors never get pages whose files have not arrived yet.
-mapfile -t files < <(find . -type f ! -path ./index.php | sed 's|^\./||' | sort)
+mapfile -t files < <(find . -type f ! -path ./index.php ! -path './app/data/*' ! -path './assets/img/uploads/*' | sed 's|^\./||' | sort)
 files+=(index.php)
 
 if [ "${DRY_RUN:-false}" = true ]; then

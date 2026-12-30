@@ -1,0 +1,211 @@
+<?php
+/**
+ * What the editor can change. Each section is one screen; each field points at a place in the content files:
+ * 'about.title' is "title" in about.json.
+ *
+ * Field types: text (one line), long (a paragraph), url, email, choice, photo and list.
+ * A list holds texts ('item' => 'text' or 'long'), photos ('item' => 'photo') or groups ('fields' => ...).
+ */
+
+declare(strict_types=1);
+
+function editor_sections(): array {
+	$text   = fn( string $at, string $label, array $more = array() ): array => array( 'at' => $at, 'type' => 'text', 'label' => $label ) + $more;
+	$long   = fn( string $at, string $label, array $more = array() ): array => array( 'at' => $at, 'type' => 'long', 'label' => $label ) + $more;
+	$photo  = fn( string $at, string $label, array $more = array() ): array => array( 'at' => $at, 'type' => 'photo', 'label' => $label ) + $more;
+	$list   = fn( string $at, string $label, string $one, array $more ): array => array( 'at' => $at, 'type' => 'list', 'label' => $label, 'one' => $one ) + $more;
+	$hero   = fn( string $at ): array => array(
+		$photo( "$at.hero", 'Photo at the top', array( 'focus' => true, 'wide' => true ) ),
+		array( 'at' => "$at.hero.tint", 'type' => 'choice', 'label' => 'Colour over the top photo', 'options' => array( 'brown' => 'Brown', 'brown-deep' => 'Brown, stronger contrast', 'green' => 'Green', 'teal' => 'Teal', 'ochre' => 'Golden brown' ) ),
+	);
+	$faqs   = fn( string $at ): array => $list( $at, 'Questions and answers', 'question', array( 'min' => 1, 'max' => 30, 'fields' => array( $text( 'question', 'Question' ), $long( 'answer', 'Answer' ) ) ) );
+	$lines  = fn( string $at, string $label, string $one, int $max ): array => $list( $at, $label, $one, array( 'min' => 1, 'max' => $max, 'item' => 'text' ) );
+	$paras  = fn( string $at, string $label ): array => $list( $at, $label, 'paragraph', array( 'min' => 1, 'max' => 8, 'item' => 'long' ) );
+	$number = array( 'max' => 12, 'help' => 'For example 250+' );
+
+	$sections = array(
+		'home'         => array(
+			'group'  => 'Pages',
+			'title'  => 'Home',
+			'page'   => '/',
+			'fields' => array(
+				$list( 'home.hero.photos', 'Big words and photos at the top', 'photo', array( 'min' => 3, 'max' => 3, 'fields' => array( $text( 'word', 'Word', array( 'max' => 8 ) ), $photo( '', 'Photo', array( 'focus' => true, 'wide' => true ) ) ) ) ),
+				$text( 'home.hero.button', 'Button at the top', array( 'max' => 30 ) ),
+				$list( 'home.figures', 'Impact numbers', 'number', array( 'min' => 3, 'max' => 3, 'fields' => array( $text( 'number', 'Number', $number ), $text( 'label', 'What it counts', array( 'max' => 60 ) ) ) ) ),
+				$text( 'home.about.title', 'About: heading' ),
+				$long( 'home.about.lead', 'About: first sentence' ),
+				$long( 'home.about.text', 'About: more' ),
+				$photo( 'home.about.photo', 'About: photo' ),
+				$text( 'home.programmes_title', 'Heading above the programmes' ),
+				$text( 'home.give.title', 'Giving: heading', array( 'help' => 'Also used on the Ways to give page.' ) ),
+				$long( 'home.give.text', 'Giving: text' ),
+				$text( 'home.partner.title', 'Partners: heading' ),
+				$long( 'home.partner.text', 'Partners: text' ),
+				$lines( 'home.partner.reasons', 'Partners: reasons', 'reason', 8 ),
+				$photo( 'home.partner.photo', 'Partners: photo' ),
+			),
+		),
+		'about'        => array(
+			'group'  => 'Pages',
+			'title'  => 'About us',
+			'page'   => '/about',
+			'fields' => array(
+				$text( 'about.title', 'Heading' ),
+				...$hero( 'about' ),
+				$paras( 'about.intro', 'Introduction' ),
+				$photo( 'about.photo', 'Photo beside the introduction' ),
+				$text( 'about.projects.title', 'Projects: heading' ),
+				$list( 'about.projects.items', 'Projects', 'project', array( 'min' => 1, 'max' => 12, 'fields' => array( $text( 'title', 'Name of the project', array( 'max' => 60 ) ), $text( 'number', 'Impact number', $number ), $text( 'label', 'What the number counts', array( 'max' => 60 ) ), $long( 'summary', 'Short summary', array( 'max' => 220 ) ), $photo( 'photo', 'Photo', array( 'focus' => true ) ) ) ) ),
+				$text( 'about.video.title', 'Video: heading' ),
+				$long( 'about.video.text', 'Video: text' ),
+				$text( 'about.gallery.title', 'Photos: heading' ),
+				$list( 'about.gallery.photos', 'Photos', 'photo', array( 'min' => 1, 'max' => 12, 'item' => 'photo' ) ),
+				$text( 'about.approach.title', 'Our approach: heading' ),
+				$long( 'about.approach.text', 'Our approach: text' ),
+				$photo( 'about.approach.photo', 'Our approach: photo' ),
+				$text( 'about.pillars_title', 'Heading above the programmes' ),
+			),
+		),
+		'what-we-do'   => array(
+			'group'  => 'Pages',
+			'title'  => 'What we do',
+			'page'   => '/programmes',
+			'fields' => array( $text( 'pages.programmes.title', 'Heading' ), $long( 'pages.programmes.text', 'Text under the heading' ), ...$hero( 'pages.programmes' ) ),
+		),
+		'donate'       => array(
+			'group'  => 'Pages',
+			'title'  => 'Ways to give',
+			'page'   => '/donate',
+			'fields' => array( $text( 'pages.donate.hero_words', 'Big words at the top', array( 'max' => 24 ) ), ...$hero( 'pages.donate' ), ...array( $text( 'pages.donate.title', 'Heading above the payment details' ), $long( 'pages.donate.text', 'Short description for search engines' ) ) ),
+		),
+		'get-involved' => array(
+			'group'  => 'Pages',
+			'title'  => 'Get involved',
+			'page'   => '/get-involved',
+			'fields' => array(
+				$text( 'pages.get_involved.title', 'Heading' ),
+				$long( 'pages.get_involved.text', 'Text under the heading' ),
+				...$hero( 'pages.get_involved' ),
+				$list(
+					'pages.get_involved.ways',
+					'Cards and their forms',
+					'card',
+					array(
+						'min'    => 1,
+						'max'    => 8,
+						'unique' => 'title',
+						'fields' => array(
+							$text( 'title', 'Name', array( 'max' => 60, 'help' => 'Also the subject of the emails you receive.' ) ),
+							$long( 'text', 'Text' ),
+							$text( 'cta', 'Button', array( 'max' => 40 ) ),
+							$text( 'form_title', 'Heading of the form', array( 'max' => 60 ) ),
+							$list( 'fields', 'Questions in the form', 'question', array( 'min' => 1, 'max' => 6, 'fields' => array( $text( 'label', 'Question', array( 'max' => 120 ) ), $list( 'options', 'Answers to choose from', 'answer', array( 'min' => 0, 'max' => 12, 'item' => 'text', 'optional' => true, 'help' => 'Leave empty to let people type their own answer.' ) ) ) ) ),
+						),
+					)
+				),
+			),
+		),
+		'gallery'      => array(
+			'group'  => 'Pages',
+			'title'  => 'Gallery',
+			'page'   => '/gallery',
+			'fields' => array(
+				$text( 'pages.gallery.title', 'Heading' ),
+				$long( 'pages.gallery.text', 'Text under the heading' ),
+				...$hero( 'pages.gallery' ),
+				$list( 'gallery', 'Albums', 'album', array( 'min' => 1, 'max' => 20, 'fields' => array( $text( 'title', 'Name of the album', array( 'max' => 80 ) ), $list( 'photos', 'Photos', 'photo', array( 'min' => 1, 'max' => 40, 'item' => 'photo' ) ) ) ) ),
+			),
+		),
+		'faqs'         => array(
+			'group'  => 'Pages',
+			'title'  => 'Questions and answers',
+			'page'   => '/faqs',
+			'fields' => array( $text( 'pages.faqs.title', 'Heading' ), $long( 'pages.faqs.text', 'Text under the heading' ), ...$hero( 'pages.faqs' ), ...array( $faqs( 'faqs' ) ) ),
+		),
+		'contact'      => array(
+			'group'  => 'Pages',
+			'title'  => 'Contact',
+			'page'   => '/contact',
+			'fields' => array( $text( 'pages.contact.title', 'Heading' ), $long( 'pages.contact.text', 'Text under the heading' ), ...$hero( 'pages.contact' ), ...array( $lines( 'pages.contact.topics', 'Subjects people can choose in the form', 'subject', 12 ) ) ),
+		),
+	);
+
+	foreach ( content( 'programmes' ) as $slug => $programme ) {
+		$at                             = "programmes.$slug";
+		$sections[ "programme-$slug" ] = array(
+			'group'  => 'Programmes',
+			'title'  => $programme['title'],
+			'page'   => "/programmes/$slug",
+			'fields' => array(
+				$text( "$at.title", 'Name' ),
+				$long( "$at.summary", 'Short summary', array( 'help' => 'Shown on the Home, About us and What we do pages.' ) ),
+				$lines( "$at.highlights", 'Short points', 'point', 6 ),
+				$text( "$at.link", 'Link to this page', array( 'max' => 60 ) ),
+				...$hero( $at ),
+				$paras( "$at.intro", 'Introduction' ),
+				$photo( "$at.photo", 'Photo beside the introduction' ),
+				$list( "$at.areas", 'How we help', 'part', array( 'min' => 1, 'max' => 8, 'fields' => array( $text( 'title', 'Heading' ), $long( 'text', 'Text' ) ) ) ),
+				$text( "$at.promise.title", 'Our promise: heading' ),
+				$paras( "$at.promise.text", 'Our promise: text' ),
+				$photo( "$at.second_photo", 'Our promise: photo' ),
+				$faqs( "$at.faqs" ),
+			),
+		);
+	}
+
+	foreach ( content( 'campaigns' ) as $slug => $campaign ) {
+		$at                            = "campaigns.$slug";
+		$sections[ "campaign-$slug" ] = array(
+			'group'  => 'Giving campaigns',
+			'title'  => $campaign['title'],
+			'page'   => "/give/$slug",
+			'fields' => array(
+				$text( "$at.title", 'Name', array( 'max' => 60 ) ),
+				$text( "$at.heading", 'Heading' ),
+				$long( "$at.intro", 'Text under the heading' ),
+				...$hero( $at ),
+				$text( "$at.lead.amount", 'Main gift: amount', array( 'max' => 16 ) ),
+				$long( "$at.lead.text", 'Main gift: what it does' ),
+				$text( "$at.cta", 'Button', array( 'max' => 40 ) ),
+				$list( "$at.tiers", 'Other gifts', 'gift', array( 'min' => 1, 'max' => 8, 'help' => 'The first two also appear on the giving cards.', 'fields' => array( $text( 'amount', 'Amount', array( 'max' => 16 ) ), $text( 'text', 'What it does' ) ) ) ),
+				$lines( "$at.provides", 'What a gift provides', 'item', 12 ),
+				$photo( "$at.photo", 'Photo' ),
+			),
+		);
+	}
+
+	$optional               = array( 'optional' => true );
+	$sections['details']  = array(
+		'group'  => 'Whole website',
+		'title'  => 'Contact details and social media',
+		'page'   => '/contact',
+		'fields' => array(
+			$text( 'site.phone', 'Phone number', array( 'max' => 40 ) ),
+			array( 'at' => 'site.email', 'type' => 'email', 'label' => 'Email address shown on the website' ),
+			$text( 'site.location', 'Address' ),
+			array( 'at' => 'site.form_to', 'type' => 'email', 'label' => 'Send messages from the forms to', 'help' => 'Everything visitors send with a form goes to this inbox.' ),
+			...array_map(
+				fn( string $key, string $label ): array => array( 'at' => "site.social.$key", 'type' => 'url', 'label' => $label, 'help' => 'Full address, starting with https://. Leave empty to hide the icon.' ) + $optional,
+				array( 'facebook', 'instagram', 'x', 'youtube', 'linkedin', 'tiktok' ),
+				array( 'Facebook page', 'Instagram page', 'X page', 'YouTube channel', 'LinkedIn page', 'TikTok page' )
+			),
+			$long( 'site.description', 'Description of the website for search engines' ),
+		),
+	);
+	$sections['payments'] = array(
+		'group'  => 'Whole website',
+		'title'  => 'Payment details',
+		'page'   => '/donate',
+		'note'   => 'This is where donors send money. Changing it asks for your password again.',
+		'fields' => array(
+			array( 'at' => 'site.donate_url', 'type' => 'url', 'label' => 'Online payment page', 'help' => 'Every “Donate online” button opens this address.' ),
+			$text( 'site.bank.account_name', 'Account name' ),
+			$text( 'site.bank.account_usd', 'Account number, US dollars', array( 'max' => 40, 'help' => 'While both numbers are empty, donors are asked to email you.' ) + $optional ),
+			$text( 'site.bank.account_ugx', 'Account number, Uganda shillings', array( 'max' => 40 ) + $optional ),
+			$text( 'site.bank.bank_name', 'Bank' ),
+			$text( 'site.bank.swift', 'SWIFT code', array( 'max' => 11 ) ),
+			$text( 'site.bank.country', 'Country' ),
+		),
+	);
+	return $sections;
+}

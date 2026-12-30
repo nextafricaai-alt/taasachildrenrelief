@@ -266,7 +266,7 @@ a { color: inherit; }
 .band + .band:not(.band + .band + .band) :focus-visible { outline-color: var(--sun); }
 /* About us: finished projects, video and photos */
 .about__intro > img { object-position: 50% 0; }
-.projects { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 1fr); gap: clamp(14px, 1.8vw, 24px); margin-top: clamp(28px, 3.6vw, 52px); overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 28px; scrollbar-width: thin; scrollbar-color: var(--green) transparent; }
+.projects { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 1fr); gap: clamp(14px, 1.8vw, 24px); margin-top: clamp(28px, 3.6vw, 52px); overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 28px; scrollbar-width: thin; scrollbar-color: var(--green) transparent; }
 .project { position: relative; display: flex; align-items: flex-end; min-width: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 28px; background: var(--ink); color: var(--white); scroll-snap-align: start; }
 .project img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
 /* The shade is part of the text box, so it always reaches as high as the words do. */

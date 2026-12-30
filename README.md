@@ -4,7 +4,7 @@ A standalone PHP site with no framework, database or WordPress. Everything in `p
 
 - `public/app/content/*.json` holds all wording, figures, gift amounts and contact details.
 - `public/app/views/` holds the page templates.
-- `public/index.php` maps addresses to pages and redirects the old WordPress addresses.
+- `public/index.php` receives every request and redirects the old WordPress addresses; `public/app/pages.php` maps addresses to pages.
 - `public/assets/` holds styles, fonts and photos.
 
 Bank account numbers go in `public/app/content/site.json` (`account_usd`, `account_ugx`). While they are empty, campaign pages ask donors to email for them.
@@ -41,6 +41,14 @@ Settings, under Settings > Secrets and variables > Actions:
 
 Uploads replace files but never delete any. If you remove a file from `public/`, delete it on Hostinger too.
 
-## Planned: website editor
+## Website editor
 
-Deploys overwrite `public/app/content/` when those files change in git. Before the editor goes live, its saved content needs a place on the server that deploys never touch.
+`/editor` lets the charity change words, photos, projects, gifts and contact details without touching the code. `public/app/editor/schema.php` lists every screen and box.
+
+- Changes are saved in `public/app/data/edits.json` on the server and laid over `public/app/content/*.json`. Only the parts that differ are stored, so other wording still updates with a deploy. **Something changed in the editor wins over the same thing changed in git.**
+- Uploaded photos go to `public/assets/img/uploads/`. Both folders exist only on the server: git ignores them and deploys never touch them, so back them up from Hostinger.
+- The first visit creates `public/app/data/setup-code.txt`. Its code is needed to choose the password. To reset a lost password, delete `public/app/data/account.json` on the server and visit `/editor` again.
+- Changing the bank details or the online payment address asks for the password again.
+- The last 60 versions are kept in `public/app/data/history/`.
+- When a new key is added inside a list in the content files, templates must cope without it, because edited lists are stored whole.
+- Not in the editor: the About us video, adding whole pages, programmes or campaigns, and the design.

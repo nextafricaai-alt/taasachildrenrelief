@@ -9,7 +9,7 @@ import { PHP } from "@php-wasm/universal";
 
 const root = fileURLToPath(new URL("../public", import.meta.url));
 const port = Number(process.env.PORT || 8080);
-const types = { ".css": "text/css", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".ttf": "font/ttf", ".mp4": "video/mp4" };
+const types = { ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".ttf": "font/ttf", ".mp4": "video/mp4" };
 
 const php = new PHP(await loadNodeRuntime("8.3", { emscriptenOptions: { processId: 1 } }));
 php.mkdir("/site");

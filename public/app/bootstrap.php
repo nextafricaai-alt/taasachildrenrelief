@@ -8,14 +8,88 @@ function e( string $text ): string {
 	return htmlspecialchars( $text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' );
 }
 
-/** Read app/content/<name>.json. All site wording comes through here. */
+/** Everything the website editor saves: changes, history and the password. Deploys never touch this folder. */
+const DATA_DIR = __DIR__ . '/data';
+
+/** All site wording comes through here: app/content/<name>.json, with the editor's changes on top. */
 function content( string $name ): array {
-	static $cache = array();
-	if ( ! isset( $cache[ $name ] ) ) {
-		$json           = file_get_contents( __DIR__ . "/content/$name.json" );
-		$cache[ $name ] = json_decode( (string) $json, true, 512, JSON_THROW_ON_ERROR );
+	return Content::get( $name );
+}
+
+final class Content {
+	private static ?array $edits = null;
+	private static array $cache  = array();
+
+	public static function get( string $name ): array {
+		return self::$cache[ $name ] ??= self::merge( self::shipped( $name ), self::edits()[ $name ] ?? array() );
 	}
-	return $cache[ $name ];
+
+	/** The content as it comes with the site, without the editor's changes. */
+	public static function shipped( string $name ): array {
+		return json_decode( (string) file_get_contents( __DIR__ . "/content/$name.json" ), true, 512, JSON_THROW_ON_ERROR );
+	}
+
+	/** The editor's changes: only the parts that differ from the shipped content. */
+	public static function edits(): array {
+		if ( null === self::$edits ) {
+			$file        = DATA_DIR . '/edits.json';
+			$edits       = is_file( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : array();
+			self::$edits = is_array( $edits ) ? $edits : array();
+			if ( ! is_array( $edits ) ) {
+				error_log( 'Taasa: app/data/edits.json could not be read, showing the shipped content' );
+			}
+		}
+		return self::$edits;
+	}
+
+	/** Read the changes from disk again, after waiting for another save to finish. */
+	public static function reload(): void {
+		self::$edits = null;
+		self::$cache = array();
+	}
+
+	/** Use these changes for the rest of this request, for a preview or straight after saving. */
+	public static function use( array $edits ): void {
+		self::$edits = $edits;
+		self::$cache = array();
+	}
+
+	/** Lists and photos are replaced whole; everything else is combined key by key. */
+	public static function merge( array $base, array $edits ): array {
+		if ( self::is_whole( $base ) || self::is_whole( $edits ) ) {
+			return $edits ?: $base;
+		}
+		foreach ( $edits as $key => $value ) {
+			$base[ $key ] = is_array( $value ) && is_array( $base[ $key ] ?? null ) && ! self::is_whole( $value ) ? self::merge( $base[ $key ], $value ) : $value;
+		}
+		return $base;
+	}
+
+	/** The parts of $new that differ from $base, so merge( $base, diff ) gives $new. */
+	public static function diff( array $base, array $new ): array {
+		if ( self::is_whole( $base ) || self::is_whole( $new ) ) {
+			return $base === $new ? array() : $new;
+		}
+		$changes = array();
+		foreach ( $new as $key => $value ) {
+			$old = $base[ $key ] ?? null;
+			if ( $old === $value ) {
+				continue;
+			}
+			if ( is_array( $value ) && is_array( $old ) && ! self::is_whole( $value ) && ! self::is_whole( $old ) ) {
+				$value = self::diff( $old, $value );
+				if ( ! $value ) {
+					continue;
+				}
+			}
+			$changes[ $key ] = $value;
+		}
+		return $changes;
+	}
+
+	private static function is_whole( array $value ): bool {
+		return array_is_list( $value ) || isset( $value['alt'] );
+	}
 }
 
 /** URL of a file in /assets, versioned so browsers fetch new deploys. */
