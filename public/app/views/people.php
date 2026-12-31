@@ -13,8 +13,8 @@ if ( ! $people['items'] ) {
 					<?php if ( ! empty( $person['photo'] ) ) : ?>
 						<div class="people__photo" style="--focus: <?= e( $person['photo']['focus'] ?? '50% 20%' ) ?>"><?php photo( array( 'alt' => '' ) + $person['photo'] ); ?></div>
 					<?php else : ?>
-						<?php $initials = implode( '', array_map( fn( $word ) => mb_substr( $word, 0, 1 ), array_slice( explode( ' ', $person['name'] ), 0, 2 ) ) ); ?>
-						<div class="people__photo" aria-hidden="true"><?= e( $initials ) ?></div>
+						<?php // No photo yet: a plain outline of a person. ?>
+						<div class="people__photo"><svg viewBox="0 0 80 100" aria-hidden="true"><circle cx="40" cy="42" r="16"/><path d="M8 100c0-22 14-34 32-34s32 12 32 34z"/></svg></div>
 					<?php endif; ?>
 					<h3><?= e( $person['name'] ) ?></h3>
 					<p><?= e( $person['role'] ) ?></p>

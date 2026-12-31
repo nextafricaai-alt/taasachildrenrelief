@@ -318,7 +318,8 @@ a { color: inherit; }
 .prose--story p { margin-top: 20px; }
 .prose--story h2 + p { color: var(--ink); font: 500 1.3125rem/1.5 var(--display); }
 .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: clamp(28px, 3vw, 44px) clamp(14px, 1.8vw, 24px); margin-top: clamp(28px, 3.6vw, 52px); }
-.people__photo { display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 28px; background: var(--green); color: var(--sun); font: 700 5rem/1 var(--display); letter-spacing: -.03em; text-transform: uppercase; }
+.people__photo { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 28px; background: var(--green); color: var(--sun); }
+.people__photo svg { display: block; width: 100%; height: 100%; fill: currentColor; }
 .section--board .people__photo { background: var(--sun); color: var(--ink); }
 .people__photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
 .people h3 { margin-top: 18px; font-size: 1.375rem; }
@@ -491,7 +492,7 @@ a { color: inherit; }
 	.projects { grid-auto-columns: 82%; }
 	.reels { grid-auto-columns: 70%; }
 	.people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.people__photo { font-size: 3.5rem; border-radius: 20px; }
+	.people__photo { border-radius: 20px; }
 	.people h3 { margin-top: 12px; font-size: 1.125rem; }
 	.project { aspect-ratio: auto; min-height: 440px; }
 	.photos img { border-radius: 8px; }

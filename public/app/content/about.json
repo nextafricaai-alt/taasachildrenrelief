@@ -28,12 +28,49 @@
           "alt": "",
           "focus": "50% 30%"
         }
+      },
+      {
+        "name": "Name coming soon",
+        "role": "Team member"
+      },
+      {
+        "name": "Name coming soon",
+        "role": "Team member"
+      },
+      {
+        "name": "Name coming soon",
+        "role": "Team member"
+      },
+      {
+        "name": "Name coming soon",
+        "role": "Team member"
       }
     ]
   },
   "board": {
     "title": "Board members and directors",
-    "items": []
+    "items": [
+      {
+        "name": "Name coming soon",
+        "role": "Board member"
+      },
+      {
+        "name": "Name coming soon",
+        "role": "Board member"
+      },
+      {
+        "name": "Name coming soon",
+        "role": "Board member"
+      },
+      {
+        "name": "Name coming soon",
+        "role": "Director"
+      },
+      {
+        "name": "Name coming soon",
+        "role": "Director"
+      }
+    ]
   },
   "reels": {
     "title": "Behind the scenes",
