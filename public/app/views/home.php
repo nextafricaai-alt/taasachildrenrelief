@@ -70,6 +70,8 @@
 	</div>
 </section>
 
+<?php require __DIR__ . '/testimonials.php'; ?>
+
 <section class="partner">
 	<div class="wrap partner__in">
 		<div>

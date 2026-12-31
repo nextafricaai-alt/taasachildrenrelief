@@ -65,6 +65,10 @@
     "title": "See what your gift will do",
     "text": "Choose a campaign. Each page explains how to send your donation and how to get a receipt."
   },
+  "testimonials": {
+    "title": "What people say about Taasa",
+    "items": []
+  },
   "partner": {
     "title": "Partner with Taasa",
     "text": "We bring communities, partners and compassionate people together to create lasting change for vulnerable children.",

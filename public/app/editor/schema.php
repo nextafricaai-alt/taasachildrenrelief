@@ -39,6 +39,8 @@ function editor_sections(): array {
 				$text( 'home.programmes_title', 'Heading above the programmes' ),
 				$text( 'home.give.title', 'Giving: heading', array( 'help' => 'Also used on the Ways to give page.' ) ),
 				$long( 'home.give.text', 'Giving: text' ),
+				$text( 'home.testimonials.title', 'Testimonials: heading' ),
+				$list( 'home.testimonials.items', 'Testimonials', 'testimonial', array( 'min' => 0, 'max' => 8, 'help' => 'Real words from real people who agreed to be named here. The section stays hidden while this is empty.', 'fields' => array( $long( 'quote', 'What they said', array( 'max' => 320 ) ), $text( 'name', 'Name', array( 'max' => 60 ) ), $text( 'role', 'Who they are', array( 'max' => 80, 'optional' => true, 'help' => 'For example: Teacher, Karamoja' ) ) ) ) ),
 				$text( 'home.partner.title', 'Partners: heading' ),
 				$long( 'home.partner.text', 'Partners: text' ),
 				$lines( 'home.partner.reasons', 'Partners: reasons', 'reason', 8 ),
