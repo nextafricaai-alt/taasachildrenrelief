@@ -1,6 +1,7 @@
 {
   "back-to-school": {
-    "title": "Back to school",
+    "title": "Back to school campaign",
+    "programme": true,
     "heading": "Give a child what they need to start school",
     "cta": "Give a school kit",
     "lead": {
@@ -42,7 +43,8 @@
     }
   },
   "feed-a-child": {
-    "title": "Feed a child",
+    "title": "Feeding children",
+    "programme": true,
     "heading": "Help a hungry child grow, play and learn",
     "cta": "Feed a child",
     "lead": {
@@ -77,6 +79,49 @@
       "tint": "ochre",
       "focus": "50% 40%",
       "focus_phone": "50% 0"
+    }
+  },
+  "sponsor-a-child": {
+    "title": "Sponsor a child",
+    "programme": true,
+    "heading": "Sponsor a child and help them stay in school",
+    "cta": "Ask about sponsoring a child",
+    "intro": "Many children miss school because their families cannot pay for fees, uniforms or books. As a sponsor, you help a child enrol and stay in class.",
+    "lead": {
+      "amount": "",
+      "text": ""
+    },
+    "provides": [
+      "School enrolment and fees",
+      "School uniform",
+      "Books and learning materials",
+      "Guidance, mentorship and encouragement"
+    ],
+    "photo": {
+      "file": "swings.webp",
+      "alt": "Children playing on swings under the trees"
+    },
+    "hero": {
+      "file": "school-assembly.webp",
+      "alt": "A large group of children sitting together on the ground under trees",
+      "tint": "teal",
+      "focus": "50% 70%",
+      "focus_phone": "46% 0"
+    },
+    "form": {
+      "title": "Tell us how you would like to help",
+      "text": "Send us your details. We will reply by email to talk about sponsorship and what it involves.",
+      "fields": [
+        {
+          "label": "How would you like to help?",
+          "options": [
+            "Regular support",
+            "A one-off gift for a child",
+            "School materials",
+            "Not sure yet"
+          ]
+        }
+      ]
     }
   },
   "clean-water": {

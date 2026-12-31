@@ -52,3 +52,4 @@ Uploads replace files but never delete any. If you remove a file from `public/`,
 - The last 60 versions are kept in `public/app/data/history/`.
 - When a new key is added inside a list in the content files, templates must cope without it, because edited lists are stored whole.
 - Not in the editor: the About us video, adding whole pages, programmes or campaigns, and the design.
+- The Programmes menu lists every entry in `campaigns.json` marked `"programme": true`, in that order. An entry with a `form` (Sponsor a child) shows a form instead of set gifts.

@@ -1,7 +1,8 @@
 {
   "programmes": {
-    "title": "What we do",
-    "text": "We work on three things that shape a child’s future: education, health and nutrition, and a climate-resilient community.",
+    "title": "Programmes",
+    "text": "Three programmes need your support now: sending children back to school, feeding them, and sponsoring a child.",
+    "work_title": "The work behind our programmes",
     "hero": {
       "file": "boxes-boys.webp",
       "alt": "Three smiling boys holding boxes of supplies from Taasa Children Relief",

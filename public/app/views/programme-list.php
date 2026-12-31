@@ -1,9 +1,8 @@
 <?php foreach ( content( 'programmes' ) as $slug => $programme ) : ?>
-	<?php if ( ! empty( $bands ) ) : ?><section class="band"><?php endif; ?>
-	<article class="programme<?= empty( $bands ) ? '' : ' wrap' ?>">
+	<article class="programme">
 		<div class="programme__photo"><?php photo( $programme['photo'] ); ?></div>
 		<div class="programme__text">
-			<<?= $heading_tag ?? 'h3' ?> class="programme__title"><?= e( $programme['title'] ) ?></<?= $heading_tag ?? 'h3' ?>>
+			<h3 class="programme__title"><?= e( $programme['title'] ) ?></h3>
 			<p><?= e( $programme['summary'] ) ?></p>
 			<ul>
 				<?php foreach ( $programme['highlights'] as $item ) : ?>
@@ -16,5 +15,4 @@
 			</div>
 		</div>
 	</article>
-	<?php if ( ! empty( $bands ) ) : ?></section><?php endif; ?>
 <?php endforeach; ?>

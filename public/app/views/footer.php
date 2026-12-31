@@ -17,14 +17,14 @@
 		<div class="foot__pair">
 			<nav aria-labelledby="foot-programmes">
 				<h2 id="foot-programmes">Programmes</h2>
-				<?php foreach ( content( 'programmes' ) as $slug => $item ) : ?>
-					<a href="/programmes/<?= e( $slug ) ?>"><?= e( $item['title'] ) ?></a>
+				<?php foreach ( $support as $url => $label ) : ?>
+					<a href="<?= e( $url ) ?>"><?= e( $label ) ?></a>
 				<?php endforeach; ?>
 			</nav>
-			<nav aria-labelledby="foot-give">
-				<h2 id="foot-give">Give</h2>
-				<?php foreach ( content( 'campaigns' ) as $slug => $item ) : ?>
-					<a href="/give/<?= e( $slug ) ?>"><?= e( $item['title'] ) ?></a>
+			<nav aria-labelledby="foot-work">
+				<h2 id="foot-work">Our work</h2>
+				<?php foreach ( content( 'programmes' ) as $slug => $item ) : ?>
+					<a href="/programmes/<?= e( $slug ) ?>"><?= e( $item['title'] ) ?></a>
 				<?php endforeach; ?>
 			</nav>
 		</div>
@@ -42,6 +42,26 @@
 	document.querySelectorAll('.menu a').forEach(function (a) {
 		a.addEventListener('click', function () { a.closest('details').open = false; });
 	});
+
+	// The programmes list opens when pointed at. The arrow opens it with a tap or the keyboard.
+	(function () {
+		var drop = document.querySelector('.drop'), button = drop.querySelector('button');
+		function show(open) {
+			drop.classList.toggle('is-open', open);
+			button.setAttribute('aria-expanded', open);
+		}
+		drop.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(true); });
+		drop.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') show(false); });
+		// With a mouse the list is already open, so a press on the arrow keeps it open.
+		button.addEventListener('click', function (e) { show(e.pointerType === 'mouse' || !drop.classList.contains('is-open')); });
+		drop.addEventListener('focusout', function (e) { if (e.relatedTarget && !drop.contains(e.relatedTarget)) show(false); });
+		document.addEventListener('pointerdown', function (e) { if (!drop.contains(e.target)) show(false); });
+		document.addEventListener('keydown', function (e) {
+			if (e.key !== 'Escape' || !drop.classList.contains('is-open')) return;
+			if (drop.contains(document.activeElement)) button.focus();
+			show(false);
+		});
+	})();
 
 	// The menu bar has no colour of its own. It takes a tint from the section behind it,
 	// and its text turns white over dark sections and black over light ones.

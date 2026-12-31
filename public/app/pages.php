@@ -26,7 +26,11 @@ function show_page( string $path ): void {
 		render( 'programme', array( 'slug' => $slug, 'programme' => $programme, 'hero' => $programme['hero'], 'title' => $programme['title'], 'description' => $programme['summary'] ) );
 	} elseif ( "give/$slug" === $path && isset( content( 'campaigns' )[ $slug ] ) ) {
 		$campaign = content( 'campaigns' )[ $slug ];
-		render( 'campaign', array( 'campaign' => $campaign, 'hero' => $campaign['hero'], 'title' => $campaign['heading'], 'description' => $campaign['intro'] ) );
+		$form     = array( 'values' => array(), 'errors' => array() );
+		if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $campaign['form'] ) ) {
+			$form = handle_contact_form( array( $campaign['title'] ), "/$path?sent=1#message", array( $campaign['title'] => $campaign['form']['fields'] ) );
+		}
+		render( 'campaign', array( 'form' => $form, 'campaign' => $campaign, 'hero' => $campaign['hero'], 'title' => $campaign['heading'], 'description' => $campaign['intro'] ) );
 	} else {
 		http_response_code( 404 );
 		render( 'not-found', array( 'title' => 'Page not found' ) );

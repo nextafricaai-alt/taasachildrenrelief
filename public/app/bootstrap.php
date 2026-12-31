@@ -121,6 +121,17 @@ function mail_link( string $subject ): string {
 	return 'mailto:' . content( 'site' )['email'] . '?subject=' . rawurlencode( $subject );
 }
 
+/** The programmes that need support, listed under "Programmes" in the menu: address => name. */
+function support_programmes(): array {
+	$list = array();
+	foreach ( content( 'campaigns' ) as $slug => $campaign ) {
+		if ( ! empty( $campaign['programme'] ) ) {
+			$list[ "/give/$slug" ] = $campaign['title'];
+		}
+	}
+	return $list;
+}
+
 /** Render app/views/<view>.php inside the shared header and footer. */
 function render( string $view, array $data = array() ): void {
 	$site        = content( 'site' );
@@ -129,12 +140,13 @@ function render( string $view, array $data = array() ): void {
 	extract( $data );
 
 	$nav      = array(
-		'/programmes'   => 'What we do',
+		'/programmes'   => 'Programmes',
 		'/donate'       => 'Ways to give',
 		'/get-involved' => 'Get involved',
 		'/about'        => 'About us',
 		'/contact'      => 'Contact',
 	);
+	$support  = support_programmes();
 	$more_nav = array(
 		'/gallery' => 'Gallery',
 		'/faqs'    => 'Questions and answers',

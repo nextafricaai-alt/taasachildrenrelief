@@ -68,9 +68,9 @@ function editor_sections(): array {
 		),
 		'what-we-do'   => array(
 			'group'  => 'Pages',
-			'title'  => 'What we do',
+			'title'  => 'Programmes',
 			'page'   => '/programmes',
-			'fields' => array( $text( 'pages.programmes.title', 'Heading' ), $long( 'pages.programmes.text', 'Text under the heading' ), ...$hero( 'pages.programmes' ) ),
+			'fields' => array( $text( 'pages.programmes.title', 'Heading' ), $long( 'pages.programmes.text', 'Text under the heading' ), ...$hero( 'pages.programmes' ), ...array( $text( 'pages.programmes.work_title', 'Heading above our work' ) ) ),
 		),
 		'donate'       => array(
 			'group'  => 'Pages',
@@ -133,12 +133,12 @@ function editor_sections(): array {
 	foreach ( content( 'programmes' ) as $slug => $programme ) {
 		$at                             = "programmes.$slug";
 		$sections[ "programme-$slug" ] = array(
-			'group'  => 'Programmes',
+			'group'  => 'Our work',
 			'title'  => $programme['title'],
 			'page'   => "/programmes/$slug",
 			'fields' => array(
 				$text( "$at.title", 'Name' ),
-				$long( "$at.summary", 'Short summary', array( 'help' => 'Shown on the Home, About us and What we do pages.' ) ),
+				$long( "$at.summary", 'Short summary', array( 'help' => 'Shown on the Home, About us and Programmes pages.' ) ),
 				$lines( "$at.highlights", 'Short points', 'point', 6 ),
 				$text( "$at.link", 'Link to this page', array( 'max' => 60 ) ),
 				...$hero( $at ),
@@ -155,19 +155,21 @@ function editor_sections(): array {
 
 	foreach ( content( 'campaigns' ) as $slug => $campaign ) {
 		$at                            = "campaigns.$slug";
+		$sponsor                       = isset( $campaign['form'] );
+		$maybe                         = $sponsor ? array( 'optional' => true, 'help' => 'Leave the amount empty to hide it.' ) : array();
 		$sections[ "campaign-$slug" ] = array(
-			'group'  => 'Giving campaigns',
+			'group'  => 'Programmes and giving',
 			'title'  => $campaign['title'],
 			'page'   => "/give/$slug",
 			'fields' => array(
-				$text( "$at.title", 'Name', array( 'max' => 60 ) ),
+				$text( "$at.title", 'Name', array( 'max' => 60 ) + ( empty( $campaign['programme'] ) ? array() : array( 'help' => 'Also shown in the menu.' ) ) ),
 				$text( "$at.heading", 'Heading' ),
 				$long( "$at.intro", 'Text under the heading' ),
 				...$hero( $at ),
-				$text( "$at.lead.amount", 'Main gift: amount', array( 'max' => 16 ) ),
-				$long( "$at.lead.text", 'Main gift: what it does' ),
+				$text( "$at.lead.amount", 'Main gift: amount', array( 'max' => 16 ) + $maybe ),
+				$long( "$at.lead.text", 'Main gift: what it does', $sponsor ? array( 'optional' => true ) : array() ),
 				$text( "$at.cta", 'Button', array( 'max' => 40 ) ),
-				$list( "$at.tiers", 'Other gifts', 'gift', array( 'min' => 1, 'max' => 8, 'help' => 'The first two also appear on the giving cards.', 'fields' => array( $text( 'amount', 'Amount', array( 'max' => 16 ) ), $text( 'text', 'What it does' ) ) ) ),
+				...$sponsor ? array( $text( "$at.form.title", 'Form: heading' ), $long( "$at.form.text", 'Form: text beside it' ) ) : array( $list( "$at.tiers", 'Other gifts', 'gift', array( 'min' => 1, 'max' => 8, 'help' => 'The first two also appear on the giving cards.', 'fields' => array( $text( 'amount', 'Amount', array( 'max' => 16 ) ), $text( 'text', 'What it does' ) ) ) ) ),
 				$lines( "$at.provides", 'What a gift provides', 'item', 12 ),
 				$photo( "$at.photo", 'Photo' ),
 			),

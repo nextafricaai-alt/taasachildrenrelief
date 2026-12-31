@@ -57,7 +57,7 @@ a { color: inherit; }
 .top__logo { margin-right: auto; }
 .top__logo img { width: 189px; }
 .top__nav { display: flex; gap: clamp(16px, 2.2vw, 28px); }
-.top__nav a { padding-block: 12px; color: var(--ink); font: 600 1rem/1.3 var(--display); text-decoration: none; transition: color .15s; }
+.top__nav a { padding-block: 12px; white-space: nowrap; color: var(--ink); font: 600 1rem/1.3 var(--display); text-decoration: none; transition: color .15s; }
 /* Hover and current page: yellow over dark areas, a deeper gold over cream where yellow cannot be read. */
 .top { --mark: #705500; }
 .top--light:not(:has(.menu[open])) { --mark: var(--sun); }
@@ -73,13 +73,30 @@ a { color: inherit; }
 .top__light { display: none; }
 .top--light:not(:has(.menu[open])) .top__logo img { display: none; }
 .top--light:not(:has(.menu[open])) .top__logo .top__light { display: block; }
-.top--light:not(:has(.menu[open])) .top__nav a:not(:hover, [aria-current]), .top--light:not(:has(.menu[open])) .menu summary { color: var(--white); }
+.top--light:not(:has(.menu[open])) .top__nav :is(a, .drop__open):not(:hover, [aria-current], .drop__list a), .top--light:not(:has(.menu[open])) .menu summary { color: var(--white); }
 .top--light:not(:has(.menu[open])) .top__give { background: var(--sun); color: var(--ink); }
 /* Over the hero the big button below is the one to press, so this one stays quiet until the page scrolls. */
 .top--light:not(.top--moved):not(:has(.menu[open])) .top__give { border-color: var(--white); background: none; color: var(--white); }
 .top--light:not(:has(.menu[open])) .top__give:hover { background: #FFE07A; }
 .top--light:not(.top--moved):not(:has(.menu[open])) .top__give:hover { border-color: var(--sun); background: var(--sun); color: var(--ink); }
 .top--light:not(:has(.menu[open])) :focus-visible { outline-color: var(--sun); }
+
+/* Programmes in the menu bar, with a list that opens below. */
+.drop { position: relative; display: flex; align-items: center; }
+.drop__open { align-self: stretch; width: 28px; margin-right: -8px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.drop__open::before { content: ""; display: block; width: 8px; height: 8px; margin: -4px auto 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
+.drop.is-open .drop__open::before { margin-top: 4px; transform: rotate(225deg); }
+.top .drop__open:hover { color: var(--mark); }
+/* The list keeps its own cream background, so its colours do not follow the section behind the bar.
+   The clear strip above it keeps it open while the pointer moves down. */
+.drop__list { --mark: #705500; position: absolute; top: 100%; left: -20px; min-width: 260px; padding-top: 10px; visibility: hidden; opacity: 0; transition: opacity .15s, visibility .15s; }
+.drop.is-open .drop__list { visibility: visible; opacity: 1; }
+.drop__list li { background: var(--cream); }
+.drop__list li:first-child { padding-top: 10px; border-radius: 20px 20px 0 0; }
+.drop__list li:last-child { padding-bottom: 10px; border-radius: 0 0 20px 20px; }
+.top__nav .drop__list a { display: block; padding: 12px 24px; }
+.top__nav .drop__list a:hover { background: #E4DAC6; }
+.top .drop__list a:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
 
 /* Hero: three clear photos side by side, one word on each, one button. */
 .hero { position: relative; height: calc(clamp(560px, 100svh - var(--impact), 1000px) + var(--curve)); overflow: hidden; background: var(--ink); }
@@ -253,7 +270,7 @@ a { color: inherit; }
 .details--large dd { font-size: clamp(1.25rem, 2.2vw, 1.75rem); }
 
 .programme__title { font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.18; letter-spacing: -.015em; }
-/* What we do: each programme is its own full-width section, in alternating colours. */
+/* Programmes: each programme is its own full-width section, in alternating colours. */
 .band { padding-block: clamp(64px, 8vw, 120px); background: var(--cream); }
 .band + .band { background: var(--green); }
 .band + .band + .band { background: var(--page); }
@@ -264,6 +281,13 @@ a { color: inherit; }
 .band + .band:not(.band + .band + .band) :is(ul, li) { border-color: rgb(255 255 255 / .24); }
 .band + .band:not(.band + .band + .band) .btn:hover { background: var(--white); color: var(--ink); }
 .band + .band:not(.band + .band + .band) :focus-visible { outline-color: var(--sun); }
+.programme__gift { color: var(--ink); font: 600 1.1875rem/1.45 var(--display); }
+.band + .band:not(.band + .band + .band) .programme__gift { color: var(--white); }
+.work { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 3vw, 44px); margin-top: clamp(28px, 3.6vw, 52px); }
+.work img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--radius); }
+.work h3 { margin-top: 20px; font-size: 1.375rem; }
+.work h3 a { text-decoration-color: var(--sun); text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.work p { margin-top: 10px; }
 /* About us: finished projects, video and photos */
 .about__intro > img { object-position: 50% 0; }
 .projects { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 1fr); gap: clamp(14px, 1.8vw, 24px); margin-top: clamp(28px, 3.6vw, 52px); overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 28px; scrollbar-width: thin; scrollbar-color: var(--green) transparent; }
@@ -285,6 +309,8 @@ a { color: inherit; }
 .form h2 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
 .form h2:focus, .form__notice:focus { outline: none; }
 .form > p { margin-top: 16px; }
+.form--page { background: var(--page); }
+.form--page form:first-child { margin-top: 0; }
 .form form { display: grid; gap: 20px; margin-top: 24px; }
 .form__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 20px; }
 .form label { display: block; margin-bottom: 8px; color: var(--ink); font: 600 1rem/1.3 var(--display); }
@@ -350,6 +376,14 @@ a { color: inherit; }
 .foot__legal { margin-top: clamp(36px, 4vw, 56px); font-size: .9375rem; }
 .foot__legal::before { content: ""; display: block; margin-bottom: 20px; border-top: 1px solid rgb(255 255 255 / .24); }
 
+/* Small laptops and sideways tablets: a tighter bar, so every name stays on one line. */
+@media (min-width: 900px) and (max-width: 1019px) {
+	.top__in { gap: 16px; }
+	.top__logo img { width: 154px; }
+	.top__nav { gap: 13px; }
+	.top__nav a { font-size: .9375rem; }
+	.top__give { padding-inline: 18px; }
+}
 @media (max-width: 1139px) {
 	.foot__in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -366,8 +400,10 @@ a { color: inherit; }
 	.menu summary::-webkit-details-marker { display: none; }
 	.menu[open] summary { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 	.menu nav { position: absolute; inset: 100% 0 auto; display: grid; padding: 4px 20px 20px; background: var(--cream); border-bottom: 2px solid var(--ink); }
+	.menu nav { max-height: calc(100dvh - var(--bar)); overflow-y: auto; }
 	.menu nav a { padding-block: 13px; color: var(--ink); font: 600 1.25rem/1.3 var(--display); text-decoration: none; }
-	.about__in, .programme, .partner__in, .give__list, .split, .areas, .ask, .campaign, .faqs { grid-template-columns: minmax(0, 1fr); }
+	.menu nav .menu__sub { padding: 9px 0 9px 20px; font-size: 1.0625rem; }
+	.about__in, .programme, .work, .partner__in, .give__list, .split, .areas, .ask, .campaign, .faqs { grid-template-columns: minmax(0, 1fr); }
 	.about__card { min-height: 0; aspect-ratio: 4 / 3; }
 	/* No pointing on phones: every panel is open, one under another. */
 	.panels { display: grid; height: auto; }
@@ -411,6 +447,6 @@ a { color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }
-	.btn, .panel, .way, .top__nav a { transition: none; }
+	.btn, .panel, .way, .top__nav a, .drop__list, .drop__open::before { transition: none; }
 	.panel.is-open .panel__more, .hero h1 span { animation: none; }
 }

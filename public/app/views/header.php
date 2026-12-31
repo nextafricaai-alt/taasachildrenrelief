@@ -45,7 +45,20 @@
 		</a>
 		<nav class="top__nav" aria-label="Main">
 			<?php foreach ( $nav as $url => $label ) : ?>
-				<a href="<?= e( $url ) ?>"<?= $url === $path || str_starts_with( $path, "$url/" ) ? ' aria-current="page"' : '' ?>><?= e( $label ) ?></a>
+				<?php $current = $url === $path || str_starts_with( $path, "$url/" ) || ( '/programmes' === $url && isset( $support[ $path ] ) ); ?>
+				<?php if ( '/programmes' === $url ) : ?>
+					<div class="drop">
+						<a href="<?= e( $url ) ?>"<?= $current ? ' aria-current="' . ( $url === $path ? 'page' : 'true' ) . '"' : '' ?>><?= e( $label ) ?></a>
+						<button class="drop__open" type="button" aria-expanded="false" aria-controls="programmes-menu"><span class="unseen">Show the programmes</span></button>
+						<ul class="drop__list" id="programmes-menu">
+							<?php foreach ( $support as $to => $name ) : ?>
+								<li><a href="<?= e( $to ) ?>"<?= $to === $path ? ' aria-current="page"' : '' ?>><?= e( $name ) ?></a></li>
+							<?php endforeach; ?>
+						</ul>
+					</div>
+				<?php else : ?>
+					<a href="<?= e( $url ) ?>"<?= $current ? ' aria-current="page"' : '' ?>><?= e( $label ) ?></a>
+				<?php endif; ?>
 			<?php endforeach; ?>
 		</nav>
 		<a class="btn btn--ink top__give" href="/donate">Donate</a>
@@ -54,6 +67,11 @@
 			<nav aria-label="Mobile">
 				<?php foreach ( $nav as $url => $label ) : ?>
 					<a href="<?= e( $url ) ?>"<?= $url === $path || str_starts_with( $path, "$url/" ) ? ' aria-current="page"' : '' ?>><?= e( $label ) ?></a>
+					<?php if ( '/programmes' === $url ) : ?>
+						<?php foreach ( $support as $to => $name ) : ?>
+							<a class="menu__sub" href="<?= e( $to ) ?>"<?= $to === $path ? ' aria-current="page"' : '' ?>><?= e( $name ) ?></a>
+						<?php endforeach; ?>
+					<?php endif; ?>
 				<?php endforeach; ?>
 			</nav>
 		</details>

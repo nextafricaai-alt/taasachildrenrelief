@@ -18,7 +18,7 @@ require __DIR__ . '/how-to-give.php';
 <section class="section">
 	<div class="wrap prose-wide">
 		<h2>Other ways to help</h2>
-		<p>You can also volunteer, partner with us, sponsor a child’s education, or give food and supplies.</p>
+		<p>You can also volunteer, partner with us, <a href="/give/sponsor-a-child">sponsor a child</a>, or give food and supplies.</p>
 		<a class="more" href="/get-involved">See how to get involved</a>
 	</div>
 </section>
