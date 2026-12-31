@@ -71,6 +71,7 @@
 </section>
 
 <?php require __DIR__ . '/testimonials.php'; ?>
+<?php require __DIR__ . '/partners.php'; ?>
 
 <section class="partner">
 	<div class="wrap partner__in">

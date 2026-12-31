@@ -42,8 +42,8 @@ function save_photo( string $bytes, string $name ): string {
 	if ( $info[0] * $info[1] > 26000000 ) {
 		throw new DomainException( 'That photo is too large. Make it smaller first.' );
 	}
-	if ( $info[0] < 400 || $info[1] < 300 ) {
-		throw new DomainException( 'That photo is too small to look sharp. Choose one at least 400 pixels wide.' );
+	if ( max( $info[0], $info[1] ) < 400 ) {
+		throw new DomainException( 'That photo is too small to look sharp. Choose one with a longest side of at least 400 pixels.' );
 	}
 	@ini_set( 'memory_limit', '512M' );
 	$image = @imagecreatefromstring( $bytes );
