@@ -60,7 +60,7 @@ jobs:
           SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
         run: |
-          list() { curl -sS --ssl-reqd --max-time 40 -u "$LOGIN" --list-only "ftp://$HOST/$1" | tr -d '\r'; }
+          list() { curl -sS --ssl-reqd --connect-timeout 20 --max-time 40 --retry 3 --retry-delay 15 -u "$LOGIN" --list-only "ftp://$HOST/$1" | tr -d '\r'; }
           has() { grep -qxF "$2" <<< "$1" && echo yes || echo no; }
           dir="${SERVER_DIR#./}"
           files="$(list "$dir")" || { echo "::error::Could not list FTP_SERVER_DIR ($SERVER_DIR)"; exit 1; }
