@@ -166,17 +166,24 @@
 				clearError(path);
 				draw();
 				touch();
-				$(idOf(path + '/alt')).focus();
+				$(field.describe === false ? id : idOf(path + '/alt')).focus();
 			} }, photo ? 'Change photo' : 'Choose photo');
 			shown = shown.filter((item) => item.path !== path && item.path !== path + '/alt');
 			shown.push({ path, element: button, get file() { return get().file; } });
 			const picture = photo ? make('img', { src: photo.url, alt: '' }) : null;
 			holder.replaceChildren(...[
-				make('p', { class: 'label' }, field.label),
+				make('p', { class: 'label' }, field.label + (field.optional ? ' (optional)' : '')),
 				picture && (field.focus ? focusPicker(field, path, value, picture) : make('div', { class: 'photo__frame' }, picture)),
 				button,
+				photo && field.optional && make('button', { type: 'button', onclick: () => {
+					value.file = '';
+					value.alt = '';
+					draw();
+					touch();
+					$(id).focus();
+				} }, 'Remove photo'),
 				errorFor(path),
-				textBox({ type: 'text', label: 'What the photo shows', help: 'For people who cannot see it.' }, path + '/alt', () => value.alt, (text) => { value.alt = text; }),
+				field.describe !== false && textBox({ type: 'text', label: 'What the photo shows', help: 'For people who cannot see it.' }, path + '/alt', () => value.alt, (text) => { value.alt = text; }),
 			].filter(Boolean));
 		};
 		draw();

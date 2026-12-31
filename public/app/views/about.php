@@ -6,13 +6,27 @@ require __DIR__ . '/page-head.php';
 <section class="section">
 	<div class="wrap split about__intro">
 		<?php photo( $about['photo'], true ); ?>
-		<div class="prose prose--lead">
+		<div class="prose prose--story">
+			<h2><?= e( $about['story_title'] ) ?></h2>
 			<?php foreach ( $about['intro'] as $text ) : ?>
 				<p><?= e( $text ) ?></p>
 			<?php endforeach; ?>
 		</div>
 	</div>
 </section>
+
+<?php
+$people       = $about['team'];
+$people_class = 'section--cream';
+require __DIR__ . '/people.php';
+
+$people       = $about['board'];
+$people_class = 'section--board';
+require __DIR__ . '/people.php';
+
+$reels = $about['reels'];
+require __DIR__ . '/reels.php';
+?>
 
 <section class="section section--cream">
 	<div class="wrap">

@@ -21,6 +21,7 @@ function editor_sections(): array {
 	$faqs   = fn( string $at ): array => $list( $at, 'Questions and answers', 'question', array( 'min' => 1, 'max' => 30, 'fields' => array( $text( 'question', 'Question' ), $long( 'answer', 'Answer' ) ) ) );
 	$lines  = fn( string $at, string $label, string $one, int $max ): array => $list( $at, $label, $one, array( 'min' => 1, 'max' => $max, 'item' => 'text' ) );
 	$paras  = fn( string $at, string $label ): array => $list( $at, $label, 'paragraph', array( 'min' => 1, 'max' => 8, 'item' => 'long' ) );
+	$people = fn( string $at, string $label, int $max ): array => $list( $at, $label, 'person', array( 'min' => 0, 'max' => $max, 'help' => 'Only add people who agreed to be shown here. The section stays hidden while this is empty.', 'fields' => array( $text( 'name', 'Name', array( 'max' => 60 ) ), $text( 'role', 'Role', array( 'max' => 60, 'help' => 'For example: Chairperson' ) ), $photo( 'photo', 'Portrait photo', array( 'focus' => true, 'optional' => true, 'describe' => false ) ) ) ) );
 	$number = array( 'max' => 12, 'help' => 'For example 250+' );
 
 	$sections = array(
@@ -54,8 +55,16 @@ function editor_sections(): array {
 			'fields' => array(
 				$text( 'about.title', 'Heading' ),
 				...$hero( 'about' ),
-				$paras( 'about.intro', 'Introduction' ),
-				$photo( 'about.photo', 'Photo beside the introduction' ),
+				$text( 'about.story_title', 'Our story: heading' ),
+				$paras( 'about.intro', 'Our story: text' ),
+				$photo( 'about.photo', 'Our story: photo' ),
+				$text( 'about.team.title', 'Team: heading' ),
+				$people( 'about.team.items', 'Team', 24 ),
+				$text( 'about.board.title', 'Board: heading' ),
+				$people( 'about.board.items', 'Board members and directors', 16 ),
+				$text( 'about.reels.title', 'Behind the scenes: heading' ),
+				$long( 'about.reels.text', 'Behind the scenes: text' ),
+				...array_map( fn( int $n ): array => $text( "about.reels.items.$n.title", 'Behind the scenes: name of clip ' . ( $n + 1 ), array( 'max' => 40 ) ), array_keys( content( 'about' )['reels']['items'] ) ),
 				$text( 'about.projects.title', 'Projects: heading' ),
 				$list( 'about.projects.items', 'Projects', 'project', array( 'min' => 1, 'max' => 12, 'fields' => array( $text( 'title', 'Name of the project', array( 'max' => 60 ) ), $text( 'number', 'Impact number', $number ), $text( 'label', 'What the number counts', array( 'max' => 60 ) ), $long( 'summary', 'Short summary', array( 'max' => 220 ) ), $photo( 'photo', 'Photo', array( 'focus' => true ) ) ) ) ),
 				$text( 'about.video.title', 'Video: heading' ),

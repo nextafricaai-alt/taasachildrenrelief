@@ -8,6 +8,7 @@
     "focus": "50% 45%",
     "focus_phone": "75% 0"
   },
+  "story_title": "Our story",
   "intro": [
     "Taasa Children Relief is a non-profit humanitarian organisation founded in 2022 by Kavuma Kelvin David. Based in Kampala, we are committed to improving the lives of vulnerable children and underserved communities across Uganda.",
     "Through education, healthcare and nutrition, and climate action, we address the challenges that affect children’s wellbeing and create opportunities for a brighter future."
@@ -15,6 +16,46 @@
   "photo": {
     "file": "volunteers.webp",
     "alt": "Four volunteers holding packed relief boxes"
+  },
+  "team": {
+    "title": "Meet the team",
+    "items": [
+      {
+        "name": "Kavuma Kelvin David",
+        "role": "Founder",
+        "photo": {
+          "file": "kavuma-kelvin-david.webp",
+          "alt": "",
+          "focus": "50% 30%"
+        }
+      }
+    ]
+  },
+  "board": {
+    "title": "Board members and directors",
+    "items": []
+  },
+  "reels": {
+    "title": "Behind the scenes",
+    "text": "Short clips of our team at work, from the packing room to the village.",
+    "items": [
+      {
+        "title": "Packing the boxes",
+        "file": "reel-packing"
+      },
+      {
+        "title": "What goes in each box",
+        "file": "reel-boxes"
+      },
+      {
+        "title": "Unloading in the village",
+        "file": "reel-unloading"
+      },
+      {
+        "title": "Meeting the families",
+        "file": "reel-families"
+      }
+    ]
   },
   "projects": {
     "title": "Finished projects",

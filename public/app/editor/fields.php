@@ -114,12 +114,16 @@ function read_photo( array $field, mixed $in, mixed $old, string $where, array &
 	$in    = is_array( $in ) ? $in : array();
 	$photo = $old;
 	$file  = $in['file'] ?? '';
+	if ( '' === $file && ! empty( $field['optional'] ) ) {
+		return array();
+	}
 	if ( ! is_string( $file ) || ! in_array( $file, photo_files(), true ) ) {
 		$errors[ $where ] = 'Choose a photo.';
 		$file             = $old['file'] ?? 'logo-dark.png';
 	}
 	$photo['file'] = $file;
-	$photo['alt']  = read_text( array( 'type' => 'text', 'max' => 250 ), $in['alt'] ?? null, "$where/alt", $errors );
+	// A portrait has the person's name beside it, so it needs no description.
+	$photo['alt']  = false === ( $field['describe'] ?? true ) ? '' : read_text( array( 'type' => 'text', 'max' => 250 ), $in['alt'] ?? null, "$where/alt", $errors );
 	if ( isset( $errors[ "$where/alt" ] ) && '' === $photo['alt'] ) {
 		$errors[ "$where/alt" ] = 'Describe the photo, for people who cannot see it.';
 	}

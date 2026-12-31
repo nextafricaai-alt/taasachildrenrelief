@@ -302,6 +302,29 @@ a { color: inherit; }
 .work h3 { margin-top: 20px; font-size: 1.375rem; }
 .work h3 a { text-decoration-color: var(--sun); text-decoration-thickness: 4px; text-underline-offset: 6px; }
 .work p { margin-top: 10px; }
+/* About us: story, people and reels */
+.prose--story p { margin-top: 20px; }
+.prose--story h2 + p { color: var(--ink); font: 500 1.3125rem/1.5 var(--display); }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: clamp(28px, 3vw, 44px) clamp(14px, 1.8vw, 24px); margin-top: clamp(28px, 3.6vw, 52px); }
+.people__photo { display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 28px; background: var(--green); color: var(--sun); font: 700 5rem/1 var(--display); letter-spacing: -.03em; text-transform: uppercase; }
+.section--board .people__photo { background: var(--sun); color: var(--ink); }
+.people__photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
+.people h3 { margin-top: 18px; font-size: 1.375rem; }
+.people p { margin-top: 4px; }
+.reels__lead { max-width: 36em; margin-top: 16px; }
+.reels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); gap: clamp(14px, 1.8vw, 24px); margin-top: clamp(28px, 3.6vw, 52px); overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 28px; scrollbar-width: thin; scrollbar-color: var(--sun) transparent; }
+.reel { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 28px; background: var(--ink); scroll-snap-align: start; }
+.reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.give .reel h3 { position: absolute; inset: auto 0 0; padding: 110px 22px 22px; background: linear-gradient(to top, rgb(17 15 14 / .92), rgb(17 15 14 / .72) 56px, transparent); color: var(--white); font-size: 1.375rem; }
+.reel button { position: absolute; inset: 0; width: 100%; border: 0; border-radius: 28px; background: none; color: var(--ink); cursor: pointer; }
+.give .reel button:focus-visible { outline: 4px solid var(--sun); outline-offset: -5px; }
+/* The round sign shows a triangle when stopped and, when pointed at, two bars while playing. */
+.reel button::before { content: ""; position: absolute; top: 18px; right: 18px; width: 52px; height: 52px; border-radius: 50%; background: var(--sun); }
+.reel button::after { content: ""; position: absolute; top: 34px; right: 34px; width: 20px; height: 20px; background: var(--ink); clip-path: polygon(18% 0, 100% 50%, 18% 100%); }
+.reel.is-playing button::after { clip-path: polygon(8% 0, 38% 0, 38% 100%, 62% 100%, 62% 0, 92% 0, 92% 100%, 8% 100%); }
+@media (hover: hover) {
+	.reel.is-playing:not(:hover, :focus-within) button::before, .reel.is-playing:not(:hover, :focus-within) button::after { opacity: 0; }
+}
 /* About us: finished projects, video and photos */
 .about__intro > img { object-position: 50% 0; }
 .projects { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 1fr); gap: clamp(14px, 1.8vw, 24px); margin-top: clamp(28px, 3.6vw, 52px); overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 28px; scrollbar-width: thin; scrollbar-color: var(--green) transparent; }
@@ -453,6 +476,10 @@ a { color: inherit; }
 	.photos { gap: 8px; }
 	.photos.photos--four { grid-template-columns: repeat(2, 1fr); }
 	.projects { grid-auto-columns: 82%; }
+	.reels { grid-auto-columns: 70%; }
+	.people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.people__photo { font-size: 3.5rem; border-radius: 20px; }
+	.people h3 { margin-top: 12px; font-size: 1.125rem; }
 	.project { aspect-ratio: auto; min-height: 440px; }
 	.photos img { border-radius: 8px; }
 	.actions .btn { width: 100%; }
