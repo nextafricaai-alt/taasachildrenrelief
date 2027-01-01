@@ -140,5 +140,19 @@
       "focus": "50% 12%",
       "focus_phone": "55% 0"
     }
+  },
+  "projects": {
+    "title": "Done projects",
+    "text": "Work we have finished, and the children and families it reached.",
+    "hero": {
+      "file": "food-sacks.webp",
+      "alt": "A Taasa team member among rows of food sacks ready to be handed out",
+      "focus": "58% 50%",
+      "tint": "brown",
+      "focus_phone": "58% 50%"
+    },
+    "next_title": "Help us finish the next one",
+    "next_text": "Your gift helps us reach more children and families.",
+    "button": "Donate"
   }
 }

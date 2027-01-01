@@ -321,9 +321,17 @@ a { color: inherit; }
 .chapters { display: grid; gap: clamp(88px, 10vw, 152px); margin-top: clamp(80px, 9vw, 136px); }
 .chapter { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(40px, 9vw, 132px); }
 .chapter:nth-child(even) { grid-template-columns: 1fr 1.1fr; }
-.chapter:nth-child(even) .splash { order: 2; }
+.chapter:nth-child(even) > :first-child { order: 2; }
 .chapter h3 { font-size: clamp(2.5rem, 4.6vw, 4rem); line-height: 1.02; }
 .chapter p { max-width: 32em; margin-top: 18px; font-size: 1.1875rem; }
+/* Done projects */
+.chapters--first { margin-top: 0; }
+.chapter h2 { font-size: clamp(2.5rem, 4.6vw, 4rem); }
+.chapter .label { font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
+.chapter .feature__figure { font-size: 1.0625rem; }
+.chapter .chapter__partner { color: var(--ink); font-weight: 700; }
+.photos.photos--small { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.impact__more { margin-top: clamp(40px, 5vw, 64px); }
 .story__next p { max-width: 34em; margin: 18px auto 32px; font-size: 1.1875rem; font-weight: 600; }
 
 /* People */
@@ -473,7 +481,8 @@ a { color: inherit; }
 	.impact__in { grid-template-columns: 1fr 1fr; }
 	.impact__in dt { font-size: clamp(1.375rem, 5.4vw, 1.625rem); }
 	.chapter { gap: 44px; }
-	.chapter .splash, .chapter:nth-child(even) .splash { order: 0; width: min(100%, 620px); }
+	.chapter:nth-child(even) > :first-child { order: 0; }
+	.chapter .splash { width: min(100%, 620px); }
 	.chapter:nth-child(even) .splash { margin-left: auto; }
 	.voices h2 { position: static; }
 	.partners__in { flex-direction: column; align-items: flex-start; }

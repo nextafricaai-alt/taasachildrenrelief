@@ -1,0 +1,120 @@
+[
+  {
+    "title": "Food relief in Karamoja",
+    "place": "Karamoja",
+    "partner": "Phaneroo Ministries",
+    "number": "1,000+",
+    "label": "households given food relief",
+    "text": "We took food to families in Karamoja, mainly supporting children and women. The Hope Campaign, in partnership with Phaneroo Ministries, was part of this work.",
+    "photo": {
+      "file": "partner-phaneroo.webp",
+      "alt": "Taasa and Phaneroo team members with food supplies in front of trucks",
+      "focus": "50% 60%"
+    },
+    "photos": [
+      {
+        "file": "food-sacks.webp",
+        "alt": "A Taasa team member among rows of food sacks ready to be handed out"
+      },
+      {
+        "file": "food-delivery.webp",
+        "alt": "Taasa team members handing food to a mother"
+      },
+      {
+        "file": "relief-gathering.webp",
+        "alt": "Families gathered under trees with relief supplies"
+      }
+    ]
+  },
+  {
+    "title": "School supplies for children",
+    "place": "Karamoja and Iganga",
+    "partner": "XM Global",
+    "number": "500+",
+    "label": "children supported through our education programmes",
+    "text": "Our volunteers packed school supplies into boxes and handed them to children. The XM team joined us for a delivery.",
+    "photo": {
+      "file": "boxes-raised.webp",
+      "alt": "Children lifting Taasa Children Relief boxes above their heads",
+      "focus": "60% 50%"
+    },
+    "photos": [
+      {
+        "file": "partner-xm.webp",
+        "alt": "Taasa volunteers and the XM team waving behind an XM banner"
+      },
+      {
+        "file": "volunteers.webp",
+        "alt": "Four volunteers holding packed boxes"
+      },
+      {
+        "file": "boxes-boys.webp",
+        "alt": "Three smiling boys holding boxes of supplies"
+      }
+    ]
+  },
+  {
+    "title": "Prosthetic legs for amputees",
+    "place": "",
+    "partner": "Nkolo Orthopaedics Rehabilitation Center",
+    "number": "15",
+    "label": "amputees given prosthetic legs",
+    "text": "Together with Nkolo Orthopaedics, we supported 15 people with below-knee prosthetic legs. Each leg cost $1,000.",
+    "photo": {
+      "file": "prosthetic-legs.webp",
+      "alt": "People who received prosthetic legs, standing together under the trees",
+      "focus": "48% 50%"
+    },
+    "photos": []
+  },
+  {
+    "title": "Treatment for malnourished children",
+    "place": "",
+    "partner": "",
+    "number": "30",
+    "label": "malnourished children treated",
+    "text": "Every one of these 30 children was treated to full recovery.",
+    "photo": {
+      "file": "nutrition-visit.webp",
+      "alt": "Taasa team members sharing nutrition supplies with mothers",
+      "focus": "60% 40%"
+    },
+    "photos": [
+      {
+        "file": "health-visit.webp",
+        "alt": "A Taasa team member sitting with mothers and a young child"
+      },
+      {
+        "file": "relief-mothers.webp",
+        "alt": "Mothers sitting beside packs of relief supplies"
+      }
+    ]
+  },
+  {
+    "title": "Christmas with the children",
+    "place": "",
+    "partner": "",
+    "number": "",
+    "label": "",
+    "text": "Our team put on Christmas hats, brought gifts and celebrated with children.",
+    "photo": {
+      "file": "christmas-children.webp",
+      "alt": "Children and Taasa team members in Christmas hats, waving",
+      "focus": "50% 40%"
+    },
+    "photos": [
+      {
+        "file": "christmas-gifts.webp",
+        "alt": "A team member handing out gifts to a crowd of children"
+      },
+      {
+        "file": "christmas-santa.webp",
+        "alt": "A team member dressed as Santa greeting children"
+      },
+      {
+        "file": "christmas-team.webp",
+        "alt": "Taasa team members in Christmas hats with supplies"
+      }
+    ]
+  }
+]

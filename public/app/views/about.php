@@ -66,6 +66,7 @@ require __DIR__ . '/reels.php';
 				</li>
 			<?php endforeach; ?>
 		</ul>
+		<p class="photos__more"><a class="btn" href="/projects">See our done projects</a></p>
 	</div>
 </section>
 

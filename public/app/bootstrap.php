@@ -141,6 +141,7 @@ function render( string $view, array $data = array() ): void {
 
 	$nav      = array(
 		'/programmes'   => 'Programmes',
+		'/projects'     => 'Done projects',
 		'/donate'       => 'Ways to give',
 		'/get-involved' => 'Get involved',
 		'/about'        => 'About us',

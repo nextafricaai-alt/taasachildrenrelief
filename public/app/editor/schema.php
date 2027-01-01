@@ -104,6 +104,20 @@ function editor_sections(): array {
 			'page'   => '/programmes',
 			'fields' => array( $text( 'pages.programmes.title', 'Heading' ), $long( 'pages.programmes.text', 'Text under the heading' ), ...$hero( 'pages.programmes' ), ...array( $text( 'pages.programmes.work_title', 'Heading above our work' ) ) ),
 		),
+		'projects'     => array(
+			'group'  => 'Pages',
+			'title'  => 'Done projects',
+			'page'   => '/projects',
+			'fields' => array(
+				$text( 'pages.projects.title', 'Heading' ),
+				$long( 'pages.projects.text', 'Text under the heading' ),
+				...$hero( 'pages.projects' ),
+				$list( 'projects', 'Finished projects', 'project', array( 'min' => 1, 'max' => 30, 'fields' => array( $text( 'title', 'Name of the project', array( 'max' => 60 ) ), $text( 'place', 'Place', array( 'max' => 60, 'optional' => true ) ), $text( 'partner', 'Partner', array( 'max' => 80, 'optional' => true ) ), $text( 'number', 'Impact number', array( 'optional' => true ) + $number ), $text( 'label', 'What the number counts', array( 'max' => 80, 'optional' => true ) ), $long( 'text', 'What was done' ), $photo( 'photo', 'Main photo', array( 'focus' => true ) ), $list( 'photos', 'More photos', 'photo', array( 'min' => 0, 'max' => 6, 'item' => 'photo' ) ) ) ) ),
+				$text( 'pages.projects.next_title', 'End of the page: heading' ),
+				$long( 'pages.projects.next_text', 'End of the page: text' ),
+				$text( 'pages.projects.button', 'End of the page: button', array( 'max' => 30 ) ),
+			),
+		),
 		'donate'       => array(
 			'group'  => 'Pages',
 			'title'  => 'Ways to give',

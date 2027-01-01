@@ -33,6 +33,7 @@
 				</div>
 			<?php endforeach; ?>
 		</dl>
+		<a class="btn btn--big impact__more" href="/projects">See our done projects</a>
 	</div>
 </section>
 

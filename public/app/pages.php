@@ -11,7 +11,7 @@ function show_page( string $path ): void {
 		render( 'home', array( 'home' => content( 'home' ) ) );
 	} elseif ( 'about' === $path ) {
 		render( 'about', array( 'about' => content( 'about' ), 'hero' => content( 'about' )['hero'], 'title' => 'About us' ) );
-	} elseif ( in_array( $path, array( 'programmes', 'donate', 'get-involved', 'gallery', 'faqs', 'contact' ), true ) ) {
+	} elseif ( in_array( $path, array( 'programmes', 'projects', 'donate', 'get-involved', 'gallery', 'faqs', 'contact' ), true ) ) {
 		$page = content( 'pages' )[ str_replace( '-', '_', $path ) ];
 		$form = array( 'values' => array(), 'errors' => array() );
 		if ( 'POST' === $_SERVER['REQUEST_METHOD'] && 'contact' === $path ) {
@@ -39,7 +39,7 @@ function show_page( string $path ): void {
 
 /** The list of pages that search engines read. */
 function show_sitemap(): void {
-	$pages = array( '/', '/about', '/programmes', '/donate', '/get-involved', '/gallery', '/faqs', '/contact' );
+	$pages = array( '/', '/about', '/programmes', '/projects', '/donate', '/get-involved', '/gallery', '/faqs', '/contact' );
 	foreach ( array_keys( content( 'programmes' ) ) as $slug ) {
 		$pages[] = "/programmes/$slug";
 	}
