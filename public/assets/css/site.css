@@ -245,7 +245,7 @@ a { color: inherit; }
 .partners li { max-width: 100%; }
 .partners a { display: block; padding-block: 6px; text-decoration: none; }
 .partners a:hover b { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 4px; text-underline-offset: 6px; }
-.partners img { width: auto; max-width: min(180px, 40vw); height: auto; max-height: 64px; mix-blend-mode: multiply; }
+.partners img { width: auto; max-width: min(180px, 40vw); height: auto; max-height: 84px; mix-blend-mode: multiply; }
 .partners b { color: var(--ink); font: 700 1.375rem/1.25 var(--display); overflow-wrap: anywhere; }
 .partners .partners__soon { display: block; padding: 18px 22px; border: 2px dashed currentColor; border-radius: 14px; font-size: 1rem; }
 

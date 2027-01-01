@@ -109,10 +109,18 @@
       },
       {
         "name": "Phaneroo Ministries",
+        "logo": {
+          "file": "logo-phaneroo.webp",
+          "alt": ""
+        },
         "link": ""
       },
       {
-        "name": "Nkolo Orthopaedics",
+        "name": "Nkolo Orthopaedics Rehabilitation Center",
+        "logo": {
+          "file": "logo-nkolo.webp",
+          "alt": ""
+        },
         "link": ""
       },
       {
