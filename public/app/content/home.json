@@ -105,6 +105,10 @@
     "items": [
       {
         "name": "XM Global",
+        "logo": {
+          "file": "logo-xm.webp",
+          "alt": ""
+        },
         "link": ""
       },
       {
