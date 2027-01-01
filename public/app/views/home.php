@@ -1,19 +1,30 @@
 <section class="hero">
-	<div class="hero__photos">
-		<?php foreach ( $home['hero']['photos'] as $photo ) : ?>
-			<div<?= isset( $photo['look'] ) ? ' class="look-' . e( $photo['look'] ) . '"' : '' ?> style="--focus: <?= e( $photo['focus'] ) ?>; --zoom: <?= e( (string) $photo['zoom'] ) ?>; --focus-tablet: <?= e( $photo['focus_tablet'] ) ?>; --focus-phone: <?= e( $photo['focus_phone'] ) ?>; --zoom-phone: <?= e( (string) $photo['zoom_phone'] ) ?>"><?php photo( $photo, true ); ?></div>
-		<?php endforeach; ?>
+	<div class="wrap hero__in">
+		<div class="hero__text">
+			<p class="label"><?= e( $home['hero']['label'] ) ?></p>
+			<h1><?= e( $home['hero']['title'] ) ?></h1>
+			<a class="btn btn--big" href="/donate"><?= e( $home['hero']['button'] ) ?></a>
+		</div>
+		<div class="splash splash--big" style="--focus: <?= e( $home['hero']['photo']['focus'] ?? '50% 50%' ) ?>"><?php photo( $home['hero']['photo'], true ); ?></div>
 	</div>
-	<h1>
-		<?php foreach ( $home['hero']['photos'] as $photo ) : ?>
-			<span><?= e( $photo['word'] ) ?></span>
-		<?php endforeach; ?>
-	</h1>
-	<a class="btn btn--sun" href="/donate"><?= e( $home['hero']['button'] ) ?></a>
 </section>
 
-<section class="impact" aria-label="Our impact so far">
+<section class="section">
+	<div class="wrap split">
+		<?php photo( $home['about']['photo'] ); ?>
+		<div class="prose prose--story">
+			<h2><?= e( $home['about']['title'] ) ?></h2>
+			<p><?= e( $home['about']['lead'] ) ?></p>
+			<p><?= e( $home['about']['text'] ) ?></p>
+			<a class="btn" href="/about">Read the Taasa story</a>
+		</div>
+	</div>
+</section>
+
+<section class="impact">
 	<div class="wrap">
+		<p class="label"><?= e( $home['impact']['label'] ) ?></p>
+		<h2><?= e( $home['impact']['title'] ) ?></h2>
 		<dl class="impact__in">
 			<?php foreach ( $home['figures'] as $figure ) : ?>
 				<div>
@@ -25,50 +36,23 @@
 	</div>
 </section>
 
-<section class="about">
-	<div class="wrap about__in">
-		<div class="about__card"><?php photo( $home['about']['photo'] ); ?></div>
-		<div class="about__text">
-			<h2><?= e( $home['about']['title'] ) ?></h2>
-			<p class="about__lead"><?= e( $home['about']['lead'] ) ?></p>
-			<p><?= e( $home['about']['text'] ) ?></p>
-			<a class="more" href="/about">Read our story</a>
-		</div>
+<section class="give programmes" id="programmes">
+	<div class="wrap">
+		<p class="label label--pale"><?= e( $home['programmes_label'] ) ?></p>
+		<h2><?= e( $home['programmes_title'] ) ?></h2>
+		<?php require __DIR__ . '/programme-cards.php'; ?>
 	</div>
 </section>
 
 <?php require __DIR__ . '/purpose.php'; ?>
 
-<section class="programmes" id="programmes">
-	<div class="wrap">
-		<h2><?= e( $home['programmes_title'] ) ?></h2>
-		<div class="panels">
-			<?php foreach ( content( 'programmes' ) as $slug => $programme ) : ?>
-				<article class="panel<?= 'education' === $slug ? ' is-open' : '' ?>">
-					<?php photo( $programme['photo'] ); ?>
-					<div class="panel__text">
-						<h3><a href="/programmes/<?= e( $slug ) ?>"><?= e( $programme['title'] ) ?></a></h3>
-						<div class="panel__more">
-							<p><?= e( $programme['summary'] ) ?></p>
-							<div class="panel__actions">
-								<a class="btn btn--sun" href="/give/<?= e( $programme['campaign'] ) ?>">Donate to this programme<span class="unseen">: <?= e( $programme['title'] ) ?></span></a>
-								<span class="panel__link" aria-hidden="true"><?= e( $programme['link'] ) ?></span>
-							</div>
-						</div>
-					</div>
-				</article>
-			<?php endforeach; ?>
-		</div>
-	</div>
-</section>
-
-<section class="section">
+<section class="section section--mint">
 	<div class="wrap split split--flip">
 		<div class="feature">
 			<h2><?= e( $home['feature']['title'] ) ?></h2>
 			<p><?= e( $home['feature']['text'] ) ?></p>
 			<p class="feature__figure"><strong><?= e( $home['feature']['number'] ) ?></strong> <?= e( $home['feature']['label'] ) ?></p>
-			<a class="btn btn--ink" href="/donate"><?= e( $home['feature']['button'] ) ?></a>
+			<a class="btn" href="/donate"><?= e( $home['feature']['button'] ) ?></a>
 		</div>
 		<?php photo( $home['feature']['photo'] ); ?>
 	</div>
@@ -97,38 +81,27 @@
 					<li><?= e( $reason ) ?></li>
 				<?php endforeach; ?>
 			</ul>
-			<a class="btn btn--ink" href="/get-involved">Get involved</a>
+			<a class="btn" href="/get-involved">Get involved</a>
 		</div>
 		<?php photo( $home['partner']['photo'] ); ?>
 	</div>
 </section>
 
-<section class="stand">
-	<div class="wrap">
-		<h2>Stand with <span>Taasa</span></h2>
-		<a class="btn btn--sun" href="/donate">Donate today</a>
+<section class="section closing">
+	<div class="wrap closing__in">
+		<?php foreach ( array( 'team' => '/about#team', 'volunteer' => '/get-involved' ) as $card => $to ) : ?>
+			<article class="painted painted--<?= $card ?>">
+				<?php photo( $home['closing'][ $card ]['photo'] ); ?>
+				<div>
+					<h2><?= e( $home['closing'][ $card ]['title'] ) ?></h2>
+					<a href="<?= $to ?>"><?= e( $home['closing'][ $card ]['link'] ) ?></a>
+				</div>
+			</article>
+		<?php endforeach; ?>
 	</div>
 </section>
 
 <script>
-	// Programme panels: the one you point at, tab to or tap opens. On a touch screen the first tap opens, the second follows the link.
-	(function () {
-		var panels = document.querySelectorAll('.panel');
-		var wide = matchMedia('(min-width: 900px)');
-		var wasOpen = true;
-		function open(panel) {
-			panels.forEach(function (p) { p.classList.toggle('is-open', p === panel); });
-		}
-		panels.forEach(function (panel) {
-			panel.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') open(panel); });
-			panel.addEventListener('pointerdown', function () { wasOpen = panel.classList.contains('is-open'); });
-			panel.addEventListener('focusin', function () { open(panel); });
-			panel.addEventListener('click', function (e) {
-				if (wide.matches && e.detail && !wasOpen) { e.preventDefault(); open(panel); }
-			});
-		});
-	})();
-
 	// Impact numbers count up once, when they come into view. The real number stays in the page
 	// for screen readers, and for anyone without JavaScript or with animations turned off.
 	(function () {

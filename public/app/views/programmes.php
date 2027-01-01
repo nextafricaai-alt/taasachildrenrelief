@@ -22,14 +22,14 @@ require __DIR__ . '/page-head.php';
 					<?php endforeach; ?>
 				</ul>
 				<div class="programme__actions">
-					<a class="btn btn--sun" href="<?= e( $url ) ?>"><?= e( $campaign['cta'] ) ?></a>
+					<a class="btn" href="<?= e( $url ) ?>"><?= e( $campaign['cta'] ) ?></a>
 				</div>
 			</div>
 		</article>
 	</section>
 <?php endforeach; ?>
 
-<section class="section section--cream">
+<section class="section section--mint">
 	<div class="wrap">
 		<h2><?= e( $page['work_title'] ) ?></h2>
 		<div class="work">

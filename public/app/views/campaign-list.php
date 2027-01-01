@@ -9,7 +9,7 @@
 					<li><b><?= e( $tier['amount'] ) ?></b> <span><?= e( $tier['text'] ) ?></span></li>
 				<?php endforeach; ?>
 			</ul>
-			<a class="btn btn--sun" href="/give/<?= e( $slug ) ?>"><?= e( $campaign['cta'] ) ?></a>
+			<a class="btn" href="/give/<?= e( $slug ) ?>"><?= e( $campaign['cta'] ) ?></a>
 		</article>
 	<?php endforeach; ?>
 </div>

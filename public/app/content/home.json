@@ -1,41 +1,13 @@
 {
   "hero": {
-    "button": "Donate now",
-    "photos": [
-      {
-        "word": "Give",
-        "file": "hero-team.webp",
-        "small": "hero-team-small.webp",
-        "alt": "A group of volunteers in bright green shirts, smiling and waving outdoors",
-        "focus": "100% 50%",
-        "focus_phone": "85% 20%",
-        "zoom_phone": 1.7,
-        "look": "mono",
-        "zoom": 1.06,
-        "focus_tablet": "100% 50%"
-      },
-      {
-        "word": "hope",
-        "file": "boxes-boys.webp",
-        "alt": "Three smiling boys holding boxes of supplies from Taasa Children Relief",
-        "focus": "87% 50%",
-        "focus_phone": "100% 40%",
-        "zoom_phone": 1.2,
-        "zoom": 1.24,
-        "focus_tablet": "78% 50%"
-      },
-      {
-        "word": "today",
-        "file": "boxes-raised.webp",
-        "alt": "Smiling children holding Taasa Children Relief boxes above their heads",
-        "focus": "72% 50%",
-        "focus_phone": "60% 87%",
-        "zoom_phone": 1.5,
-        "look": "teal",
-        "zoom": 1.24,
-        "focus_tablet": "76% 50%"
-      }
-    ]
+    "label": "Every child deserves a chance!",
+    "title": "Give hope to the vulnerable child",
+    "button": "Learn how you can help",
+    "photo": {
+      "file": "boxes-boys.webp",
+      "alt": "Three smiling boys holding boxes of supplies from Taasa Children Relief",
+      "focus": "60% 50%"
+    }
   },
   "about": {
     "title": "Who we are",
@@ -45,6 +17,10 @@
       "file": "team-speaker.webp",
       "alt": "A volunteer speaking into a microphone beside two others"
     }
+  },
+  "impact": {
+    "label": "The impact you have made",
+    "title": "What your support means for a vulnerable child"
   },
   "figures": [
     {
@@ -64,7 +40,8 @@
       "label": "amputees given prosthetic legs"
     }
   ],
-  "programmes_title": "Our three focus areas",
+  "programmes_label": "What we do!",
+  "programmes_title": "Our programmes for vulnerable children",
   "feature": {
     "title": "15 amputees now have a prosthetic leg",
     "text": "Together with Nkolo Orthopaedics, we supported 15 amputees with prosthetic legs.",
@@ -145,6 +122,24 @@
     "photo": {
       "file": "partner-xm.webp",
       "alt": "Taasa volunteers and the XM team waving behind an XM banner and relief boxes"
+    }
+  },
+  "closing": {
+    "team": {
+      "title": "Meet our team",
+      "link": "See our team",
+      "photo": {
+        "file": "hero-team.webp",
+        "alt": "Volunteers in bright green shirts, waving"
+      }
+    },
+    "volunteer": {
+      "title": "Volunteer with us",
+      "link": "Join us",
+      "photo": {
+        "file": "volunteers.webp",
+        "alt": "Four volunteers in green shirts holding relief boxes"
+      }
     }
   }
 }

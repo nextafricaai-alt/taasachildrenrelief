@@ -11,7 +11,7 @@ require __DIR__ . '/page-head.php';
 				<li class="way">
 					<h2><?= e( $way['title'] ) ?></h2>
 					<p><?= e( $way['text'] ) ?></p>
-					<a class="btn btn--sun" href="/contact#message" data-open="way-<?= $n ?>"><?= e( $way['cta'] ) ?></a>
+					<a class="btn" href="/contact#message" data-open="way-<?= $n ?>"><?= e( $way['cta'] ) ?></a>
 				</li>
 			<?php endforeach; ?>
 		</ul>
@@ -21,7 +21,7 @@ require __DIR__ . '/page-head.php';
 <section class="give">
 	<div class="wrap ask">
 		<h2>Prefer to give money?</h2>
-		<a class="btn btn--sun" href="/donate">See ways to give</a>
+		<a class="btn" href="/donate">See ways to give</a>
 	</div>
 </section>
 

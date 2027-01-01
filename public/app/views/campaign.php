@@ -9,7 +9,7 @@ require __DIR__ . '/page-head.php';
 	<div class="wrap <?= isset( $campaign['form'] ) ? 'ask' : 'campaign' ?>">
 		<p class="gift__lead"><strong><?= e( $campaign['lead']['amount'] ) ?></strong> <?= e( $campaign['lead']['text'] ) ?></p>
 		<?php if ( isset( $campaign['form'] ) ) : ?>
-			<a class="btn btn--sun" href="#message"><?= e( $campaign['cta'] ) ?></a>
+			<a class="btn" href="#message"><?= e( $campaign['cta'] ) ?></a>
 		<?php else : ?>
 		<div class="gift gift--plain">
 			<ul>
@@ -17,7 +17,7 @@ require __DIR__ . '/page-head.php';
 					<li><b><?= e( $tier['amount'] ) ?></b> <span><?= e( $tier['text'] ) ?></span></li>
 				<?php endforeach; ?>
 			</ul>
-			<?php $pay_class = 'btn--sun'; require __DIR__ . '/pay-button.php'; ?>
+			<?php $pay_class = 'btn--big'; require __DIR__ . '/pay-button.php'; ?>
 		</div>
 		<?php endif; ?>
 	</div>
@@ -39,7 +39,7 @@ require __DIR__ . '/page-head.php';
 </section>
 
 <?php if ( isset( $campaign['form'] ) ) : ?>
-	<section class="section section--cream">
+	<section class="section section--mint">
 		<div class="wrap split split--top">
 			<div class="prose">
 				<h2><?= e( $campaign['form']['title'] ) ?></h2>

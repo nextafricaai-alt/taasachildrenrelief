@@ -3,15 +3,34 @@ $heading = $about['title'];
 require __DIR__ . '/page-head.php';
 ?>
 
-<section class="section">
-	<div class="wrap split about__intro">
-		<?php photo( $about['photo'], true ); ?>
-		<div class="prose prose--story">
+<section class="section story" id="story">
+	<div class="wrap">
+		<div class="story__head">
+			<p class="label label--pale"><?= e( $about['story_label'] ) ?></p>
 			<h2><?= e( $about['story_title'] ) ?></h2>
 			<?php foreach ( $about['intro'] as $text ) : ?>
 				<p><?= e( $text ) ?></p>
 			<?php endforeach; ?>
 		</div>
+		<ol class="chapters">
+			<?php foreach ( $about['chapters'] as $chapter ) : ?>
+				<li class="chapter">
+					<div class="splash" style="--focus: <?= e( $chapter['photo']['focus'] ?? '50% 50%' ) ?>"><?php photo( $chapter['photo'] ); ?></div>
+					<div class="chapter__text">
+						<h3><?= e( $chapter['title'] ) ?></h3>
+						<p><?= e( $chapter['text'] ) ?></p>
+					</div>
+				</li>
+			<?php endforeach; ?>
+		</ol>
+	</div>
+</section>
+
+<section class="impact story__next">
+	<div class="wrap">
+		<h2><?= e( $about['next']['title'] ) ?></h2>
+		<p><?= e( $about['next']['text'] ) ?></p>
+		<a class="btn btn--big" href="/donate"><?= e( $about['next']['button'] ) ?></a>
 	</div>
 </section>
 
@@ -19,18 +38,20 @@ require __DIR__ . '/page-head.php';
 require __DIR__ . '/purpose.php';
 
 $people       = $about['team'];
-$people_class = 'section--cream';
+$people_class = 'section--team';
+$people_id    = 'team';
 require __DIR__ . '/people.php';
 
 $people       = $about['board'];
 $people_class = 'section--board';
+$people_id    = 'board';
 require __DIR__ . '/people.php';
 
 $reels = $about['reels'];
 require __DIR__ . '/reels.php';
 ?>
 
-<section class="section section--cream">
+<section class="section section--mint">
 	<div class="wrap">
 		<h2 id="projects"><?= e( $about['projects']['title'] ) ?></h2>
 		<ul class="projects" tabindex="0" aria-labelledby="projects">
@@ -95,14 +116,14 @@ require __DIR__ . '/reels.php';
 				<li><a href="<?= e( asset( 'img/' . $photo['file'] ) ) ?>"><?php photo( $photo ); ?></a></li>
 			<?php endforeach; ?>
 		</ul>
-		<p class="photos__more"><a class="btn btn--ink" href="/gallery">See all photos</a></p>
+		<p class="photos__more"><a class="btn" href="/gallery">See all photos</a></p>
 	</div>
 </section>
 
-<section class="programmes">
+<section class="section section--mint programmes">
 	<div class="wrap">
 		<h2><?= e( $about['pillars_title'] ) ?></h2>
-		<?php require __DIR__ . '/programme-list.php'; ?>
+		<?php require __DIR__ . '/programme-cards.php'; ?>
 	</div>
 </section>
 

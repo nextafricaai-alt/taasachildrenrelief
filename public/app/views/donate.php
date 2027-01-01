@@ -1,6 +1,5 @@
 <?php
-$heading    = $page['hero_words'];
-$hero_class = 'page-head--words';
+$heading = $page['hero_words'];
 require __DIR__ . '/page-head.php';
 
 $purpose      = 'where it is needed most';

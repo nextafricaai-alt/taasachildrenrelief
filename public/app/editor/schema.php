@@ -16,7 +16,7 @@ function editor_sections(): array {
 	$list   = fn( string $at, string $label, string $one, array $more ): array => array( 'at' => $at, 'type' => 'list', 'label' => $label, 'one' => $one ) + $more;
 	$hero   = fn( string $at ): array => array(
 		$photo( "$at.hero", 'Photo at the top', array( 'focus' => true, 'wide' => true ) ),
-		array( 'at' => "$at.hero.tint", 'type' => 'choice', 'label' => 'Colour over the top photo', 'options' => array( 'brown' => 'Brown', 'brown-deep' => 'Brown, stronger contrast', 'green' => 'Green', 'teal' => 'Teal', 'ochre' => 'Golden brown' ) ),
+		array( 'at' => "$at.hero.tint", 'type' => 'choice', 'label' => 'Colour of the paint behind the top photo', 'options' => array( 'brown' => 'Orange', 'brown-deep' => 'Pink', 'green' => 'Green', 'teal' => 'Blue', 'ochre' => 'Yellow' ) ),
 	);
 	$faqs   = fn( string $at ): array => $list( $at, 'Questions and answers', 'question', array( 'min' => 1, 'max' => 30, 'fields' => array( $text( 'question', 'Question' ), $long( 'answer', 'Answer' ) ) ) );
 	$lines  = fn( string $at, string $label, string $one, int $max ): array => $list( $at, $label, $one, array( 'min' => 1, 'max' => $max, 'item' => 'text' ) );
@@ -30,13 +30,18 @@ function editor_sections(): array {
 			'title'  => 'Home',
 			'page'   => '/',
 			'fields' => array(
-				$list( 'home.hero.photos', 'Big words and photos at the top', 'photo', array( 'min' => 3, 'max' => 3, 'fields' => array( $text( 'word', 'Word', array( 'max' => 8 ) ), $photo( '', 'Photo', array( 'focus' => true, 'wide' => true ) ) ) ) ),
+				$text( 'home.hero.label', 'Small label at the top', array( 'max' => 40 ) ),
+				$text( 'home.hero.title', 'Big words at the top', array( 'max' => 60 ) ),
+				$photo( 'home.hero.photo', 'Photo at the top', array( 'focus' => true ) ),
 				$text( 'home.hero.button', 'Button at the top', array( 'max' => 30 ) ),
+				$text( 'home.impact.label', 'Impact numbers: small label', array( 'max' => 40 ) ),
+				$text( 'home.impact.title', 'Impact numbers: heading' ),
 				$list( 'home.figures', 'Impact numbers', 'number', array( 'min' => 4, 'max' => 4, 'fields' => array( $text( 'number', 'Number', $number ), $text( 'label', 'What it counts', array( 'max' => 60 ) ) ) ) ),
 				$text( 'home.about.title', 'About: heading' ),
 				$long( 'home.about.lead', 'About: first sentence' ),
 				$long( 'home.about.text', 'About: more' ),
 				$photo( 'home.about.photo', 'About: photo' ),
+				$text( 'home.programmes_label', 'Programmes: small label', array( 'max' => 40 ) ),
 				$text( 'home.programmes_title', 'Heading above the programmes' ),
 				$text( 'home.feature.title', 'Prosthetic legs: heading' ),
 				$long( 'home.feature.text', 'Prosthetic legs: text' ),
@@ -54,6 +59,7 @@ function editor_sections(): array {
 				$long( 'home.partner.text', 'Partner with us: text' ),
 				$lines( 'home.partner.reasons', 'Partner with us: reasons', 'reason', 8 ),
 				$photo( 'home.partner.photo', 'Partner with us: photo' ),
+				...array_merge( ...array_map( fn( string $key, string $name ): array => array( $text( "home.closing.$key.title", "$name card: heading", array( 'max' => 40 ) ), $text( "home.closing.$key.link", "$name card: link", array( 'max' => 40 ) ), $photo( "home.closing.$key.photo", "$name card: photo" ) ), array( 'team', 'volunteer' ), array( 'Team', 'Volunteer' ) ) ),
 			),
 		),
 		'about'        => array(
@@ -63,12 +69,18 @@ function editor_sections(): array {
 			'fields' => array(
 				$text( 'about.title', 'Heading' ),
 				...$hero( 'about' ),
+				$text( 'about.story_label', 'Our story: small label', array( 'max' => 40 ) ),
 				$text( 'about.story_title', 'Our story: heading' ),
 				$paras( 'about.intro', 'Our story: text' ),
-				$photo( 'about.photo', 'Our story: photo' ),
+				$list( 'about.chapters', 'Our story: chapters', 'chapter', array( 'min' => 1, 'max' => 10, 'fields' => array( $text( 'title', 'Heading', array( 'max' => 60 ) ), $long( 'text', 'Text' ), $photo( 'photo', 'Photo', array( 'focus' => true ) ) ) ) ),
+				$text( 'about.next.title', 'End of the story: heading' ),
+				$long( 'about.next.text', 'End of the story: text' ),
+				$text( 'about.next.button', 'End of the story: button', array( 'max' => 30 ) ),
 				...array_merge( ...array_map( fn( string $key, string $name ): array => array( $text( "about.purpose.{$key}_title", "$name: heading", array( 'help' => 'Also shown on the Home page.' ) ), $long( "about.purpose.$key", "$name: text" ) ), array( 'vision', 'mission', 'reach' ), array( 'Vision', 'Mission', 'Reach' ) ) ),
+				$text( 'about.team.label', 'Team: small label', array( 'max' => 40 ) ),
 				$text( 'about.team.title', 'Team: heading' ),
 				$people( 'about.team.items', 'Team', 24 ),
+				$text( 'about.board.label', 'Board: small label', array( 'max' => 40 ) ),
 				$text( 'about.board.title', 'Board: heading' ),
 				$people( 'about.board.items', 'Board members and directors', 16 ),
 				$text( 'about.reels.title', 'Behind the scenes: heading' ),

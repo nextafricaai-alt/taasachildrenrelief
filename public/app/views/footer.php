@@ -5,7 +5,7 @@
 		<div class="foot__about">
 			<img src="<?= e( asset( 'img/logo-light.png' ) ) ?>" alt="Taasa Children Relief" width="350" height="100" loading="lazy">
 			<p>Supporting vulnerable children and families in Uganda.</p>
-			<a class="btn btn--sun" href="/donate">Donate</a>
+			<a class="btn" href="/donate">Donate</a>
 			<?php require __DIR__ . '/social.php'; ?>
 		</div>
 		<nav aria-labelledby="foot-explore">
@@ -69,7 +69,7 @@
 		var bar = document.querySelector('.top');
 		var sections = document.querySelectorAll('main > *, .foot');
 		function update() {
-			var line = bar.offsetHeight / 2, colour = getComputedStyle(document.body).backgroundColor;
+			var line = bar.getBoundingClientRect().top + bar.offsetHeight / 2, colour = getComputedStyle(document.body).backgroundColor;
 			sections.forEach(function (section) {
 				var box = section.getBoundingClientRect();
 				if (box.top > line || box.bottom <= line) return;

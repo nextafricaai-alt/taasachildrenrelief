@@ -1,11 +1,12 @@
 <?php
-// A group of people as portrait cards. Expects $people ({title, items}) and $people_class. Hidden while the group is empty.
+// A group of people as portrait cards. Expects $people ({label, title, items}), $people_class and $people_id. Hidden while the group is empty.
 if ( ! $people['items'] ) {
 	return;
 }
 ?>
-<section class="section <?= e( $people_class ) ?>">
+<section class="section <?= e( $people_class ) ?>" id="<?= e( $people_id ) ?>">
 	<div class="wrap">
+		<p class="label"><?= e( $people['label'] ) ?></p>
 		<h2><?= e( $people['title'] ) ?></h2>
 		<ul class="people">
 			<?php foreach ( $people['items'] as $person ) : ?>

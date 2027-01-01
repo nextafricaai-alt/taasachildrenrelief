@@ -8,14 +8,63 @@
     "focus": "50% 45%",
     "focus_phone": "75% 0"
   },
-  "story_title": "Our story",
+  "story_label": "Restoring hope",
+  "story_title": "The Taasa story",
   "intro": [
     "Taasa Children Relief is a non-profit humanitarian organisation founded in 2022 by Kavuma Kelvin David and officially registered in Uganda with the NGO Bureau.",
     "Through education, healthcare and nutrition, and climate action, we support vulnerable children and create opportunities for a brighter future."
   ],
-  "photo": {
-    "file": "volunteers.webp",
-    "alt": "Four volunteers holding packed relief boxes"
+  "chapters": [
+    {
+      "title": "What prompted our existence",
+      "text": "Every child deserves the chance to learn, eat well and grow up healthy. Yet many children in Karamoja and other parts of Uganda are held back by poverty, hunger and a lack of schools and healthcare. Taasa exists to change that.",
+      "photo": {
+        "file": "school-lesson.webp",
+        "alt": "Children sitting under trees facing a blackboard",
+        "focus": "50% 50%"
+      }
+    },
+    {
+      "title": "2022: Taasa begins",
+      "text": "Kavuma Kelvin David founded Taasa Children Relief in 2022. We registered with the NGO Bureau and set up our headquarters in Kampala.",
+      "photo": {
+        "file": "team-speaker.webp",
+        "alt": "A volunteer speaking into a microphone beside two others",
+        "focus": "50% 30%"
+      }
+    },
+    {
+      "title": "Food reaches Karamoja",
+      "text": "Our team took food to families in Karamoja, mainly supporting children and women. More than 1,000 households have received it so far.",
+      "photo": {
+        "file": "food-delivery.webp",
+        "alt": "Taasa team members handing food to a mother",
+        "focus": "60% 50%"
+      }
+    },
+    {
+      "title": "Children go back to class",
+      "text": "In Karamoja and Iganga, more than 500 children have been supported through our education programmes. School meals help them stay and learn.",
+      "photo": {
+        "file": "boxes-raised.webp",
+        "alt": "Children lifting Taasa Children Relief boxes above their heads",
+        "focus": "60% 50%"
+      }
+    },
+    {
+      "title": "Learning to walk again",
+      "text": "Together with Nkolo Orthopaedics, we helped 15 amputees receive prosthetic legs. Another 30 malnourished children were treated to full recovery.",
+      "photo": {
+        "file": "prosthetic-legs.webp",
+        "alt": "People who received prosthetic legs, standing together under the trees",
+        "focus": "48% 50%"
+      }
+    }
+  ],
+  "next": {
+    "title": "The next chapter starts with you",
+    "text": "There are still children waiting for a school place, a meal or a doctor. Your gift helps us reach them.",
+    "button": "Donate"
   },
   "purpose": {
     "vision_title": "Our vision",
@@ -26,6 +75,7 @@
     "reach": "Based in Kampala, and active in all regions and districts across Uganda."
   },
   "team": {
+    "label": "Our people",
     "title": "Meet the team",
     "items": [
       {
@@ -56,6 +106,7 @@
     ]
   },
   "board": {
+    "label": "Other members",
     "title": "Board members and directors",
     "items": [
       {

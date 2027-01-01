@@ -73,5 +73,5 @@ $error = function ( string $key ) use ( $errors, $id ): void {
 		<label for="<?= $id ?>-website">Leave this box empty</label>
 		<input id="<?= $id ?>-website" name="website" tabindex="-1" autocomplete="off">
 	</div>
-	<button class="btn btn--sun" type="submit">Send message</button>
+	<button class="btn" type="submit">Send message</button>
 </form>

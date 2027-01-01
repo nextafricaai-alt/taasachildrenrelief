@@ -4,12 +4,12 @@ $bank     = $site['bank'];
 $accounts = array_filter( array( 'Account number (US dollars)' => $bank['account_usd'], 'Account number (Uganda shillings)' => $bank['account_ugx'] ) );
 $details  = array( 'Account name' => $bank['account_name'] ) + $accounts + array( 'Bank' => $bank['bank_name'], 'SWIFT code' => $bank['swift'], 'Country' => $bank['country'] );
 ?>
-<section class="section section--cream" id="how">
+<section class="section section--mint" id="how">
 	<div class="wrap split split--top">
 		<div class="prose">
 			<h2><?= e( $heading_give ) ?></h2>
 			<p>Pay by mobile money or card, in Uganda shillings or US dollars, through SwApp.</p>
-			<?php $pay_class = 'btn--sun'; require __DIR__ . '/pay-button.php'; ?>
+			<?php $pay_class = 'btn--big'; require __DIR__ . '/pay-button.php'; ?>
 			<?php if ( isset( $campaign ) ) : ?>
 				<p>All online gifts arrive on one payment page. To put yours towards “<?= e( $purpose ) ?>”, <a href="<?= e( mail_link( 'My online gift is for: ' . $purpose ) ) ?>">email us</a> once you have paid.</p>
 			<?php else : ?>

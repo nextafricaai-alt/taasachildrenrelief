@@ -1,7 +1,7 @@
 <dialog class="viewer" aria-label="Photo">
 	<img alt="">
 	<p></p>
-	<form method="dialog"><button class="btn btn--sun">Close</button></form>
+	<form method="dialog"><button class="btn">Close</button></form>
 </dialog>
 <script>
 	// Open photos in a viewer. Without JavaScript the links open the photo itself.

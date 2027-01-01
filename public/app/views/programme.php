@@ -31,7 +31,7 @@ require __DIR__ . '/page-head.php';
 	</section>
 <?php endif; ?>
 
-<section class="section section--cream">
+<section class="section section--mint">
 	<div class="wrap">
 		<h2>How we help</h2>
 		<div class="areas">
@@ -60,7 +60,7 @@ require __DIR__ . '/page-head.php';
 <section class="give">
 	<div class="wrap ask">
 		<p class="gift__lead"><strong><?= e( $campaign['lead']['amount'] ) ?></strong> <?= e( $campaign['lead']['text'] ) ?></p>
-		<a class="btn btn--sun" href="/give/<?= e( $programme['campaign'] ) ?>"><?= e( $campaign['cta'] ) ?></a>
+		<a class="btn" href="/give/<?= e( $programme['campaign'] ) ?>"><?= e( $campaign['cta'] ) ?></a>
 	</div>
 </section>
 
