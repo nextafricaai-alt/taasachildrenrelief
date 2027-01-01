@@ -26,7 +26,10 @@
 		?>
 		<script type="application/ld+json"><?= json_encode( $about_site, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ?></script>
 	<?php endif; ?>
-	<link rel="icon" href="<?= e( asset( 'img/icon.png' ) ) ?>">
+	<?php // These addresses never change, so Google can keep using the same icon. ?>
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<link rel="preload" href="/assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 	<?php if ( '/' === $path || '/donate' === $path ) : ?>
