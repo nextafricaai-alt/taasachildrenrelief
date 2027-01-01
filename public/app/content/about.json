@@ -10,12 +10,20 @@
   },
   "story_title": "Our story",
   "intro": [
-    "Taasa Children Relief is a non-profit humanitarian organisation founded in 2022 by Kavuma Kelvin David. Based in Kampala, we are committed to improving the lives of vulnerable children and underserved communities across Uganda.",
-    "Through education, healthcare and nutrition, and climate action, we address the challenges that affect children’s wellbeing and create opportunities for a brighter future."
+    "Taasa Children Relief is a non-profit humanitarian organisation founded in 2022 by Kavuma Kelvin David and officially registered in Uganda with the NGO Bureau.",
+    "Through education, healthcare and nutrition, and climate action, we support vulnerable children and create opportunities for a brighter future."
   ],
   "photo": {
     "file": "volunteers.webp",
     "alt": "Four volunteers holding packed relief boxes"
+  },
+  "purpose": {
+    "vision_title": "Our vision",
+    "vision": "A brighter future for every child.",
+    "mission_title": "Our mission",
+    "mission": "To help children in need through education, healthcare and climate action.",
+    "reach_title": "Our reach",
+    "reach": "Based in Kampala, and active in all regions and districts across Uganda."
   },
   "team": {
     "title": "Meet the team",
@@ -95,8 +103,52 @@
     ]
   },
   "projects": {
-    "title": "Finished projects",
+    "title": "Our impact so far",
     "items": [
+      {
+        "title": "Food relief",
+        "number": "1,000+",
+        "label": "households given food relief",
+        "summary": "Food for families in Karamoja, mainly supporting children and women.",
+        "photo": {
+          "file": "food-sacks.webp",
+          "alt": "A Taasa team member among rows of food sacks ready to be handed out",
+          "focus": "58% 50%"
+        }
+      },
+      {
+        "title": "Education",
+        "number": "500+",
+        "label": "children supported",
+        "summary": "Helped through our education programmes in Karamoja and Iganga.",
+        "photo": {
+          "file": "boxes-raised.webp",
+          "alt": "Children lifting Taasa Children Relief boxes above their heads",
+          "focus": "60% 50%"
+        }
+      },
+      {
+        "title": "Health and nutrition",
+        "number": "30",
+        "label": "malnourished children treated",
+        "summary": "Every one of them was treated to full recovery.",
+        "photo": {
+          "file": "nutrition-visit.webp",
+          "alt": "Taasa team members sharing nutrition supplies with mothers",
+          "focus": "60% 40%"
+        }
+      },
+      {
+        "title": "Prosthetic legs",
+        "number": "15",
+        "label": "amputees supported",
+        "summary": "Each received a prosthetic leg costing $1,000.",
+        "photo": {
+          "file": "prosthetic-legs.webp",
+          "alt": "People who received prosthetic legs, standing together under the trees",
+          "focus": "48% 50%"
+        }
+      },
       {
         "title": "School meals",
         "number": "250+",
@@ -109,17 +161,6 @@
         }
       },
       {
-        "title": "Food relief",
-        "number": "130+",
-        "label": "households given food relief",
-        "summary": "Packs of food and essentials, handed directly to families who had little to eat.",
-        "photo": {
-          "file": "food-delivery.webp",
-          "alt": "Relief supplies being unloaded from a truck",
-          "focus": "62% 50%"
-        }
-      },
-      {
         "title": "Tree planting",
         "number": "400+",
         "label": "trees planted in communities",
@@ -129,6 +170,24 @@
           "alt": "Children collecting water at a borehole with a solar panel",
           "focus": "42% 50%"
         }
+      }
+    ]
+  },
+  "leaders": {
+    "title": "Working with government leaders",
+    "text": "We work together with government leadership in Uganda.",
+    "photos": [
+      {
+        "file": "leaders-office.webp",
+        "alt": "Two Taasa team members standing with a government leader in an office"
+      },
+      {
+        "file": "leaders-group.webp",
+        "alt": "Taasa team members with a government leader beneath the Uganda coat of arms"
+      },
+      {
+        "file": "leaders-meeting.webp",
+        "alt": "Two Taasa team members meeting a government leader at a desk"
       }
     ]
   },
@@ -175,13 +234,5 @@
       }
     ]
   },
-  "approach": {
-    "title": "Compassionate solutions for lasting impact",
-    "text": "Our approach focuses on sustainable change: addressing root causes, empowering communities and delivering compassionate solutions.",
-    "photo": {
-      "file": "boxes-raised.webp",
-      "alt": "Children lifting Taasa Children Relief boxes above their heads"
-    }
-  },
-  "pillars_title": "Three pillars, one purpose"
+  "pillars_title": "Our three focus areas"
 }

@@ -38,9 +38,9 @@
     ]
   },
   "about": {
-    "title": "Transforming lives, one child at a time",
-    "lead": "Every child deserves education, nutritious food, proper healthcare and a safe place to grow up.",
-    "text": "Taasa Children Relief is a non-profit humanitarian organisation founded in 2022 by Kavuma Kelvin David. From our base in Kampala, we work with vulnerable children and underserved communities across Uganda.",
+    "title": "Who we are",
+    "lead": "Taasa Children Relief is a non-profit humanitarian organisation supporting vulnerable children across Uganda through education, healthcare and nutrition, and climate action.",
+    "text": "We were founded in 2022 by Kavuma Kelvin David and are officially registered in Uganda with the NGO Bureau. Our headquarters are in Kampala.",
     "photo": {
       "file": "team-speaker.webp",
       "alt": "A volunteer speaking into a microphone beside two others"
@@ -48,19 +48,34 @@
   },
   "figures": [
     {
-      "number": "250+",
-      "label": "children getting school meals"
+      "number": "1,000+",
+      "label": "households given food relief in Karamoja"
     },
     {
-      "number": "130+",
-      "label": "households given food relief"
+      "number": "500+",
+      "label": "children supported through education"
     },
     {
-      "number": "400+",
-      "label": "trees planted in communities"
+      "number": "30",
+      "label": "malnourished children treated to full recovery"
+    },
+    {
+      "number": "15",
+      "label": "amputees given prosthetic legs"
     }
   ],
-  "programmes_title": "Three programmes, built around what children need",
+  "programmes_title": "Our three focus areas",
+  "feature": {
+    "title": "15 amputees now have a prosthetic leg",
+    "text": "Together with Nkolo Orthopaedics, we supported 15 amputees with prosthetic legs.",
+    "number": "$1,000",
+    "label": "is what each prosthetic leg cost",
+    "button": "Donate today",
+    "photo": {
+      "file": "prosthetic-legs.webp",
+      "alt": "People who received prosthetic legs, standing together under the trees"
+    }
+  },
   "give": {
     "title": "See what your gift will do",
     "text": "Choose a campaign. Each page explains how to send your donation and how to get a receipt."
@@ -89,22 +104,26 @@
     "title": "Our partners",
     "items": [
       {
-        "name": "Logo coming soon"
+        "name": "XM Global",
+        "link": ""
       },
       {
-        "name": "Logo coming soon"
+        "name": "Phaneroo Ministries",
+        "link": ""
       },
       {
-        "name": "Logo coming soon"
+        "name": "Nkolo Orthopaedics",
+        "link": ""
       },
       {
-        "name": "Logo coming soon"
+        "name": "Save a Child Charity",
+        "link": ""
       }
     ]
   },
   "partner": {
     "title": "Partner with Taasa",
-    "text": "We bring communities, partners and compassionate people together to create lasting change for vulnerable children.",
+    "text": "We work with companies, ministries, health specialists, charities, and aid and development organisations to reach more children in need.",
     "reasons": [
       "We develop solutions around the real needs of communities.",
       "We use resources responsibly and build trust.",
@@ -112,8 +131,8 @@
       "We welcome everyone who wants to contribute."
     ],
     "photo": {
-      "file": "volunteers.webp",
-      "alt": "Four Taasa volunteers holding packed relief boxes"
+      "file": "partner-xm.webp",
+      "alt": "Taasa volunteers and the XM team waving behind an XM banner and relief boxes"
     }
   }
 }

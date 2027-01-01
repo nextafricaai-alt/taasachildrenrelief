@@ -16,6 +16,8 @@ require __DIR__ . '/page-head.php';
 </section>
 
 <?php
+require __DIR__ . '/purpose.php';
+
 $people       = $about['team'];
 $people_class = 'section--cream';
 require __DIR__ . '/people.php';
@@ -45,6 +47,20 @@ require __DIR__ . '/reels.php';
 		</ul>
 	</div>
 </section>
+
+<section class="section">
+	<div class="wrap">
+		<h2><?= e( $about['leaders']['title'] ) ?></h2>
+		<p class="leaders__text"><?= e( $about['leaders']['text'] ) ?></p>
+		<ul class="photos photos--three">
+			<?php foreach ( $about['leaders']['photos'] as $photo ) : ?>
+				<li><a href="<?= e( asset( 'img/' . $photo['file'] ) ) ?>"><?php photo( $photo ); ?></a></li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+</section>
+
+<?php require __DIR__ . '/partners.php'; ?>
 
 <section class="give film">
 	<div class="wrap">
@@ -80,16 +96,6 @@ require __DIR__ . '/reels.php';
 			<?php endforeach; ?>
 		</ul>
 		<p class="photos__more"><a class="btn btn--ink" href="/gallery">See all photos</a></p>
-	</div>
-</section>
-
-<section class="partner partner--flush">
-	<div class="wrap partner__in">
-		<div>
-			<h2><?= e( $about['approach']['title'] ) ?></h2>
-			<p><?= e( $about['approach']['text'] ) ?></p>
-		</div>
-		<?php photo( $about['approach']['photo'] ); ?>
 	</div>
 </section>
 

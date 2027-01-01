@@ -119,5 +119,34 @@
         "alt": "A volunteer speaking into a microphone"
       }
     ]
+  },
+  {
+    "title": "Partners and leaders",
+    "photos": [
+      {
+        "file": "partner-xm.webp",
+        "alt": "Taasa volunteers and the XM team waving behind an XM banner and relief boxes"
+      },
+      {
+        "file": "partner-phaneroo.webp",
+        "alt": "Taasa and Phaneroo team members with food supplies in front of trucks"
+      },
+      {
+        "file": "food-sacks.webp",
+        "alt": "A Taasa team member among rows of food sacks ready to be handed out"
+      },
+      {
+        "file": "leaders-office.webp",
+        "alt": "Two Taasa team members standing with a government leader in an office"
+      },
+      {
+        "file": "leaders-group.webp",
+        "alt": "Taasa team members with a government leader beneath the Uganda coat of arms"
+      },
+      {
+        "file": "leaders-meeting.webp",
+        "alt": "Two Taasa team members meeting a government leader at a desk"
+      }
+    ]
   }
 ]

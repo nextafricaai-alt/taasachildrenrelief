@@ -1,5 +1,5 @@
 <?php
-// A strip with the logos of partners. A partner without a logo is shown by name. Hidden until there is one.
+// Used on the homepage and About us. A strip with the logos of partners. A partner without a logo is shown by name. Hidden until there is one.
 $partners = content( 'home' )['partners'];
 if ( ! $partners['items'] ) {
 	return;

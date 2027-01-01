@@ -1,12 +1,18 @@
 {
   "education": {
-    "title": "Education for vulnerable children",
+    "title": "Education",
     "summary": "Many children miss school because their families cannot pay for fees, uniforms or books. We help them enrol, and we stay with them so they can remain in class.",
     "highlights": [
       "Safe shelter and child protection",
       "Emotional support and mentorship",
       "School enrolment and learning materials",
       "Continued educational and child support"
+    ],
+    "results": [
+      {
+        "number": "500+",
+        "label": "children supported in Karamoja and Iganga"
+      }
     ],
     "link": "See the education programme",
     "photo": {
@@ -77,13 +83,27 @@
     }
   },
   "health-and-nutrition": {
-    "title": "Health and nutrition",
+    "title": "Healthcare and nutrition",
     "summary": "In underserved areas such as Karamoja, many children face hunger, malnutrition and little access to healthcare. We bring meals, food relief and basic care to them and their families.",
     "highlights": [
       "Nutritious meals and feeding support",
       "Emergency food relief for households",
       "Health education and nutrition awareness",
       "Essential healthcare and medical support"
+    ],
+    "results": [
+      {
+        "number": "1,000+",
+        "label": "households in Karamoja given food relief"
+      },
+      {
+        "number": "30",
+        "label": "malnourished children treated to full recovery"
+      },
+      {
+        "number": "15",
+        "label": "amputees given prosthetic legs"
+      }
     ],
     "link": "See the health programme",
     "photo": {
@@ -155,13 +175,19 @@
     }
   },
   "climate": {
-    "title": "Climate-resilient communities",
+    "title": "Climate action",
     "summary": "Deforestation, worn-out land and changing weather threaten the families we serve. We work with communities to plant trees and protect the resources their children will depend on.",
     "highlights": [
       "Community tree planting and restoration",
       "Community-led conservation",
       "Environmental education and awareness",
       "Climate resilience and sustainable practices"
+    ],
+    "results": [
+      {
+        "number": "400+",
+        "label": "trees planted in communities"
+      }
     ],
     "link": "See the climate programme",
     "photo": {

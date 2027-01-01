@@ -37,6 +37,8 @@
 	</div>
 </section>
 
+<?php require __DIR__ . '/purpose.php'; ?>
+
 <section class="programmes" id="programmes">
 	<div class="wrap">
 		<h2><?= e( $home['programmes_title'] ) ?></h2>
@@ -57,6 +59,18 @@
 				</article>
 			<?php endforeach; ?>
 		</div>
+	</div>
+</section>
+
+<section class="section">
+	<div class="wrap split split--flip">
+		<div class="feature">
+			<h2><?= e( $home['feature']['title'] ) ?></h2>
+			<p><?= e( $home['feature']['text'] ) ?></p>
+			<p class="feature__figure"><strong><?= e( $home['feature']['number'] ) ?></strong> <?= e( $home['feature']['label'] ) ?></p>
+			<a class="btn btn--ink" href="/donate"><?= e( $home['feature']['button'] ) ?></a>
+		</div>
+		<?php photo( $home['feature']['photo'] ); ?>
 	</div>
 </section>
 

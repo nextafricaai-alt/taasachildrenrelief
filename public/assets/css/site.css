@@ -18,7 +18,7 @@
 	--radius: 20px;
 	--space: clamp(72px, 10vw, 136px);
 	--bar: 76px;
-	--impact: 128px;
+	--impact: 156px;
 	--curve: clamp(24px, 3vw, 40px);
 }
 
@@ -122,11 +122,11 @@ a { color: inherit; }
 
 /* Impact bar with curved corners. It overlaps the hero by the height of the curve, so the photo shows behind the top corners. */
 .impact { position: relative; margin-top: calc(var(--curve) * -1); border-radius: var(--curve); background: var(--green); }
-.impact__in { display: grid; grid-template-columns: repeat(3, 1fr); min-height: var(--impact); margin: 0; }
-.impact__in div { display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 16px; padding: 20px clamp(16px, 2.6vw, 36px); border-left: 1px solid rgb(255 255 255 / .24); }
+.impact__in { display: grid; grid-template-columns: repeat(4, 1fr); min-height: var(--impact); margin: 0; }
+.impact__in div { display: flex; flex-direction: column-reverse; align-items: flex-start; justify-content: flex-end; gap: 8px; padding: 24px clamp(16px, 2.2vw, 32px); border-left: 1px solid rgb(255 255 255 / .24); }
 .impact__in div:first-child { padding-left: 0; border-left: 0; }
-.impact__in dt { max-width: 11em; text-wrap: balance; color: var(--white); font: 600 1.0625rem/1.3 var(--display); }
-.impact__in dd { color: var(--sun); font: 700 clamp(2.5rem, 4.4vw, 3.75rem)/1 var(--display); letter-spacing: -.03em; flex: none; white-space: nowrap; }
+.impact__in dt { max-width: 14em; text-wrap: balance; color: var(--white); font: 600 1.0625rem/1.3 var(--display); }
+.impact__in dd { color: var(--sun); font: 700 clamp(2.5rem, 4vw, 3.25rem)/1 var(--display); letter-spacing: -.03em; flex: none; white-space: nowrap; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* About */
@@ -141,6 +141,25 @@ a { color: inherit; }
 .about__text .more { margin-top: 16px; }
 .about__photo { margin-top: clamp(40px, 5vw, 72px); }
 .about__photo img { width: 100%; aspect-ratio: 21 / 10; object-fit: cover; object-position: 50% 0; border-radius: var(--radius); }
+
+/* Vision, mission and reach */
+.purpose { padding-block: clamp(40px, 5vw, 72px); background: var(--sun); }
+.purpose__in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px clamp(28px, 4vw, 64px); }
+.purpose h2 { font-size: 1.125rem; line-height: 1.3; letter-spacing: 0; }
+.purpose p { margin-top: 10px; color: var(--ink); font: 600 clamp(1.375rem, 2vw, 1.75rem)/1.3 var(--display); letter-spacing: -.015em; text-wrap: balance; }
+.about + .purpose + .programmes { padding-top: var(--space); }
+
+/* One story from the work, with its number */
+.feature { max-width: 36em; }
+.feature p { margin-top: 18px; }
+.feature__figure, .results dt { color: var(--ink); font: 600 1.125rem/1.35 var(--display); }
+.feature__figure strong, .results dd { display: block; color: var(--green); font: 700 clamp(3rem, 5vw, 4.5rem)/1.05 var(--display); letter-spacing: -.04em; }
+.feature .btn { margin-top: 28px; }
+.results { padding-bottom: var(--space); }
+.results dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 28px clamp(28px, 4vw, 64px); margin: clamp(24px, 3vw, 40px) 0 0; }
+.results dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.results dt { max-width: 16em; margin-top: 6px; }
+.leaders__text { max-width: 36em; margin-top: 16px; }
 
 /* Programmes */
 .programmes { padding-block: var(--space); background: var(--cream); }
@@ -342,7 +361,7 @@ a { color: inherit; }
 }
 /* About us: finished projects, video and photos */
 .about__intro > img { object-position: 50% 0; }
-.projects { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 1fr); gap: clamp(14px, 1.8vw, 24px); margin-top: clamp(28px, 3.6vw, 52px); overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 28px; scrollbar-width: thin; scrollbar-color: var(--green) transparent; }
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.8vw, 24px); margin-top: clamp(28px, 3.6vw, 52px); overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 28px; scrollbar-width: thin; scrollbar-color: var(--green) transparent; }
 .project { position: relative; display: flex; align-items: flex-end; min-width: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 28px; background: var(--ink); color: var(--white); scroll-snap-align: start; }
 .project img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
 /* The shade is part of the text box, so it always reaches as high as the words do. */
@@ -354,6 +373,8 @@ a { color: inherit; }
 .film p { max-width: 36em; margin-top: 16px; }
 .film video { display: block; width: 100%; height: auto; margin-top: clamp(28px, 3.6vw, 52px); border-radius: var(--radius); background: var(--ink); }
 .photos.photos--four { grid-template-columns: repeat(4, 1fr); }
+.photos.photos--three { grid-template-columns: repeat(3, 1fr); }
+.photos--three img { aspect-ratio: 4 / 3; object-position: 50% 30%; }
 .photos__more { margin-top: 32px; }
 
 /* Contact form */
@@ -440,7 +461,10 @@ a { color: inherit; }
 	.foot__in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 899px) {
-	.impact__in div { flex-direction: column-reverse; align-items: flex-start; gap: 6px; padding: 20px 6px 20px 12px; }
+	.impact__in { grid-template-columns: 1fr 1fr; padding-block: 8px; }
+	.impact__in div { gap: 6px; padding: 16px 12px 16px 16px; }
+	.impact__in div:nth-child(odd) { padding-left: 0; border-left: 0; }
+	.purpose__in { grid-template-columns: minmax(0, 1fr); }
 	.impact__in dt { font-size: .875rem; }
 	.impact__in dd { font-size: 2.125rem; }
 	.top__nav { display: none; }
@@ -458,9 +482,10 @@ a { color: inherit; }
 	.voices h2 { position: static; }
 	.partners__in { flex-direction: column; align-items: flex-start; }
 	.partners .partners__soon { padding: 14px 10px; font-size: .9375rem; }
-	.partners ul { gap: 14px; }
+	.partners ul { gap: 14px 28px; }
 	.about__in, .programme, .work, .voices__in, .partner__in, .give__list, .split, .areas, .ask, .campaign, .faqs { grid-template-columns: minmax(0, 1fr); }
 	.about__card { min-height: 0; aspect-ratio: 4 / 3; }
+	.projects { grid-template-columns: 1fr 1fr; }
 	/* No pointing on phones: every panel is open, one under another. */
 	.panels { display: grid; height: auto; }
 	.panel { display: grid; align-items: end; min-height: min(118vw, 460px); }
@@ -493,7 +518,8 @@ a { color: inherit; }
 	.page-head .wrap { padding-right: 0; }
 	.photos { gap: 8px; }
 	.photos.photos--four { grid-template-columns: repeat(2, 1fr); }
-	.projects { grid-auto-columns: 82%; }
+	.photos.photos--three { grid-template-columns: minmax(0, 1fr); }
+	.projects { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; }
 	.reels { grid-auto-columns: 70%; }
 	.people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.people__photo { border-radius: 20px; }

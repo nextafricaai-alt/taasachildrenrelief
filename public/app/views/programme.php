@@ -15,6 +15,22 @@ require __DIR__ . '/page-head.php';
 	</div>
 </section>
 
+<?php if ( $programme['results'] ) : ?>
+	<section class="results">
+		<div class="wrap">
+			<h2>Our impact so far</h2>
+			<dl>
+				<?php foreach ( $programme['results'] as $result ) : ?>
+					<div>
+						<dt><?= e( $result['label'] ) ?></dt>
+						<dd><?= e( $result['number'] ) ?></dd>
+					</div>
+				<?php endforeach; ?>
+			</dl>
+		</div>
+	</section>
+<?php endif; ?>
+
 <section class="section section--cream">
 	<div class="wrap">
 		<h2>How we help</h2>
