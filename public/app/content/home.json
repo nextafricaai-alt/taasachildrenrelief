@@ -67,11 +67,40 @@
   },
   "testimonials": {
     "title": "What people say about Taasa",
-    "items": []
+    "items": [
+      {
+        "quote": "A parent’s words will go here.",
+        "name": "Name coming soon",
+        "role": "Parent"
+      },
+      {
+        "quote": "A teacher’s words will go here.",
+        "name": "Name coming soon",
+        "role": "Teacher"
+      },
+      {
+        "quote": "A volunteer’s words will go here.",
+        "name": "Name coming soon",
+        "role": "Volunteer"
+      }
+    ]
   },
   "partners": {
     "title": "Our partners",
-    "items": []
+    "items": [
+      {
+        "name": "Logo coming soon"
+      },
+      {
+        "name": "Logo coming soon"
+      },
+      {
+        "name": "Logo coming soon"
+      },
+      {
+        "name": "Logo coming soon"
+      }
+    ]
   },
   "partner": {
     "title": "Partner with Taasa",

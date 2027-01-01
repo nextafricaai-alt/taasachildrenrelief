@@ -214,11 +214,12 @@ a { color: inherit; }
 .voice blockquote { margin: 0; font: 600 clamp(1.25rem, 2.1vw, 1.75rem)/1.4 var(--display); letter-spacing: -.01em; text-wrap: pretty; overflow-wrap: anywhere; }
 .voice blockquote::before { content: "“"; }
 .voice blockquote::after { content: "”"; }
+.voice--soon blockquote::before, .voice--soon blockquote::after { content: none; }
 .voice b { display: block; font: 700 1.125rem/1.3 var(--display); }
 
 /* Partner logos: a slim strip. Multiply hides the white box around a logo. */
 .partners { padding-block: clamp(28px, 3.4vw, 48px); background: var(--cream); }
-.voices + .partners { margin-top: var(--space); }
+.voices ~ .partners { margin-top: var(--space); }
 .partners__in { display: flex; align-items: center; gap: 24px clamp(28px, 5vw, 80px); }
 .partners h2 { flex: none; font-size: 1.5rem; letter-spacing: -.015em; }
 .partners ul { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 20px clamp(28px, 4vw, 60px); }
@@ -227,6 +228,7 @@ a { color: inherit; }
 .partners a:hover b { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 4px; text-underline-offset: 6px; }
 .partners img { width: auto; max-width: min(180px, 40vw); height: auto; max-height: 64px; mix-blend-mode: multiply; }
 .partners b { color: var(--ink); font: 700 1.375rem/1.25 var(--display); overflow-wrap: anywhere; }
+.partners .partners__soon { display: block; padding: 18px 22px; border: 2px dashed currentColor; border-radius: 14px; font-size: 1rem; }
 
 /* Partner */
 .partner { padding-block: var(--space); }
@@ -455,6 +457,8 @@ a { color: inherit; }
 	.menu nav .menu__sub { padding: 9px 0 9px 20px; font-size: 1.0625rem; }
 	.voices h2 { position: static; }
 	.partners__in { flex-direction: column; align-items: flex-start; }
+	.partners .partners__soon { padding: 14px 10px; font-size: .9375rem; }
+	.partners ul { gap: 14px; }
 	.about__in, .programme, .work, .voices__in, .partner__in, .give__list, .split, .areas, .ask, .campaign, .faqs { grid-template-columns: minmax(0, 1fr); }
 	.about__card { min-height: 0; aspect-ratio: 4 / 3; }
 	/* No pointing on phones: every panel is open, one under another. */

@@ -16,7 +16,7 @@ if ( ! $partners['items'] ) {
 					<?php if ( ! empty( $partner['logo'] ) ) : ?>
 						<?php photo( array( 'alt' => $partner['name'] ) + $partner['logo'] ); ?>
 					<?php else : ?>
-						<b><?= e( $partner['name'] ) ?></b>
+						<b<?= 'Logo coming soon' === $partner['name'] ? ' class="partners__soon"' : '' ?>><?= e( $partner['name'] ) ?></b>
 					<?php endif; ?>
 					<?php if ( '' !== $link ) : ?><span class="unseen"> (opens in a new tab)</span></a><?php endif; ?>
 				</li>

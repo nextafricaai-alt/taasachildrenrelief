@@ -10,7 +10,7 @@ if ( ! $voices['items'] ) {
 		<h2><?= e( $voices['title'] ) ?></h2>
 		<div class="voices__cards">
 			<?php foreach ( $voices['items'] as $n => $voice ) : ?>
-				<figure class="voice" style="--n: <?= $n ?>">
+				<figure class="voice<?= 'Name coming soon' === $voice['name'] ? ' voice--soon' : '' ?>" style="--n: <?= $n ?>">
 					<blockquote><?= e( $voice['quote'] ) ?></blockquote>
 					<figcaption>
 						<b><?= e( $voice['name'] ) ?></b>
