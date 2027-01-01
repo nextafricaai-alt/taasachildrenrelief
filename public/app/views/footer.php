@@ -35,7 +35,7 @@
 			<span><?= e( $site['location'] ) ?></span>
 		</address>
 	</div>
-	<p class="wrap foot__legal">&copy; <?= date( 'Y' ) ?> <?= e( $site['name'] ) ?></p>
+	<p class="wrap foot__legal">&copy; <?= ( new DateTime( 'now', new DateTimeZone( 'Africa/Kampala' ) ) )->format( 'Y' ) ?> <?= e( $site['name'] ) ?></p>
 </footer>
 <script>
 	// Close the mobile menu after choosing a section on this page.
