@@ -83,7 +83,7 @@ a { color: inherit; }
 /* Header */
 .top { position: sticky; top: 0; z-index: 10; margin-bottom: calc(var(--bar) * -1); }
 .top__in { display: flex; align-items: center; gap: 28px; min-height: var(--bar); }
-.top__logo { margin-right: auto; }
+.top__logo { flex: none; margin-right: auto; }
 .top__logo img { width: 196px; }
 .top__nav { display: flex; gap: clamp(18px, 2.2vw, 30px); }
 .top__nav a { padding-block: 12px; white-space: nowrap; color: var(--ink); font: 400 1.4375rem/1.2 var(--display); letter-spacing: .01em; text-decoration: none; }
@@ -447,11 +447,20 @@ a { color: inherit; }
 .foot__legal::before { content: ""; display: block; margin-bottom: 20px; border-top: 1px solid rgb(255 255 255 / .24); }
 
 /* Small laptops and sideways tablets: a tighter bar, so every name stays on one line. */
-@media (min-width: 900px) and (max-width: 1019px) {
-	.top__in { gap: 18px; }
+@media (min-width: 900px) and (max-width: 1199px) {
+	.top__in { gap: 20px; }
 	.top__logo img { width: 160px; }
-	.top__nav { gap: 15px; }
+	.top__nav { gap: 17px; }
 	.top__nav a { font-size: 1.25rem; }
+	.top__give { padding-inline: 18px; }
+}
+@media (min-width: 900px) and (max-width: 1019px) {
+	.top__in { gap: 14px; }
+	.top__logo img { width: 146px; }
+	.top__nav { gap: 13px; }
+	.top__nav a { font-size: 1.125rem; }
+	.drop__open { width: 22px; }
+	.top__give::after { display: none; }
 }
 @media (max-width: 1139px) {
 	.foot__in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -505,6 +514,13 @@ a { color: inherit; }
 	.ask .btn { justify-self: start; }
 	.foot__in { gap: 32px 20px; }
 	.foot__about, .foot address { grid-column: 1 / -1; }
+}
+/* Narrow phones: no arrow on the small Donate button, so the logo keeps its size. */
+@media (max-width: 409px) {
+	.top__give::after { display: none; }
+}
+@media (max-width: 349px) {
+	.top__logo img { width: 126px; }
 }
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }
